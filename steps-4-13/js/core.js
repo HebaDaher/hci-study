@@ -1,112 +1,91 @@
-/* Shared helpers: DOM, saved progress, Pico the cursor, reusable demo parts. */
+/* Shared helpers: DOM, saved progress, the whiteboard player, reusable demo parts. */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const KEY = 'hci-steps-4-13';
-const Store = {
-  d: { done: {}, known: {}, best: {}, last: '' },
-  load() { try { Object.assign(this.d, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ } },
-  save() { try { localStorage.setItem(KEY, JSON.stringify(this.d)); } catch (e) { /* private mode */ } }
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 };
-Store.load();
 
 const LESSONS = [];
 const lesson = o => LESSONS.push(o);
 
-const PICO = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M3 2 L3 33 L11 26 L17 39 L23 36 L17.5 24 L29 23 Z" fill="#ffd43b" stroke="#16213e" stroke-width="2.6" stroke-linejoin="round"/><circle cx="9" cy="17" r="2.1" fill="#16213e"/><circle cx="16" cy="19" r="2.1" fill="#16213e"/><path d="M9 22.5 q3 2.6 5.5 .6" fill="none" stroke="#16213e" stroke-width="1.8" stroke-linecap="round"/></svg>`;
-
-function confetti(from) {
+function confetti() {
   if (CALM) return;
-  const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
-  const cols = ['#1f5eea', '#7a3fe0', '#0a7a55', '#ffd43b', '#c22566', '#e8681f'];
-  for (let i = 0; i < 26; i++) {
-    const c = el('<i class="conf"></i>');
-    c.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;background:${cols[i % 6]};--x:${(Math.random() - .5) * 420}px;--y:${(Math.random() - .65) * 340}px`;
-    document.body.append(c); setTimeout(() => c.remove(), 1150);
+  const cols = ['#38bdf8', '#a78bfa', '#34d399', '#fbbf24', '#f472b6', '#fb923c'];
+  for (let i = 0; i < 50; i++) {
+    const d = el(`<div style="position:fixed;top:-12px;left:${Math.random() * 100}vw;width:9px;height:14px;background:${cols[i % 6]};z-index:999;border-radius:2px;pointer-events:none;transition:transform ${1.6 + Math.random()}s cubic-bezier(.2,.6,.4,1),opacity 2.4s"></div>`);
+    document.body.append(d); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transform = `translate(${(Math.random() - .5) * 200}px,${innerHeight + 40}px) rotate(${Math.random() * 720}deg)`; d.style.opacity = .2; })); setTimeout(() => d.remove(), 2700);
   }
 }
 
-/* The stage runs one demo. "Show me" lets Pico perform it; then the student plays. */
+/* One whiteboard. It plays by itself when you reach it; the student can play, step, reset or just touch it. */
 class Stage {
   constructor(host, les) {
     this.les = les; this.timers = []; this.i = 0; this.playing = false; this.run = 0;
-    this.root = el(`<section class="stage" aria-label="Interactive demo"><div class="demo"></div><div class="pico">${PICO}</div>
-      <div class="capt"><p aria-live="polite"></p><button class="go">Show me</button><button class="st">Step</button><button class="re">Reset</button></div></section>`);
+    this.root = el(`<div class="board anim"><span class="board-lbl">animation</span><div class="demo"></div><div class="hand-ptr" aria-hidden="true"><span>👆</span></div>
+      <p class="hand say"></p><div class="ctl"><button class="btn go">▶ Play</button><button class="btn alt stp">⏭ Step</button><button class="btn alt re">↺ Reset</button></div></div>`);
     host.append(this.root);
-    this.demo = $('.demo', this.root); this.p = $('.capt p', this.root); this.pico = $('.pico', this.root); this.go = $('.go', this.root);
+    this.demo = $('.demo', this.root); this.p = $('.say', this.root); this.ptr = $('.hand-ptr', this.root); this.go = $('.go', this.root);
     this.go.onclick = () => this.playing ? this.pause() : this.play();
-    $('.st', this.root).onclick = () => { this.pause(); if (this.i >= les.show.length) this.reset(); this.step(); };
-    $('.re', this.root).onclick = () => { this.pause(); this.reset(); };
-    this.demo.addEventListener('pointerdown', e => { if (e.isTrusted) { this.pause(); this.pico.classList.remove('on'); $$('.lit', this.demo).forEach(x => x.classList.remove('lit')); } }, true);
+    $('.stp', this.root).onclick = () => { this.touched = true; this.pause(); if (this.i >= les.show.length) this.reset(); this.step(); };
+    $('.re', this.root).onclick = () => { this.touched = true; this.pause(); this.reset(); };
+    this.demo.addEventListener('pointerdown', e => { if (e.isTrusted) { this.touched = true; this.pause(); this.ptr.classList.remove('on'); this.unlit(); } }, true);
     this.reset();
   }
   t(fn, ms) { const id = setTimeout(fn, ms); this.timers.push(() => clearTimeout(id)); return id; }
   every(fn, ms) { const id = setInterval(fn, ms); this.timers.push(() => clearInterval(id)); return id; }
-  onStop(fn) { this.timers.push(fn); }
   clear() { this.timers.forEach(f => f()); this.timers = []; }
   say(h) { this.p.innerHTML = h; }
+  unlit() { $$('.lit', this.demo).forEach(x => x.classList.remove('lit')); }
   reset() {
-    this.run++; this.clear(); this.i = 0; this.demo.innerHTML = ''; this.pico.classList.remove('on');
-    this.say(this.les.turn || 'Press <b>Show me</b> and Pico will demonstrate, or just try it yourself.');
-    this.les.build(this.demo, this);
+    this.run++; this.clear(); this.i = 0; this.demo.innerHTML = ''; this.ptr.classList.remove('on');
+    const t = this.les.turn || 'Press Play, or try it yourself.'; this.say(t); this.les.build(this.demo, this); this.say(t);
   }
-  destroy() { this.pause(); this.run++; this.clear(); }
-  pause() { this.playing = false; this.go.textContent = this.i && this.i < this.les.show.length ? 'Continue' : 'Show me'; }
-  async play() {
+  pause() { this.playing = false; this.go.textContent = this.i && this.i < this.les.show.length ? '▶ Continue' : '▶ Play'; }
+  async play(auto) {
+    Stage.all.forEach(s => s !== this && s.playing && s.pause());
+    this.auto = !!auto; this.seen = true; if (!auto) this.touched = true;
     if (this.i >= this.les.show.length || this.i === 0) this.reset();
-    this.playing = true; this.go.textContent = 'Pause'; const run = this.run;
-    while (this.playing && this.i < this.les.show.length && run === this.run) {
-      const words = this.p && this.les.show[this.i][1].replace(/<[^>]+>/g, '').split(' ').length;
+    this.playing = true; this.go.textContent = '❚❚ Pause'; const run = this.run, token = this.tok = {};
+    while (this.playing && token === this.tok && this.i < this.les.show.length && run === this.run) {
+      const words = this.les.show[this.i][1].replace(/<[^>]+>/g, '').split(' ').length;
       await this.step(); await this.wait(Math.max(1500, words * 270));
     }
-    if (run !== this.run) return;
-    if (this.playing) { this.playing = false; this.go.textContent = 'Show me'; this.pico.classList.remove('on'); $$('.lit', this.demo).forEach(x => x.classList.remove('lit')); this.say('<b>Your turn.</b> ' + (this.les.turn || 'Try every part yourself.')); }
+    if (run !== this.run || token !== this.tok) return;
+    if (this.playing) { this.pause(); this.ptr.classList.remove('on'); this.unlit(); this.say('👉 <b>Your turn!</b> ' + (this.les.turn || 'Try every part yourself.')); Stage.next && Stage.next(); }
   }
   wait(ms) { return new Promise(r => setTimeout(r, window.FAST ? 5 : ms)); }
   async step() {
     const s = this.les.show[this.i++]; if (!s) return; const run = this.run;
-    const [sel, text, act] = s; this.say(text);
-    $$('.lit', this.demo).forEach(x => x.classList.remove('lit'));
+    const [sel, text, act] = s; this.say(text); this.unlit();
     const target = sel && $(sel, this.demo);
     if (sel && !target && window.FAST) console.error('MISSING ' + this.les.id + ' ' + sel);
-    if (target) {
-      await this.moveTo(target); if (run !== this.run) return;
-      if (act === false) target.classList.add('lit');
-      else { this.tap(target); await this.wait(130); if (run !== this.run) return; if (typeof act === 'function') await act(target, this); else { target.dispatchEvent(new MouseEvent('click', { bubbles: true })); this.say(text); } }
-    } else if (typeof act === 'function') await act(this.demo, this);
+    if (!target) return;
+    await this.moveTo(target); if (run !== this.run) return;
+    if (act === false) { target.classList.add('lit'); return; }
+    this.tap(); await this.wait(130); if (run !== this.run) return;
+    if (typeof act === 'function') await act(target, this); else { target.dispatchEvent(new MouseEvent('click', { bubbles: true })); this.say(text); }
   }
-  async moveTo(target, fx = .5, fy = .55) {
-    target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' });
+  async moveTo(target, fx = .5, fy = .6) {
+    for (let p = target.parentElement; p && p !== this.root; p = p.parentElement) {
+      if (p.matches('.wrapx,.lst') && (p.scrollWidth > p.clientWidth + 2 || p.scrollHeight > p.clientHeight + 2)) { const a = p.getBoundingClientRect(), b = target.getBoundingClientRect(); if (b.left < a.left || b.right > a.right) p.scrollLeft += b.left + b.width / 2 - a.left - a.width / 2; if (b.top < a.top || b.bottom > a.bottom) p.scrollTop += b.top + b.height / 2 - a.top - a.height / 2; }
+    }
+    if (!this.auto && !window.FAST) { const b = target.getBoundingClientRect(); if (b.top < 120) scrollBy({ top: b.top - 160, behavior: 'smooth' }); else if (b.bottom > innerHeight - 130) scrollBy({ top: b.bottom - innerHeight + 190, behavior: 'smooth' }); }
     const a = this.root.getBoundingClientRect(), b = target.getBoundingClientRect();
-    if (b.top < 60) scrollBy(0, b.top - 90);
-    this.x = b.left - a.left + b.width * fx; this.y = b.top - a.top + b.height * fy;
-    this.pico.classList.add('on'); this.pico.style.transform = `translate(${this.x}px,${this.y}px)`;
-    await this.wait(CALM ? 60 : 660);
+    this.x = b.left - a.left + Math.min(b.width * fx, b.width - 4); this.y = b.top - a.top + b.height * fy;
+    this.ptr.classList.add('on'); this.ptr.style.transform = `translate(${this.x - 15}px,${this.y}px)`;
+    await this.wait(CALM ? 60 : 640);
   }
   tap() {
-    this.pico.classList.remove('tap'); void this.pico.offsetWidth; this.pico.classList.add('tap');
+    this.ptr.classList.remove('tap'); void this.ptr.offsetWidth; this.ptr.classList.add('tap');
     const p = el('<i class="ping"></i>'); p.style.left = this.x + 'px'; p.style.top = this.y + 'px'; this.root.append(p); setTimeout(() => p.remove(), 560);
   }
 }
-
-/* Multiple-choice question. Data puts the right answer first; it is shuffled here. */
-function mcq(host, q, after) {
-  const [text, opts, why] = q; let tries = 0;
-  const box = el(`<div><p class="q">${text}</p><div class="opts"></div><p class="why" aria-live="polite"></p></div>`);
-  shuffle(opts.map((t, i) => [t, i])).forEach(([t, i]) => {
-    const b = el(`<button class="opt">${t}</button>`);
-    if (i === 0) b.dataset.right = 1;
-    b.onclick = () => {
-      if (i === 0) { b.classList.add('ok'); $$('.opt', box).forEach(x => x.disabled = true); $('.why', box).innerHTML = '<b>Correct.</b> ' + why; after && after(tries === 0, b); }
-      else { tries++; b.classList.add('no'); b.disabled = true; $('.why', box).textContent = 'Not that one. Look at the demo again and try another.'; if (box.oneTry) { $$('.opt', box).forEach(x => { x.disabled = true; if (x.dataset.right) x.classList.add('ok'); }); $('.why', box).innerHTML = '<b>The answer is marked in green.</b> ' + why; after && after(false, b); } }
-    };
-    $('.opts', box).append(b);
-  });
-  host.append(box); return box;
-}
+Stage.all = [];
 
 /* Tap a chip, then tap the box it belongs to. */
 function sorter(host, items, bins, api, opt = {}) {
@@ -128,7 +107,7 @@ function sorter(host, items, bins, api, opt = {}) {
   $$('.bin', grid).forEach(b => { b.onclick = () => drop(b); b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { if (e.target === b) { e.preventDefault(); drop(b); } } }; });
   host.append(pool, grid);
 }
-/* Script helper: Pico sorts one named card. */
+/* Script helper: sort one named card. */
 const sortStep = (name, k, text) => ['.pool .chip[data-n="' + name + '"]', text, async (c, api) => { c.click(); api.say(text); const b = $(`.bin[data-k="${k}"]`, api.demo); await api.moveTo(b); api.tap(); b.click(); api.say(text); }];
 
 /* Tab strip inside a demo. */
@@ -153,7 +132,7 @@ function graph(host, o) {
     const p = clip(a, x1, y1, mx, my), q = clip(b, x2, y2, mx, my);
     return `<path class="e" data-e="${a}-${b}" d="M${p} Q${mx} ${my} ${q}" ${o.plain ? '' : `marker-end="url(#${uid})"`} ${both ? `marker-start="url(#${uid})"` : ''}/>`;
   };
-  const s = el(`<div class="wrapx"><svg class="gsvg" viewBox="0 0 ${o.W || 700} ${o.H || 300}" style="${o.min ? `min-width:${o.min}px` : ''}"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#48557a"/></marker></defs>
+  const s = el(`<div class="wrapx"><svg class="gsvg" viewBox="0 0 ${o.W || 700} ${o.H || 300}" style="${o.min ? `min-width:${o.min}px` : ''}"><defs><marker id="${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
     ${o.edges.map(edge).join('')}${Object.entries(N).map(([id, [x, y, lab, nw = w, nh = hh]]) => {
       const lines = String(lab).split('|');
       return `<g class="n" data-n="${id}" tabindex="0" role="button" aria-label="${lines.join(' ')}">${o.round ? `<ellipse cx="${x}" cy="${y}" rx="${nw / 2}" ry="${nh / 2}"/>` : `<rect x="${x - nw / 2}" y="${y - nh / 2}" width="${nw}" height="${nh}" rx="5"/>`}${lines.map((l, i) => `<text x="${x}" y="${y + (i - (lines.length - 1) / 2) * 18}">${l}</text>`).join('')}</g>`;

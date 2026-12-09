@@ -1,41 +1,38 @@
-# HCI Workshop: Steps 4 to 13 and Chapter 6, Software Tools
+# HCI Study Tool, part 2: Steps 4 to 13 & Chapter 6 (Software Tools)
 
-**Learn interfaces by poking at them.** Two HCI lectures (54 + 11 slides) rebuilt as 40 interactive lessons.
+The second part of the [HCI study tool](../README.md), in the same format: lecture slides turned into animated lessons with examples, memory tricks, mini-games, flashcards and a quiz.
 
 **Open it:** https://hebadaher.github.io/hci-study/steps-4-13/
 
-## How a lesson works
+## What it covers
 
-1. **Show me:** Pico, the yellow cursor, performs the idea live with captions. Pause, step or reset at any time.
-2. **Your turn:** the demo is a real menu, window or control, so you can click, drag and break it.
-3. **What the slides say:** the exam wording, marked with its slide number.
-4. **Remember it:** one memory line for the list.
-5. **Quick check:** one question. Passing it colors in the slides you have covered.
+- **Step 4 · Menus & navigation** (slides 1–27)
+- **Steps 5–7 · Windows, device controls, screen controls** (slides 28–48)
+- **Steps 8–13 · Messages, feedback, internationalization, icons, colors, layout** (slides 49–54)
+- **Chapter 6 · Software Tools** (all 11 slides)
 
-## What else is inside
+The Start page has a checklist of all 65 slides, each linked to its topic.
 
-| Menu | Tools |
-| --- | --- |
-| Memorize | Memory tricks with a self-test, 86 flashcards, a printable revision sheet |
-| Play | Rebuild the list, Name that control, Pick the right control, a quiz with 87 questions |
-| Slides | A map of all 65 slides, each linked to its lesson |
+## Every topic has
 
-Examples that are not on the slides are identified in the lessons. Progress is saved in your browser only.
+- a one-line summary and the points from the slides
+- a whiteboard animation that plays by itself, and that you can touch and try
+- more examples, a use case and an exam tip
+- a mini-game worth two stars
+- a memory hook (code + silly sentence)
 
-## Project layout
+There are also Memory Tricks with a self-test, two 60-second games, 86 flashcards, and a quiz with 111 questions, including 24 case scenarios.
+
+## Run it locally
+
+Open `index.html` in any browser. There is no build step and there are no libraries. Progress is saved in your browser only.
 
 ```
-index.html               page shell and menu bar
-css/app.css              styles, including print
-js/core.js               Pico, the demo stage, shared parts
-js/lessons-menus.js      Step 4
-js/lessons-controls.js   Steps 5 to 7
-js/lessons-look.js       Steps 8 to 13
-js/lessons-ch6.js        Chapter 6
-js/app.js                pages, flashcards, games, quiz
-fonts/                   Pixelify Sans and Atkinson Hyperlegible (SIL Open Font License)
+css/app.css         same look as part 1, plus the whiteboard demos
+js/topics.js        lesson text, examples, exam tips, games, case scenarios
+js/lessons-*.js     whiteboard animations, memory hooks, questions, flashcards
+js/core.js          the whiteboard player and shared parts
+js/main.js          tabs, sidebar, games, flashcards, quiz
 ```
-
-No build step and no libraries. Open `index.html` in any browser.
 
 Made by [Heba Daher](https://github.com/HebaDaher).
