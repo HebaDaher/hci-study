@@ -16,6 +16,7 @@ The Start page has a checklist of all 65 slides, each linked to its topic.
 ## Every topic has
 
 - a one-line summary and the points from the slides
+- the original pictures and diagrams from the slides where there are any (43 slides, click to enlarge)
 - a whiteboard animation that plays by itself, and that you can touch and try
 - more examples, a use case and an exam tip
 - a mini-game worth two stars
@@ -30,6 +31,7 @@ Open `index.html` in any browser. There is no build step and there are no librar
 ```
 css/app.css         same look as part 1, plus the whiteboard demos
 js/topics.js        lesson text, examples, exam tips, games, case scenarios
+js/pictures.js      which slide picture belongs to which topic
 js/lessons-*.js     whiteboard animations, memory hooks, questions, flashcards
 js/core.js          the whiteboard player and shared parts
 js/main.js          tabs, sidebar, games, flashcards, quiz

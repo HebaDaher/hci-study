@@ -32,7 +32,7 @@ const topicHtml = id => {
   const t = TOPICS[id];
   return `<div class="topic reveal" id="${id}">
   <div class="topic-head"><span class="topic-num">${t.num}</span><h2>${t.title}</h2><span class="slide-ref">${slideText(id)}</span></div>
-  <div class="oneliner"><b>In one line:</b> ${t.one}</div>${t.body}<div class="host"></div>
+  <div class="oneliner"><b>In one line:</b> ${t.one}</div>${t.body}${picsHtml(id)}<div class="host"></div>
   <div class="more"><span class="lbl">More examples</span><ul>${t.more.map(x => `<li>${x}</li>`).join('')}</ul></div>
   <div class="more use"><span class="lbl">🎬 Use case</span><p>${t.use}</p></div>
   <div class="exam"><span class="lbl">Exam tip</span> ${t.exam}</div><div class="gamehost"></div>
@@ -53,7 +53,7 @@ const STEPS13 = [[4, 'Menus &amp; navigation', 'roadmap'], [5, 'Kinds of windows
 
 $('#sections').innerHTML = `
 <section class="section" id="home"><div class="hero"><h1>Learn it like a lesson, not like a slide deck 👩‍🏫</h1>
-  <p>Part 2 of the HCI study tool: <b style="color:var(--yellow)">Step 4 → Step 13</b> and <b style="color:var(--yellow)">Chapter 6 · Software Tools</b>, in the <b>same order as your slides</b>. Each topic has a one-line summary, an animation on a “whiteboard” 🟨 that you can touch, <b style="color:var(--teal)">real-life examples</b>, an <b style="color:var(--pink)">exam tip</b>, a mini-game 🎮 and a <b style="color:var(--yellow)">memory hook</b>.</p></div>
+  <p>Part 2 of the HCI study tool: <b style="color:var(--yellow)">Step 4 → Step 13</b> and <b style="color:var(--yellow)">Chapter 6 · Software Tools</b>, in the <b>same order as your slides</b>. Each topic has a one-line summary, the <b>original pictures</b> 📷 when the slide has one, an animation on a “whiteboard” 🟨 that you can touch, <b style="color:var(--teal)">real-life examples</b>, an <b style="color:var(--pink)">exam tip</b>, a mini-game 🎮 and a <b style="color:var(--yellow)">memory hook</b>.</p></div>
   <div class="cards">${HOMECARDS.map(([k, i, t, d]) => `<div class="card" data-go="${k}" role="button" tabindex="0"><div class="ic">${i}</div><b>${t}</b><span>${d}</span></div>`).join('')}</div>
   <div class="hero" style="padding-top:10px"><h3>Where these chapters fit — the steps for building an interface</h3>
   <div class="steps13"><div><b>Step 1</b> Know your user or client</div><div><b>Step 2</b> Business function <a href="../#c4">(part 1)</a></div><div><b>Step 3</b> Good screen design <a href="../#c5a">(part 1)</a></div>${STEPS13.map(([n, t, id]) => `<button data-topic="${id}"><b>Step ${n}</b> ${t} ✔</button>`).join('')}</div>
