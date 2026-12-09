@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HCI Workshop</title>
+<meta name="description" content="Interactive lessons for Steps 4 to 13 of user interface design and Chapter 6, Software Tools: animated demos, memory tricks, flashcards, games and a quiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 42'%3E%3Cpath d='M3 2 L3 33 L11 26 L17 39 L23 36 L17.5 24 L29 23 Z' fill='%23ffd43b' stroke='%2316213e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="bar">
+  <button class="brand" data-go="home" aria-label="HCI Workshop, home"><svg></svg>HCI Workshop</button>
+  <button class="plain" id="burger">Lessons</button>
+  <div class="mi"><button aria-expanded="false" aria-haspopup="true">Learn</button><div class="pull" hidden>
+    <button data-g="menu" data-go="learn-roadmap">Step 4: menus</button>
+    <button data-g="win" data-go="learn-styles">Step 5: windows</button>
+    <button data-g="ctl" data-go="learn-device">Step 6: device controls</button>
+    <button data-g="ctl" data-go="learn-families">Step 7: screen controls</button>
+    <button data-g="msg" data-go="learn-messages">Step 8: text and messages</button>
+    <button data-g="msg" data-go="learn-feedback">Step 9: feedback</button>
+    <button data-g="look" data-go="learn-world">Step 10: international</button>
+    <button data-g="look" data-go="learn-icons">Step 11: graphics and icons</button>
+    <button data-g="look" data-go="learn-color">Step 12: colors</button>
+    <button data-g="look" data-go="learn-layout">Step 13: layout</button>
+    <button data-g="ch6" data-go="learn-ch6">Chapter 6: software tools</button>
+  </div></div>
+  <div class="mi"><button aria-expanded="false" aria-haspopup="true">Memorize</button><div class="pull" hidden>
+    <button data-go="tricks">Memory tricks</button>
+    <button data-go="cards">Flashcards</button>
+    <button data-go="sheet">Revision sheet</button>
+  </div></div>
+  <div class="mi"><button aria-expanded="false" aria-haspopup="true">Play</button><div class="pull" hidden>
+    <button data-go="order">Rebuild the list</button>
+    <button data-go="name">Name that control <small>60 s</small></button>
+    <button data-go="pick">Pick the right control <small>60 s</small></button>
+    <button data-go="quiz">Quiz</button>
+  </div></div>
+  <button class="plain" data-go="slides">Slides</button>
+  <span class="score" id="score"></span>
+</header>
+<main id="main"></main>
+<noscript><p style="padding:30px">This tool needs JavaScript. Please switch it on and reload.</p></noscript>
+<script src="js/core.js"></script>
+<script src="js/lessons-menus.js"></script>
+<script src="js/lessons-controls.js"></script>
+<script src="js/lessons-look.js"></script>
+<script src="js/lessons-ch6.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

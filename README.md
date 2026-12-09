@@ -4,6 +4,8 @@
 
 **Open it:** https://hebadaher.github.io/hci-study/
 
+**Next part, HCI Workshop (Steps 4 to 13 and Chapter 6, Software Tools):** https://hebadaher.github.io/hci-study/steps-4-13/ ([about it](steps-4-13/README.md))
+
 ## What it covers
 
 - **Chapter 4 · Step 2: Understand the business function** (slides 30–51)
