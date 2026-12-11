@@ -18,8 +18,9 @@ The Start page has a checklist of every slide, each linked to its topic.
 1. A one-line summary
 2. Every point from the slides
 3. The original slide pictures, where there are any (click to enlarge)
-4. A whiteboard animation where a process or list helps
-5. An example, a memory hook and an exam tip
+4. Diagrams and tables: mind maps, side-by-side comparisons, bar charts, flows and drawn examples
+5. A whiteboard animation where a process or list helps
+6. An example, a memory hook and an exam tip
 
 There are also Memory Tricks with a self-test, 47 flashcards, a 41-question quiz, and **Quiz 2 Style**: six practice papers (three short answers and one scenario with two questions), each with an answer key, accepted answers and the handout slide. Progress is saved in your browser.
 
