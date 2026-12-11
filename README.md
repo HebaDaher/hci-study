@@ -4,6 +4,8 @@
 
 **Open it:** https://hebadaher.github.io/hci-study/
 
+**Part 0 (Chapters 1 to 3 & Chapter 4 Step 1, Know your user):** https://hebadaher.github.io/hci-study/ch1-4/ ([about it](ch1-4/README.md))
+
 **Part 2 (Steps 4 to 13 & Chapter 6, Software Tools):** https://hebadaher.github.io/hci-study/steps-4-13/ ([about it](steps-4-13/README.md))
 
 ## What it covers

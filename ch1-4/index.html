@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HCI Study Tool, Chapters 1 to 4</title>
+<meta name="claude:search" content="Light, friendly study tool for a Human-Computer Interaction course: chapters on usability, graphical and web interfaces, the UI design process, and knowing your user. Tabs per chapter with a topic list, one card per topic with the slide points, slide pictures, whiteboard animations, examples, memory hooks and exam tips. Also memory tricks, flashcards, a multiple-choice quiz and practice quiz papers with answer keys.">
+<meta name="description" content="Interactive HCI study tool: Chapters 1-3 and Chapter 4 Step 1 (Know your user), with memory tricks, flashcards, a quiz and Quiz 2 style practice papers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%91%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE a friendly teacher, one topic per card
+   IDEA the same daylight look as the BCS 402 booklet and the HCI study tool: tabs, side list, cards
+   COLOUR white and soft sky ground, sky blue, violet, green; yellow for memory, pink for exam tips
+   TYPE system UI, with a handwriting face on the whiteboard */
+:root{color-scheme:light;--ui:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;--hand:"Comic Sans MS","Chalkboard SE","Marker Felt","Comic Neue",cursive;--page:#f3f8ff;--soft:#f4f7fd;--line:#d9e3f2;--ink:#1c2740;--mut:#55637e;--sky:#0274b8;--skybg:#e3f3fe;--vio:#6d3fd4;--viobg:#f0eafe;--grn:#0b7a53;--grnbg:#def7ec;--amb:#915000;--ambbg:#fff7dc;--pnk:#b4226d;--pnkbg:#fdeaf4;--red:#c8234a;--redbg:#fde6eb}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:130px}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip}h1,h2,h3,h4,p,ul,ol{margin:0}h1,h2{line-height:1.25;text-wrap:balance}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--sky)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.header{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#fff,#eef6ff 60%,#f3edff);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.brand small{display:block;font-size:13px;color:var(--mut);line-height:1.3}.brand b{font-size:19px;line-height:1.2}.pill{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 13px;white-space:nowrap}.pill b{color:var(--grn)}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-left:auto;max-width:100%;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{border:0;background:none;border-radius:9px;padding:8px 12px;min-height:42px;font-size:15px;white-space:nowrap;color:var(--mut);flex:none}.tab:hover{background:var(--soft);color:var(--ink)}.tab[aria-selected=true]{background:var(--sky);color:#fff;font-weight:700}
+
+.hero{max-width:1080px;margin:auto;padding:38px 28px 6px}.hero h1{font-size:clamp(28px,4.4vw,36px)}.hero p{margin-top:10px;max-width:68ch;color:var(--mut);font-size:17px}.hero b{color:var(--ink)}.hero .y b{color:var(--amb)}.hero .g b{color:var(--grn)}.hero .p b{color:var(--pnk)}.hero .v b{color:var(--vio)}
+.cards{max-width:1080px;margin:auto;padding:22px 28px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:14px}.card{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:.2s;text-decoration:none;color:var(--ink)}.card:hover{border-color:var(--sky);transform:translateY(-2px);box-shadow:0 6px 18px #0274b81c}.card .ic{font-size:30px;line-height:1.2}.card b{display:block;font-size:17px;margin:6px 0 4px;line-height:1.3}.card span{display:block;color:var(--mut);font-size:15px;line-height:1.5}.card em{display:inline-block;margin-top:10px;font-style:normal;font-size:14px;color:var(--grn);background:var(--grnbg);border-radius:99px;padding:2px 10px}.card.wide{grid-column:1/-1;display:flex;gap:16px;align-items:center;background:var(--ambbg);border:1.5px dashed #e0b23e}
+.plan{max-width:1080px;margin:auto;padding:14px 28px 10px}.plan h2,.check h2{font-size:21px;margin-bottom:10px}.plan ol{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;padding:0}.plan li{background:var(--ambbg);border:1px dashed #e0b23e;border-radius:12px;padding:12px 14px;font-size:15px}.plan li b{display:block;color:var(--amb)}
+.check{max-width:1080px;margin:auto;padding:18px 28px 70px}.check>p{color:var(--mut);margin:-4px 0 10px}.check h3{font-size:16px;margin:16px 0 6px}.sls{display:flex;flex-wrap:wrap;gap:6px}.sls a{min-width:42px;height:38px;display:grid;place-items:center;border-radius:9px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--mut);font-size:14px;font-weight:600}.sls a:hover{border-color:var(--sky);color:var(--sky)}.sls a.done{background:var(--grnbg);border-color:#16a871;color:var(--grn)}
+
+.layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1240px;margin:auto}.side{position:sticky;top:var(--hh,70px);height:calc(100vh - var(--hh,70px));overflow-y:auto;padding:18px 10px 30px;border-right:1px solid var(--line);background:#fff}.side h4{font-size:14px;color:var(--amb);margin:14px 10px 4px;line-height:1.35}.side h4:first-child{margin-top:0}.side a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--mut);font-size:15px;line-height:1.35;padding:7px 10px;border-radius:8px}.side a:hover{background:var(--soft);color:var(--ink)}.side .dot{width:11px;height:11px;border-radius:50%;border:2px solid #a9b8d0;flex:none}.side .done .dot{background:#16a871;border-color:#16a871}
+.content{padding:26px 32px 80px}.pt{font-size:29px;font-weight:800;line-height:1.25}.ps{color:var(--mut);margin:6px 0 20px;max-width:72ch}
+.topic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:24px;box-shadow:0 2px 10px #1c274009}.th{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.no{background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;font-weight:800;border-radius:9px;padding:2px 10px;flex:none}.th h2{font-size:22px;flex:1}.sl{font-size:14px;color:var(--mut);white-space:nowrap;margin-top:4px}
+.one{background:var(--skybg);border-left:4px solid var(--sky);border-radius:0 10px 10px 0;padding:11px 15px;margin-bottom:14px}.one>b:first-child{color:var(--sky)}
+.lbl{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.pts{margin-top:4px}.pts .lbl{background:var(--skybg);color:var(--sky)}.pts ul{padding-left:1.25em}.pts li{margin:4px 0}.pts li li{margin:2px 0;color:#2c3a57}.pts li::marker{color:var(--sky)}.more{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:6px 14px;background:var(--soft)}.more summary{cursor:pointer;font-weight:600;color:var(--sky);min-height:36px;padding-top:4px}
+.tscroll{overflow-x:auto;margin-top:6px}table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:#fff}table.cmp th{background:var(--skybg);color:var(--sky);text-align:left;padding:8px 10px;border:1px solid var(--line)}table.cmp td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}table.cmp td:first-child{font-weight:700}
+.pics{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;margin-top:12px;scroll-snap-type:x mandatory}.pics button{flex:none;border:1px solid var(--line);border-radius:10px;padding:0;background:#fff;overflow:hidden;width:200px;scroll-snap-align:start;text-align:left}.pics img{display:block;width:100%;height:120px;object-fit:cover;object-position:top}.pics span{display:block;font-size:13px;color:var(--mut);padding:4px 8px}.pics button:hover{border-color:var(--sky)}
+.board{margin-top:14px;background:#fffdf6 radial-gradient(#ebe4cd 1px,transparent 1px) 0 0/18px 18px;border:2px solid #ebe4cd;border-radius:14px;padding:14px 16px 16px}.bw{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px 22px;align-items:center}.cap{font-family:var(--hand);font-size:17px;line-height:1.5;min-height:110px}.cap b{display:block;color:var(--vio);font-size:18px}
+.ctl{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}.btn{border:1.5px solid var(--sky);background:#fff;color:var(--sky);border-radius:10px;padding:8px 16px;min-height:44px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{background:var(--skybg)}.btn.f{background:var(--sky);color:#fff}.btn.f:hover{background:#02639d}.btn.v{border-color:var(--vio);color:var(--vio)}.btn.v:hover{background:var(--viobg)}.btn[disabled]{opacity:.4;cursor:default}
+.nd{opacity:.12;transition:opacity .45s,transform .45s,background .3s;background:#fff;border:2px solid #42506d;border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center;line-height:1.3}.nd.on{opacity:1}.nd.now{background:#ffe68a;transform:scale(1.06)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}.flow i{font-style:normal;color:#42506d;font-weight:800;opacity:.2;transition:opacity .45s}.flow i.on{opacity:1}
+.ring{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:auto}.ring:before{content:"";position:absolute;inset:16%;border:3px dashed #c8bfa2;border-radius:50%;transition:border-color .4s}.ring.all:before{border-color:var(--vio)}.ring .nd{position:absolute;transform:translate(-50%,-50%);width:min(44%,150px);font-size:14px;padding:6px 8px}.ring .nd.now{transform:translate(-50%,-50%) scale(1.06)}.ring .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#c8bfa2}
+.stack{display:grid;gap:6px;max-width:380px;margin:auto}.stack .nd{border-radius:8px}
+.ex{border:1.5px solid #b9a4ee;border-radius:14px;padding:12px 16px;margin-top:14px;background:#fff}.ex .lbl{background:var(--viobg);color:var(--vio)}.ex ul{padding-left:1.1em}.ex li{margin:3px 0}
+.hook{background:var(--ambbg);border:1.5px dashed #e0b23e;border-radius:12px;padding:12px 16px;margin-top:14px}.hook .lbl{background:#ffe9a3;color:var(--amb)}.hook p{font-size:17px;color:var(--amb)}.hook b{color:#6d3c00}
+.tip{background:var(--pnkbg);border:1px solid #f3b6d5;border-radius:12px;padding:12px 16px;margin-top:14px}.tip .lbl{background:#fbd2e6;color:var(--pnk)}
+.game{border:1.5px solid #9fd8bf;border-radius:14px;padding:12px 16px;margin-top:14px;background:#f6fdf9}.game .lbl{background:var(--grnbg);color:var(--grn)}.gq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid #d6efe3}.gq:first-of-type{border-top:0}.gq .opts{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1}.gq .opts button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;min-height:40px;font-size:14px}.gq .opts button:hover:not(:disabled){border-color:var(--grn)}.gq .opts button.r{background:var(--grnbg);border-color:#16a871;color:var(--grn);font-weight:700}.gq .opts button.w{background:var(--redbg);border-color:var(--red);color:var(--red)}.gq .opts button:disabled{cursor:default}.gscore{font-weight:700;color:var(--grn);margin-top:6px}
+.mark{display:flex;justify-content:flex-end;margin-top:16px}.mark button{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700;color:var(--mut)}.mark button:hover{border-color:#16a871}.mark button.on{background:var(--grnbg);border-color:#16a871;color:var(--grn)}
+.nextch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+.mem{max-width:1080px;margin:auto;padding:30px 28px 70px}.mem h1{font-size:30px}.mem>p{color:var(--mut);margin:4px 0 10px}.st{display:inline-flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-weight:600}.st input{width:20px;height:20px;accent-color:var(--vio)}.mem h2{font-size:21px;margin:24px 0 2px}.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:10px}.mc{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 16px;display:flex;flex-direction:column;gap:4px;width:100%}.mc>b{font-size:16px}.mc .o{font-size:15px;color:var(--amb)}.hide .mc:not(.show) .o{filter:blur(7px)}.hide .mc:not(.show){border-style:dashed;border-color:#b9a4ee}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}.seg button{border:0;background:none;border-radius:7px;padding:6px 11px;min-height:40px;font-size:14px;font-weight:600;color:var(--mut)}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--vio);color:#fff}
+.mid{max-width:780px;margin:auto;padding:30px 20px 70px;text-align:center}.mid h1{font-size:30px}.mid>p{color:var(--mut);margin:4px 0 14px}.fc{perspective:1400px;height:340px;margin-top:16px;width:100%;border:0;background:none;padding:0;display:block;text-align:inherit}.fi{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.flip .fi{transform:rotateY(180deg)}.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:1.5px solid var(--line);padding:44px 28px 24px;display:flex;flex-direction:column;overflow:auto;box-shadow:0 8px 26px #1c274014}.ff>div{margin:auto}.fa{background:linear-gradient(135deg,#fff,#eaf5ff)}.fa .q{font-size:clamp(20px,3vw,25px);font-weight:700;line-height:1.35}.fb{background:linear-gradient(135deg,#f2fdf8,#fff);transform:rotateY(180deg);font-size:18px}.fm{position:absolute;top:13px;left:18px;font-size:14px;color:var(--mut)}.fn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.qz{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-align:left;margin-top:16px}.qt{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}.qb{height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0 16px}.qb div{height:100%;background:linear-gradient(90deg,#0ea5e9,#8b5cf6);transition:width .3s}.qq{font-size:20px;font-weight:700;line-height:1.4}.op{display:block;width:100%;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;margin:9px 0;min-height:46px}.op:hover:not(:disabled){border-color:var(--sky)}.op:disabled{cursor:default}.op.r{border-color:#16a871;background:var(--grnbg)}.op.w{border-color:var(--red);background:var(--redbg)}.xp{border-left:4px solid var(--sky);background:var(--skybg);border-radius:0 10px 10px 0;padding:11px 15px;margin-top:12px}.big{font-size:46px;font-weight:800;color:var(--vio);line-height:1.2}
+
+.paperw{max-width:860px;margin:auto;padding:30px 20px 70px}.paperw h1{font-size:30px}.paperw>p{color:var(--mut);margin:4px 0 12px}.paper{background:#fff;border:1px solid #cfd8e6;box-shadow:0 8px 26px #1c274014;border-radius:6px;padding:28px 34px;margin-top:16px;font-size:16px}.phead{display:grid;grid-template-columns:1fr auto;gap:4px 16px;border-bottom:2px solid var(--ink);padding-bottom:12px}.phead b{font-size:20px}.phead span{color:var(--mut);font-size:14px}.ptab{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.ptab td,.ptab th{border:1px solid #9aa6bb;padding:4px 8px;text-align:center}.ptab th{background:var(--soft)}.part{font-weight:800;margin:20px 0 6px;font-size:17px}.scn{background:var(--soft);border-left:4px solid var(--ink);padding:10px 14px;margin:8px 0 4px;font-style:italic}.pq{margin:16px 0 0}.pq>p b{white-space:nowrap}.pq textarea{display:block;width:100%;margin-top:8px;min-height:64px;font:16px/1.5 var(--hand);border:1px solid #b7c3d6;border-radius:4px;padding:8px 10px;background:repeating-linear-gradient(#fff 0 31px,#dbe6f5 31px 32px);resize:vertical}.pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.pa .btn{min-height:40px;padding:6px 12px;font-size:14px}.key{margin-top:10px;border:1.5px solid #16a871;border-radius:8px;padding:10px 14px;background:#f6fdf9;font-size:15px}.key .ans{font-weight:800;color:var(--grn)}.key .acc{margin-top:4px}.key .ref{margin-top:6px;font-size:14px;color:var(--mut);font-style:italic}.selfm{display:inline-flex;gap:4px;margin-left:auto}.selfm[hidden]{display:none}.selfm button{border:1.5px solid var(--line);background:#fff;border-radius:8px;min-width:44px;min-height:40px;font-weight:700;font-size:14px}.selfm button[aria-pressed=true]{background:var(--grn);border-color:var(--grn);color:#fff}.ptotal{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:12px;font-weight:800;font-size:18px}
+
+dialog{border:0;border-radius:14px;padding:10px;max-width:min(96vw,1000px);box-shadow:0 20px 60px #0006}dialog::backdrop{background:#1c2740b3}dialog img{display:block;max-width:100%;max-height:80vh}dialog p{font-size:14px;color:var(--mut);margin:6px 4px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+@media(max-width:900px){.tabs{margin-left:0}.layout{display:block}.side{position:static;height:auto;border:0;background:none;padding:14px 16px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}.side h4{display:none}.side a{background:#fff;border:1px solid var(--line);border-radius:99px;white-space:nowrap;flex:none;min-height:42px;padding:6px 14px}.content{padding:18px 18px 70px}.plan ol{grid-template-columns:1fr 1fr}.bw{grid-template-columns:1fr}.cap{min-height:80px;text-align:center}}
+@media(max-width:600px){table.cmp tr:first-child{display:none}table.cmp,table.cmp tbody{display:block}table.cmp tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:6px 0}table.cmp td{display:block;border:0;padding:3px 12px}table.cmp td:empty{display:none}table.cmp td:first-child{color:var(--sky)}table.cmp td:not(:first-child)[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";font-weight:700;color:var(--mut)}}
+@media(max-width:560px){.header{padding:10px 14px}.brand b{font-size:17px}.brand small{display:none}.hero,.cards,.plan,.mem,.check{padding-inline:16px}.content{padding-inline:10px}.topic{padding:18px 14px}.sl{display:none}.pt{font-size:25px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.card span{font-size:14px}.paper{padding:20px 16px}.fc{height:380px}.ff{padding:42px 18px 20px}.qz{padding:18px 15px}.th h2{font-size:20px}}
+</style></head><body>
+<header class="header"><div class="brand"><small>Human–Computer Interaction · Study Tool</small><b>Chapters 1–4 · Usability to Know Your User</b></div><div class="pill">Learned: <b id="cnt">0</b> / <span id="tot">0</span></div><nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav></header>
+<div id="app"><p style="padding:30px">Loading…</p></div>
+<dialog id="lb"><img id="lbImg" alt=""><p><span id="lbCap"></span><button class="btn" id="lbClose">Close ✕</button></p></dialog>
+<noscript><p style="padding:30px">This tool needs JavaScript. Please switch it on and reload.</p></noscript>
+<script>
+/* Handout 1 · Introduction to HCI (60 slides). Every slide point is in `pts`. */
+const C1 = {
+  id: 'c1', h: 1, ic: '📘', tab: 'Ch 1 · Intro', title: 'Chapter 1 · Usability of Interactive Systems',
+  sub: 'Handout 1, all 60 slides. What HCI is, why it matters, how we measure usability, and why it matters more in some systems than others.',
+  groups: [
+    { name: '1. The course', topics: [
+      { id: 'c1-course', t: 'Course information', sl: [1, 2, 3, 4, 5, 6, 27],
+        one: 'BSD-311 Human Computer Interaction. Final exam is <b>40%</b>; the slides are only an <b>outline</b> of the textbook.',
+        pts: [
+          '<b>Instructor:</b> Dr. MohammadNoor Injadat. Lecture Thursday 18:00–21:00, room MGT-203.',
+          '<b>Communication:</b> events and announcements by Feast-connect e-mail; <b>Moodle</b> for news and updates, materials, and assignment and test marks.',
+          ['<b>Course objectives</b> (5): when you finish you should be able to:',
+            ['Use the techniques necessary to <b>design, build and evaluate</b> effective user interfaces.',
+             'Explain the <b>physical, psychological, and behavioral</b> characteristics of the user, and examine their impact on system performance.',
+             'Apply a <b>formal design process</b> that places the user’s needs at the forefront.',
+             '<b>Assess</b> the appropriateness of user interfaces in individual or group projects.',
+             'Exhibit effective <b>writing and presentation</b> skills in a team work project.']],
+          ['<b>Textbooks:</b>', ['S. Plaisant, C. Jacobs, E. Diakopoulos (2019), <i>Designing the User Interface: Strategies for Effective Human-Computer Interaction</i>, 6th ed., Pearson.', 'Hartson and Pyla (2012), <i>The UX Book: Process and Guidelines for Ensuring a Quality User Experience</i>, Morgan Kaufmann.']],
+          ['<b>CLOs → assessments</b> (slide 4):', [
+            '<b>CLO1</b> design, build, evaluate UIs (PLO 3, 6): Project, Midterm, Final.',
+            '<b>CLO2</b> explain the user’s characteristics (PLO 2): Quizzes/Assignments, Project, Midterm, Final.',
+            '<b>CLO3</b> apply a formal, user-first design process (PLO 2): Quizzes/Assignments, Project, Midterm, Final.',
+            '<b>CLO4</b> assess UIs in projects (PLO 3): Project.',
+            '<b>CLO6</b> writing and presentation in a team project (PLO 4, 7): Project.']],
+          '<b>Grading:</b> Assignments 20% · Projects 20% · Mid-Term 20% · Final Examination 40% = 100%.',
+          '<b>Learning resources:</b> slides and class material are on CUD Moodle. Slides give an <b>outline only</b>, so take your own notes. Slides <b>complement</b> the textbook, they <b>do not replace it</b>.',
+          '<b>Assignment</b> (slide 27): study the evolution of the GUI of the Windows operating system: the <b>history</b> of the evolution and the <b>features</b> evolution.'
+        ],
+        img: ['h1-s04'],
+        tip: 'Quiz 2 was all <b>CLO 3</b> (apply a design process that puts users first). Expect “Apply…”, “Choose…”, “Select… and give ONE reason” questions.' },
+      { id: 'c1-map', t: 'The chapter map', sl: [7],
+        one: '“Usability of Interactive Systems” has 4 parts.',
+        pts: ['1. Introduction', '2. Usability Goals and Measures', '3. Usability Motivations', '4. Goals for Our Profession'],
+        hook: '<b>I G M G</b>: “<b>I</b> <b>G</b>ot <b>M</b>y <b>G</b>rade”: Intro, Goals &amp; measures, Motivations, Goals for our profession.' }
+    ]},
+    { name: '2. Introduction', topics: [
+      { id: 'c1-hh', t: 'Human–human interface', sl: [8],
+        one: 'Before computers, think about how <b>people</b> interact: first impression, then conversation, then a relationship. Users meet an interface the same way.',
+        pts: ['How do we interact with each other?', ['<b>First impression</b>: appearance, dress, voice, posture', '<b>Initial conversations</b>', '<b>Developed relationship</b>']],
+        img: ['h1-s08'],
+        board: { kind: 'flow', n: ['👀 First impression', '💬 Initial conversation', '🤝 Relationship'], c: ['You judge a person by how they look and sound. A user judges an app by its first screen.', 'Then you talk. A user tries the first few actions.', 'With time you trust each other. A user keeps using an app that keeps working well.'] },
+        ex: ['A banking app with a messy first screen loses trust before you even log in (bad first impression).'] },
+      { id: 'c1-why', t: 'Why study human use of computers?', sl: [9],
+        one: 'Humans have <b>limitations</b>, errors are <b>costly</b>, and good <b>design can cope</b> with these limitations.',
+        pts: ['The human factors view:', ['humans have necessary <b>limitations</b>', ['<b>errors are costly</b> in terms of:', ['loss of <b>time</b>', 'loss of <b>money</b>', 'loss of <b>lives</b> in critical systems', 'loss of <b>morale</b> (ethic)']], '<b>design can cope</b> with such limitations!']],
+        hook: 'Errors cost <b>T M L M</b>: “<b>T</b>oo <b>M</b>any <b>L</b>ost <b>M</b>inutes”: Time, Money, Lives, Morale.',
+        ex: ['A nurse types 10 mg instead of 1.0 mg because the decimal point is tiny: a loss of lives in a critical system.'] },
+      { id: 'c1-hci', t: 'What HCI and UI design are', sl: [10, 17],
+        one: '<b>UI design</b> is a subset of <b>HCI</b>. HCI = the study, planning and design of how people and computers work together so the person’s needs are satisfied in the most effective way.',
+        pts: [
+          'User interface design is a <b>subset</b> of a field of study called human-computer interaction (HCI).',
+          'HCI is the study, planning, and design of how people and computers work together so that a person’s needs are satisfied in the most effective way.',
+          ['HCI designers must consider:', ['What people <b>want and expect</b>', 'What <b>physical limitations and abilities</b> people possess', 'What people find <b>enjoyable and attractive</b>', 'What <b>technical characteristics and limitations</b> the computer hardware and software have']],
+          '<b>Definition of HCI</b> (slide 17): Human-computer interaction is a discipline concerned with the <b>design, evaluation and implementation</b> of interactive computing systems for human use and with the study of major phenomena surrounding them.'
+        ],
+        hook: 'Designers consider <b>W P E T</b>: “<b>W</b>e <b>P</b>lan <b>E</b>very <b>T</b>hing”: Want, Physical, Enjoyable, Technical. The definition is <b>D-E-I</b>: Design, Evaluation, Implementation.',
+        tip: 'If asked to define HCI, write the slide 17 sentence and name all three: <b>design, evaluation, implementation</b>.' },
+      { id: 'c1-around', t: 'Interfaces around us (examples)', sl: [11, 12, 13, 14, 15, 16],
+        one: 'Six picture slides showing how wide HCI is: phones, desktops, big screens, websites, video and wearables.',
+        pts: [
+          '<b>Smart phones</b> have high-quality displays, fast Internet connections, many sensors and support a huge variety of applications.',
+          '<b>Apple Mac OS X</b> showing Picasa for photo browsing and Google Maps in a web browser. The <b>Dock</b> at the bottom is a menu of frequently accessed items whose icons grow larger on mouse-over.',
+          '<b>Ben Shneiderman</b> at a standing desk with two high-resolution screens: an MS Word document (six pages visible), two web browsers and Outlook e-mail in Windows.',
+          'The <b>Amazon.com</b> site showing the books published by Jen Golbeck. <b>Facebook</b> makes book and product recommendations based on a user’s personal history with the site.',
+          '<b>YouTube</b> showing NASA TV with related videos on the side. The NASA video shows a control center with multiple large wall displays and workstations.',
+          'Two <b>children</b> learn about the human body using a wearable <b>e-textile shirt</b> that shows real-time visualizations of how the body works, with “organs” of embedded LED lights and sound.'
+        ],
+        img: ['h1-s11', 'h1-s12', 'h1-s13', 'h1-s14', 'h1-s15', 'h1-s16'] },
+      { id: 'c1-imp', t: 'Importance of HCI: advantages', sl: [18],
+        one: 'Good HCI improves performance, lowers life-cycle cost, and makes systems accepted, easy to use and easy to learn.',
+        pts: [['<b>Impacts:</b>', ['Overall System Performance', 'Total Life Cycle Costs', 'User Acceptance']], '<b>Ease-of-Use</b>', ['<b>Ease-of-Learning</b>', ['Amount of learning necessary to reach an acceptable level of productivity']]],
+        hook: '<b>P C A U L</b>: “<b>P</b>lease <b>C</b>all <b>A</b>unt <b>U</b>m <b>L</b>ater”: Performance, Cost, Acceptance, Use, Learning.' },
+      { id: 'c1-prob', t: 'Importance of HCI: problems', sl: [19, 20, 21],
+        one: 'Poor HCI makes projects late and costly, and most “bugs” are really <b>design problems</b> from misunderstood requirements.',
+        pts: [
+          ['<b>Marketplace</b> problems (slide 19):', ['Projects are late &amp; over budget', 'Usability flaws are found by customers after the product is released', ['<b>Bottom line:</b>', ['lost revenue', 'lost credibility', 'depressed stock value']]]],
+          ['Programming well-designed GUIs can be very difficult:', ['defining user requirements', 'writing help text', 'achieving consistency']],
+          'Traditional software methods &amp; tools don’t address HCI needs.',
+          'About <b>50% of code</b> is UI-related.',
+          'Communication gaps between <b>Software Engineering (SE)</b> and HCI: architectures, processes, methods and vocabulary.',
+          'Excessive life-cycle costs of reworking poor-quality software that fails to meet user requirements.',
+          'The quality of the UI can “<b>make or break</b>” a software product.',
+          'A majority of errors are <b>not actually coding bugs</b>, but design problems due to misunderstanding and miscommunication of user requirements.',
+          'More emphasis must be given to HCI/UI.'
+        ],
+        tip: 'Remember the number: <b>about 50%</b> of code is UI code.' },
+      { id: 'c1-ui', t: 'Defining the user interface', sl: [22],
+        one: 'The UI is the part of the computer people can <b>see, hear, touch, talk to</b>, understand or direct. It has two parts: <b>input</b> and <b>output</b>.',
+        pts: [
+          'The user interface is the part of a computer and its software that people can see, hear, touch, talk to, or otherwise understand or direct.',
+          '<b>Input</b> is how a person communicates his or her needs or desires to the computer.',
+          '<b>Output</b> is how the computer conveys the results of its computation and requirements to the user.',
+          'Proper interface design provides a mix of well-designed input and output mechanisms that satisfy the user’s <b>needs, capabilities, and limitations</b> in the most effective way possible.'
+        ],
+        ex: ['Input: typing a search, tapping a button, saying “Hey Siri”.', 'Output: the results list, a beep, a vibration.'] },
+      { id: 'c1-iter', t: 'Iterative design process', sl: [23, 43],
+        one: 'Design → Implement → Evaluate, and go round <b>again and again</b> with feedback and refinement.',
+        pts: [
+          '<b>Influences:</b> Design, Implementation, Evaluation.',
+          'Actual development should have <b>several iterations</b> of: Feedback, Design Refinement.',
+          'Diagram: <b>Design</b> is influenced by standards, requirements, guidelines, experience and evaluation → <b>Specification</b> → <b>Implementation</b> (prototype, simulate, build) → <b>Evaluation</b> (usability lab testing, human factors studies) → back to Design.',
+          'Slide 43 “Iterative”: <b>Design → Implement → Use &amp; Evaluate</b> → Design…'
+        ],
+        img: ['h1-s23', 'h1-s43'],
+        board: { kind: 'cycle', n: ['✏️ Design', '🔧 Implement', '🧪 Use & evaluate'], c: ['Design, using standards, requirements, guidelines and experience. The result is a specification.', 'Implement it: prototype, simulate or build.', 'Evaluate it: usability lab testing and human factors studies.', 'The feedback goes back into the design. Repeat until it is good.'] } }
+    ]},
+    { name: '3. Usability', topics: [
+      { id: 'c1-usab', t: 'Usability and its 5 measures', sl: [24, 25],
+        one: '<b>Usability</b> is a qualitative attribute that assesses <b>how easy</b> user interfaces are to use. Five human factors measure it.',
+        pts: [
+          '<b>Usability</b> is a qualitative attribute that assesses how easy user interfaces are to use.',
+          ['Five human factors are central to community evaluation:', [
+            '<b>Time to learn</b>: how long does it take typical members of the community to learn relevant tasks?',
+            '<b>Speed of performance</b>: how long does it take to perform relevant benchmark tasks?',
+            '<b>Rate of errors by users</b>: how many and what kinds of errors are made during benchmark tasks?',
+            '<b>Retention over time</b>: how well do users keep their knowledge after an hour, a day, or a week?',
+            '<b>Subjective satisfaction</b>: how much did users like using various aspects of the interface?']]
+        ],
+        hook: '<b>T S R R S</b>: “<b>T</b>ired <b>S</b>tudents <b>R</b>arely <b>R</b>emember <b>S</b>tuff”: Time to learn, Speed, Rate of errors, Retention, Satisfaction.',
+        ex: ['Testing a uni portal: new students learn “register a course” in 5 min (time to learn), do it in 40 s (speed), 1 in 10 picks the wrong section (errors), still remember next semester (retention), rate it 4/5 (satisfaction).'],
+        tip: 'These 5 come back on slide 55. Learn them once, use them twice.' },
+      { id: 'c1-good', t: 'Guidelines to have a good UI', sl: [26],
+        one: 'Four things to get right: <b>navigation, display, attracting the user, ease of data entry</b>.',
+        pts: ['<b>Navigation</b>: navigation of the interface', '<b>Display</b>: organizing the display (OUTPUT)', '<b>Attracting the user</b>: marking, size, color, blinking, audio, etc.', '<b>Ease of data entry</b>: flexibility for user control of data entry (INPUT)'],
+        hook: '<b>N D A E</b>: “<b>N</b>ever <b>D</b>isplay <b>A</b>ngry <b>E</b>mojis”.',
+        tip: 'Display = <b>output</b>, ease of data entry = <b>input</b>. The slide says this in brackets.' },
+      { id: 'c1-cons', t: 'Key principle: consistency', sl: [28],
+        one: 'Keep the <b>look and feel</b> the same, so users can reuse what they already know. Do it with <b>standards</b>.',
+        pts: ['Maintaining consistency in the look and feel is essential to good HCI.',
+          ['<b>Advantages:</b>', ['helps the user develop an accurate <b>model</b> of the system’s user environment', 'care for user <b>acceptance</b>', 'allows users to apply <b>old skills</b> to new applications and programs']],
+          '<b>How?</b> → create HCI <b>standards</b> (apply international standards, organization standards, etc.)'],
+        ex: ['Ctrl+C means copy in Word, Excel and Chrome, so you never relearn it.'] },
+      { id: 'c1-proto', t: 'Rapid prototyping & development tools', sl: [29, 30, 31],
+        one: 'A prototype is an early “<b>test-drive</b>” to get user feedback while changes are still cheap.',
+        pts: [
+          'A “test-drive” early in the design process to gain user feedback.',
+          ['<b>Early feedback is essential!</b>', ['Refine a UI spec', 'Better chance to gain wider acceptance', 'Allows the developer to explore solutions while still technically &amp; economically feasible']],
+          ['Feedback gives (slide 30):', ['reduced customer support and service costs', 'reduced customer training costs', 'increased user productivity', 'avoidance of costly delays in the schedule, by fixing major usability problems before going to market']],
+          ['<b>Development tools</b> vary greatly in capabilities (slide 31):', ['ability to allow rapid modifications', 'to create functional prototypes', 'to deal with interactive graphics', 'to generate directly usable code', 'degree of programming skill required to use them']]
+        ],
+        ex: ['A paper sketch of a food-ordering app shown to 5 customers on Monday costs nothing to change. The same change after launch costs weeks.'] },
+      { id: 'c1-trend', t: 'Industry trends & usability metrics', sl: [32],
+        one: 'Competition pushes for better UIs, so companies run usability evaluations and use usability metrics.',
+        pts: ['Growing competitive pressure for improved user interfaces for computer software.',
+          ['<b>Usability evaluations:</b>', ['Observation of user groups', 'Quantitative and qualitative measurements']],
+          ['<b>Usability metrics:</b> the Usability Context Analysis guide', ['The Evaluation Design Manager', 'The (user) Performance Measurement Method', 'The DRUM video analysis tool', 'The User-Perceived Quality Method (SUMI)', 'Method for Measurement of Cognitive Workload', 'The Analytic Measurement Method (SANE)']]] },
+      { id: 'c1-forr', t: 'Example: usability of websites (Forrester)', sl: [33, 34, 35, 36],
+        one: 'Forrester’s answer is <b>scenario design</b>: know who the users are, their goals, and how they reach them.',
+        pts: ['How well do web sites follow usability principles? A study by <b>Forrester Research, Inc.</b>, built on 3 main questions.',
+          'Slide 34 picture: “Scenario design focuses on helping users achieve their goals”: <i>Who are your users?</i> → <i>How well does your site help users achieve their goals?</i> → <i>What are their goals?</i>',
+          ['<b>The proposed solution: Scenario Design</b>, “The Secret To Site Success”:', ['1. Who are your users?', '2. What are their goals?', '3. How can users achieve their goals?']],
+          ['<b>Avoid common errors:</b>', ['Prioritize users over designers', 'Make it easy to start scenarios on the home page', 'Designers create static pages, not active screens']],
+          'Slide 36: <b>United Air Lines’</b> site packs pages with content and function.'],
+        img: ['h1-s34', 'h1-s36'],
+        board: { kind: 'flow', n: ['👤 Who are your users?', '⭐ What are their goals?', '🧭 How can they achieve them?'], c: ['First, name the users.', 'Then their goals.', 'Then design the path from user to goal.'] },
+        hook: 'Scenario design = <b>Who · What · How</b>.' },
+      { id: 'c1-req', t: 'Usability requirements', sl: [37],
+        one: 'Goals: <b>usability, universality, usefulness</b>. Reach them with planning, sensitivity to user needs, requirements analysis and testing.',
+        pts: [['<b>Goals:</b>', ['Usability', 'Universality', 'Usefulness']], 'Define, measure', ['<b>Achieved by:</b>', ['Planning', 'Sensitivity to user needs', 'Devotion to requirements analysis', 'Testing']]],
+        img: ['h1-s37'],
+        hook: 'The 3 <b>U</b>s: <b>U</b>sability, <b>U</b>niversality, <b>U</b>sefulness.' },
+      { id: 'c1-bad', t: 'Bad interfaces', sl: [38, 39, 40, 41, 42],
+        one: 'Bad interfaces are <b>encumbering, confusing, slow</b> and lose <b>trust</b>. Good design is hard because of culture, platforms and many kinds of users.',
+        pts: [['Bad interfaces are:', ['Encumbering', 'Confusing', 'Slow', 'Trust problems (e.g. Windows crashing)']],
+          ['<b>What makes it hard?</b>', ['Varies by culture', 'Multiple platforms', 'Variety of users']],
+          '<b>The Bad</b> (slide 39): a paper <b>ballot</b> where the names on both sides point to one column of holes, so it is hard to tell which hole belongs to which candidate.',
+          '<b>The Bad</b> (slide 40): a <b>stove</b> with a row of knobs at the back; you cannot tell which knob controls which burner.',
+          '<b>The Bad</b> (slide 41): a road <b>sign</b> with a “no” symbol next to an arrow. Does it mean “turn right” or “do not turn right”?',
+          '<b>The Ugly</b> (slide 42): a junction with <b>too many traffic lights</b>; the driver cannot tell which light is theirs.'],
+        img: ['h1-s38', 'h1-s39', 'h1-s40', 'h1-s41', 'h1-s42'],
+        hook: 'Bad = <b>E C S T</b>: “<b>E</b>very <b>C</b>lick <b>S</b>eems <b>T</b>errible”: Encumbering, Confusing, Slow, Trust.' },
+      { id: 'c1-sicp', t: 'Standardization, integration, consistency, portability', sl: [44, 45, 46, 47, 54],
+        one: 'Four goals: <b>same features</b> across apps, apps that <b>work together</b>, <b>consistency</b> everywhere, and data that <b>moves</b> between systems.',
+        pts: [
+          '<b>Standardization</b>: common user-interface features across multiple applications (Apple, Web, Windows, smart phones). Use pre-existing industry standards where they exist to aid learning and avoid errors (e.g. the <b>W3C</b> and <b>ISO</b> standards).',
+          '<b>Integration</b>: the integration of all applications into the platform environment, across application packages and file formats. The product should be able to run across different software tools and packages (e.g. Unix).',
+          ['<b>Consistency</b>: a major objective, within and across applications:', ['compatibility across different product versions', 'compatibility with related paper and other non-computer based systems', 'use common action sequences, terms, units, colors, etc. within the program']],
+          '<b>Portability</b>: convert data and interfaces across multiple hardware and software environments (Word / HTML / PDF / ASCII / Flash).'
+        ],
+        hook: '<b>S I C P</b>: “<b>S</b>tudents <b>I</b>n <b>C</b>lass <b>P</b>ass”.',
+        ex: ['Standardization: every phone app has “back” top-left.', 'Integration: a photo from Gallery opens straight in WhatsApp.', 'Portability: save a Word file as PDF.'] },
+      { id: 'c1-cheap', t: 'Screen design: Cheap Shop', sl: [48],
+        one: 'Two screens of one catalog store swap their function keys. That breaks <b>consistency</b>.',
+        pts: ['Screen 1: Purchaser (name, phone, postal code, province, city, delivery address, today’s date, credit card no.) and Catalog Item (number, quantity, cost/item, total), Balance Owing, buttons <b>Next Catalog Item (PF5)</b> and <b>Trigger Invoice (PF8)</b>.',
+          'Screen 2: only Catalog Item and Balance Owing, buttons <b>Next Catalog Item (PF8)</b> and <b>Trigger Invoice (PF5)</b>.',
+          'The same key does different things on the two screens, so a user who learned screen 1 will press PF5 on screen 2 and send the invoice by mistake.'],
+        img: ['h1-s48'],
+        tip: 'If shown this, say: <b>inconsistent</b>, the same action (PF5) gives a different result. Fix: keep PF5 = Next and PF8 = Invoice on every screen.' },
+      { id: 'c1-stages', t: 'Interface design & usability engineering', sl: [49],
+        one: 'Five stages from idea to updates.',
+        pts: ['Stage 1: Develop product <b>concept</b>', 'Stage 2: Research and needs <b>analysis</b>', 'Stage 3: Design concepts &amp; key screen <b>prototype</b>', 'Stage 4: <b>Iterative</b> design and refinement', 'Stage 5: <b>Maintenance</b> and updates'],
+        board: { kind: 'flow', n: ['💡 Concept', '🔎 Analysis', '🖼️ Prototype', '🔁 Iterate', '🛠️ Maintain'], c: ['1. Develop the product concept.', '2. Research and needs analysis.', '3. Design concepts and a key screen prototype.', '4. Iterative design and refinement.', '5. Maintenance and updates.'] },
+        hook: '<b>C A P I M</b>: “<b>C</b>ats <b>A</b>re <b>P</b>robably <b>I</b>n <b>M</b>y bed”.' }
+    ]},
+    { name: '4. Usability goals & measures', topics: [
+      { id: 'c1-designers', t: 'Successful and great designers', sl: [50, 51],
+        one: 'Successful designers go beyond “user friendly” and study users and evidence. Great designers also care about emotion.',
+        pts: [['<b>Successful designers:</b>', ['Go beyond vague notions of “user friendliness”, “intuitive”, and “natural”, doing more than simply making checklists of subjective guidelines', 'Have a detailed understanding of the diverse community of users and the tasks that must be accomplished', 'Study evidence-based guidelines and follow the research literature when necessary', 'US Web Design Standards (link on the slide)']],
+          ['<b>Great designers:</b>', ['Are deeply committed to enhancing the user experience, which strengthens their resolve when they face difficult choices, time pressures, and tight budgets', 'Are aware of the importance of eliciting emotional responses, attracting attention with animations, and playfully surprising users']]] },
+      { id: 'c1-needs', t: 'Ascertain needs & ensure reliability', sl: [52, 53],
+        one: 'Find <b>all</b> the tasks users need (even rare ones) and make the system <b>reliable, available, error-free and secure</b>.',
+        pts: [['<b>Ascertain the user’s needs:</b>', ['Determine what tasks and subtasks must be carried out', 'Include tasks which are only performed occasionally (common tasks are easy to identify)', 'Functionality must match need, or else users will reject or underutilize the product']],
+          ['<b>Ensure reliability:</b>', ['Actions must function as specified', 'Database data displayed must reflect the actual database', 'Appease the user’s sense of mistrust', 'The system should be available as often as possible', 'The system must not introduce errors', 'Ensure the user’s privacy and data security by protecting against unwarranted access, destruction of data, and malicious tampering']]],
+        ex: ['A pharmacy app must include “transfer a prescription” even if only 2% of users ever do it.'] },
+      { id: 'c1-comm', t: 'Target community, the 5 factors, trade-offs', sl: [55, 56],
+        one: 'Define <b>who</b> the users are and <b>which tasks</b>, measure the 5 human factors, and accept that designs involve <b>trade-offs</b>.',
+        pts: ['Define the target user community and class of tasks associated with the interface.',
+          'Communities evolve and change (e.g. the interface to information services for the U.S. Library of Congress).',
+          ['5 human factors central to community evaluation:', ['<b>Time to learn</b>: how long for typical members to learn relevant tasks?', '<b>Speed of performance</b>: how long to perform relevant benchmarks?', '<b>Rate of errors</b>: how many and what kinds of errors during benchmark tasks?', '<b>Retention over time</b>: frequency of use and ease of learning help make for better user retention', '<b>Subjective satisfaction</b>: allow for user feedback via interviews, free-form comments and satisfaction scales']],
+          ['<b>Trade-offs</b> in design options frequently occur (slide 56):', ['Changes to the interface in a new version may create consistency problems with the previous version, but may improve the interface in other ways or add needed functionality', 'Design alternatives can be evaluated by designers and users via <b>mockups</b> or <b>high-fidelity prototypes</b>', 'The basic trade-off: getting feedback <b>early and cheaply</b> versus having a <b>more authentic</b> interface evaluated']]],
+        tip: 'Slide 55 adds <b>how</b> to measure satisfaction: interviews, free-form comments, satisfaction scales.' }
+    ]},
+    { name: '5. Usability motivations', topics: [
+      { id: 'c1-motiv', t: 'Usability motivations: 3 kinds of systems', sl: [57, 58, 59, 60],
+        one: 'Many interfaces are poorly designed in every domain, but what matters most changes with the kind of system.',
+        table: [['', '🚨 Life-critical', '🏦 Industrial &amp; commercial', '🎮 Office, home &amp; entertainment'],
+          ['Examples', 'Air traffic control, nuclear reactors, power utilities, police and fire dispatch, medical equipment', 'Banking, insurance, order entry, inventory management, reservation, billing, point-of-sales', 'Word processing, e-mail, computer conferencing, video games, educational packages, search engines, mobile devices'],
+          ['What matters', 'High costs, reliability and effectiveness are expected', 'Ease of learning (to reduce training costs); speed and error rates relative to cost; speed matters because of the number of transactions', 'Ease of learning, low error rates and subjective satisfaction are paramount: use is often discretionary and competition fierce'],
+          ['Training', 'Lengthy training periods are acceptable despite the cost, to give error-free performance and avoid low-frequency but high-cost errors', 'Keep training short and cheap', 'Infrequent use means interfaces must be intuitive and easy to use; online help is important'],
+          ['Satisfaction', 'Less of an issue: users are well motivated', 'Fairly important, to limit operator burnout', 'Paramount'],
+          ['Extra', 'Example (slide 58): the Wand timeline view of a patient record in Allscripts’ ambulatory Electronic Health Record iPad app', '', 'Choosing functionality is hard: a wide range of novice and expert users; competition causes the need for low cost; new games and gaming devices!']],
+        pts: [],
+        img: ['h1-s58'],
+        hook: 'Satisfaction goes <b>low → fair → top</b> as you move from life-critical → commercial → home.',
+        tip: 'Favourite question: “In which domain is lengthy training acceptable?” → <b>life-critical</b>. “Where is satisfaction paramount?” → <b>office, home, entertainment</b>.' }
+    ]}
+  ]
+};
+
+/* Handout 2 · Characteristics of Graphical & Web User Interfaces (35 slides) */
+const C2 = {
+  id: 'c2', h: 2, ic: '🖥️', tab: 'Ch 2 · GUI & Web', title: 'Chapter 2 · Characteristics of Graphical & Web User Interfaces',
+  sub: 'Handout 2, all 35 slides (covers CLOs 2 and 3). Interaction styles, what makes a GUI, GUI vs Web, the design principles, the 8 golden rules and essential UI prototyping.',
+  groups: [
+    { name: '1. Theories, principles, guidelines', topics: [
+      { id: 'c2-tpg', t: 'Theories, principles, guidelines', sl: [1, 2, 3],
+        one: 'Three levels of advice: <b>theories</b> (high level), <b>principles</b> (mid level), <b>guidelines</b> (specific and practical).',
+        pts: ['Chapter topics (slide 2): Introduction · Interaction Styles · Characteristics of the GUI · Characteristics of the Web UI · GUI versus Web Design · Principles of UI Design · Practical: Essential UI prototyping.',
+          ['<b>Theories</b>: high level (includes models)', ['Describe systems, objects, actions with consistent terminology for teaching, education, and communication', 'Help predict performance']],
+          ['<b>Principles</b>: mid-level', ['Analyze and compare competing designs']],
+          ['<b>Guidelines</b>: specific and practical', ['Cures for design problems', 'Cautions for potential danger', 'Reminders based on experience']],
+          ['<b>Why have guidelines, principles, and theories?</b>', ['Make efficient, proven decisions', 'Do not repeat mistakes of the past', 'In a rush, can make mistakes']],
+          'The slide draws a pyramid: <b>Theories</b> at the top (few, general), <b>Principles</b> in the middle, <b>Guidelines</b> at the bottom (many, specific).'],
+        img: ['h2-s03'],
+        board: { kind: 'stack', n: ['🔺 Theories', '🔷 Principles', '🟪 Guidelines'], c: ['Top: theories. High level, describe and predict (e.g. how long reading or pointing takes).', 'Middle: principles. Used to analyse and compare designs.', 'Bottom: guidelines. Specific practical rules: cures, cautions, reminders.'] },
+        ex: ['Theory: “pointing time grows with distance”. Principle: “keep things the user needs close together”. Guideline: “put OK and Cancel next to each other at the bottom right”.'],
+        hook: 'Guidelines = <b>Cures, Cautions, Reminders</b> (“<b>C C R</b>”).' }
+    ]},
+    { name: '2. Interaction styles', topics: [
+      { id: 'c2-styles', t: 'The 5 interaction styles', sl: [4, 5, 6],
+        one: 'An <b>interaction style</b> is the method by which the user and the computer communicate. There are five.',
+        pts: ['An interaction style is simply the method, or methods, by which the user and a computer system communicate with one another.',
+          ['Today the designer can choose from several styles in graphical system, Web page and application design:', ['Command Line', 'Menu Selection', 'Form Fill-in', 'Direct Manipulation', 'Anthropomorphic']],
+          'Slides 4 and 6 show one picture of each: <b>Style 1</b> a command prompt (command line) · <b>Style 2</b> a File menu with its parts labelled: menu name, menu bar, selected item, separator, menu item, shortcut, mnemonic, submenu arrow (menu) · <b>Style 3</b> a Replace dialog with fields (form fill-in) · <b>Style 4</b> dragging a file between Finder folders (direct manipulation) · <b>Style 5</b> humanoid robots (anthropomorphic).'],
+        img: ['h2-s04'],
+        hook: '<b>C M F D A</b>: “<b>C</b>an <b>M</b>y <b>F</b>riend <b>D</b>rive <b>A</b>gain?”',
+        game: { q: 'Which style is it?', items: [['Typing <code>dir</code> in a black window', 'Command Line'], ['Choosing “Save As…” from the File menu', 'Menu Selection'], ['Typing your name, e-mail and phone in boxes on a sign-up page', 'Form Fill-in'], ['Dragging a photo into the trash', 'Direct Manipulation'], ['Asking a voice assistant “What’s the weather?”', 'Anthropomorphic']], opts: ['Command Line', 'Menu Selection', 'Form Fill-in', 'Direct Manipulation', 'Anthropomorphic'] } },
+      { id: 'c2-cmd', t: 'Command line & menu selection', sl: [7],
+        one: '<b>Command line</b>: the oldest style, you type commands from memory. <b>Menu</b>: you pick from a set of options.',
+        pts: [['<b>Command Line</b>', ['The oldest and original user interaction style.', 'Requires the user to press a function key or type a command into a designated entry area on a screen.', ['Problems:', ['Commands must be remembered: no clues about what commands are available exist on the screen.', 'Commands can be cryptic with complex syntax.', 'Typing errors that can lead to user frustration.']], 'Example link on the slide: cocalc.com/projects (an online terminal).']],
+          ['<b>Menu Selection</b>', ['A menu is a set of options from which a user must choose.', 'On screens, the user selects a choice with a pointing device or keystroke.']]],
+        img: ['h2-s07'] },
+      { id: 'c2-form', t: 'Form fill-in & direct manipulation', sl: [8],
+        one: '<b>Form fill-in</b> collects information in fields, like a paper form. <b>Direct manipulation</b> lets you act on screen objects directly.',
+        pts: [['<b>Form Fill-in</b>', ['Very useful style for collecting information.', 'A typical form-structured screen contains a series of fields into which the user either types information or selects an option, or options, from a listing of choices.', 'Derived from paper forms.', 'Well-designed forms allow fast and easy entry of information.']],
+          ['<b>Direct Manipulation</b>', ['Enables the user to directly interact with elements presented on the screen.', 'Users typically select screen objects and actions by using pointing mechanisms.', 'Examples: Word Processors and Windows Explorer (the slide shows recycle-bin icons).']]],
+        img: ['h2-s08'] },
+      { id: 'c2-anth', t: 'Anthropomorphic (natural) style', sl: [9],
+        one: 'Giving the interface <b>human characteristics</b>: speech, eye movement, facial expressions.',
+        pts: ['Anthropomorphic is the attribution of human characteristics to user interfaces.', 'Natural interfaces include spoken natural language dialogues, eye movements, and facial expressions.', 'The development of these interfaces requires an understanding of human behavior:', ['how people interact with one another, the meaning of gestures and expressions, what people mean when they look at things, and so forth']],
+        img: ['h2-s09'],
+        ex: ['The slide’s picture is “Ask Jeeves”, a search site with a butler you asked questions in plain English. Today: Siri, Alexa, a chatbot.'] },
+      { id: 'c2-adv', t: 'Advantages and disadvantages of each style', sl: [10],
+        one: 'The table every exam likes. In the table, anthropomorphic is called <b>Natural</b>.',
+        table: [['Style', 'Advantages', 'Disadvantages'],
+          ['Command line', 'Powerful · Flexible · Conserves screen space', 'Requires learning · Intolerant of typing errors · Memorization is required'],
+          ['Menu', 'Reduces interaction complexity · Aids the decision-making process · Minimizes typing', 'Screen space · Complex menu hierarchy'],
+          ['Form fill-in', 'Humans are familiar with forms · Simplifies information entry · Requires minimal training', 'Screen space · Does not prevent typing errors'],
+          ['Direct manipulation', 'Faster learning · Easier remembering · Immediate feedback', 'Greater design complexity · Increased chance of screen disorder'],
+          ['Natural', 'No syntax problems', 'Difficult to implement']],
+        pts: [],
+        tip: '<b>Screen space</b> is an advantage for command line (it saves it) but a disadvantage for menus and forms (they use it). Examiners love that twist.' }
+    ]},
+    { name: '3. GUI and Web', topics: [
+      { id: 'c2-gui', t: 'Characteristics of the GUI (7)', sl: [11, 12, 13, 14],
+        one: 'A graphical system has seven defining concepts.',
+        pts: [
+          '<b>1. Sophisticated visual presentation</b>: windows, menus, icons, controls (scroll bars, buttons), a mouse or other pointing device, and the cursor.',
+          '<b>2. Pick-and-click interaction</b>: usually the mouse and its buttons. Move the pointer to the element (<b>pick</b>) and signal the action (<b>click</b>). Pointing allows rapid selection and feedback; the eye, hand and mind work smoothly together.',
+          '<b>3. Restricted set of interface options</b>: the alternatives available are what is presented on the screen (e.g. a printed document, web page, or slide presentation). This is called <b>WYSIWYG</b> (What You See Is What You Get).',
+          '<b>4. Visualization</b>: a technique for creating images, diagrams, or animations to communicate information.',
+          '<b>5. Object orientation</b>: a graphical system consists of <b>objects</b> (what people see on the screen) and <b>actions</b>. Three kinds of container objects: the <b>workplace</b> = the desktop, the storage area for all objects; <b>folders</b> = general-purpose containers for long-term storage; <b>workareas</b> = temporary storage folders for multiple objects currently being worked on.',
+          '<b>6. Use of recognition memory</b>: menus, prompting information, and instructional and help screens.',
+          '<b>7. Concurrent performance of functions</b>: graphic systems may do two or more things at one time; multiple programs may run simultaneously.'],
+        hook: '<b>S P R V O R C</b>: “<b>S</b>ome <b>P</b>eople <b>R</b>eally <b>V</b>alue <b>O</b>ur <b>R</b>ed <b>C</b>ar”.',
+        ex: ['Workplace = your desktop. Folder = “Documents”. Workarea = the open project window with 5 files you are editing now.'] },
+      { id: 'c2-web', t: 'Characteristics of the Web UI', sl: [15],
+        one: 'The Web started as <b>content</b> (pages to read), not data. Web <b>applications</b> collect and process data.',
+        pts: ['Initially, the design of navigation and the presentation of information. It was about <b>content, not data</b>.', 'Content- or information-focused interface design is typically called <b>Web page design</b>.', 'A <b>Web application</b> is usually designed to collect and process data.'],
+        ex: ['Web page: a news article. Web application: an online banking transfer form.'] },
+      { id: 'c2-vs', t: 'GUI versus Web design (10 differences)', sl: [16, 17, 18, 19, 20],
+        one: 'GUI is <b>controlled, standard and consistent</b>. The Web is <b>open, artistic and unpredictable</b>.',
+        table: [['Aspect', 'GUI', 'Web'],
+          ['Devices', 'Characteristics of interface devices are well defined', 'No assumptions about the user’s interface devices can be made'],
+          ['User focus', 'Well-defined applications and data; transactions and processes', 'Mainly information and navigation'],
+          ['User tasks', 'Install, configure, personalise, start, use, and upgrade applications', 'Link to sites, browse or read pages, download and save content'],
+          ['User’s conceptual space', 'Controlled and constrained by the application', 'Infinite and generally unorganized'],
+          ['Presentation elements', 'Windows, menus, controls…, generally standardized by toolkits and style guides', 'Two components: <b>browser</b> (a GUI app with traditional elements) and <b>page</b> (any mix of text, image, audio, video, animation)'],
+          ['Navigation', 'Structured menus, lists, trees, dialogs, wizards; paths constrained by design; standardized mechanisms', 'Users control it through links, bookmarks, and typed URLs'],
+          ['Visual style', 'Prescribed and constrained by toolkits (exceptions: entertainment and multimedia apps)', 'More artistic, unrestricted style is allowed and encouraged'],
+          ['System capability', 'Limited only by the hardware’s capability and the software’s sophistication', 'More constrained: limited by hardware, browser, software, and the page owner’s willingness to provide functions'],
+          ['Consistency', 'A major objective; toolkits and guidelines allow a degree of universal consistency', 'Lack of design standards → very little consistency across sites'],
+          ['User assistance', 'Integral part of most apps, through standard mechanisms such as Help menus', 'Web pages “do not yet provide similar help systems” (the lecturer notes: they do nowadays)']],
+        pts: [],
+        hook: '<b>D F T S P N V C C A</b>: “<b>D</b>o <b>F</b>riends <b>T</b>ext <b>S</b>o <b>P</b>eople <b>N</b>ever <b>V</b>isit? <b>C</b>all, <b>C</b>ome, <b>A</b>sk!”' }
+    ]},
+    { name: '4. Principles of UI design', topics: [
+      { id: 'c2-p1', t: 'Principles 1: accessibility → directness', sl: [21, 22, 23, 24],
+        one: 'Seven principles: accessibility, clarity, compatibility, configurability, consistency, control, directness.',
+        pts: ['<b>Accessibility</b>: systems should be usable, without modification, by as many people as possible.',
+          '<b>Clarity</b>: visually, conceptually, and linguistically clear, including visual elements, functions, metaphors, and words and text.',
+          ['<b>Compatibility</b>: provide compatibility with:', ['the user needs', 'the task and job (the organization of the system should match the tasks a person must do to perform the job)', 'the product (make new systems compatible with existing systems)']],
+          '<b>Configurability</b>: permit easy personalization, configuration, and reconfiguration of settings. It enhances a sense of control and encourages an active role in understanding.',
+          ['<b>Consistency</b>: a system should look, act, and operate the same throughout. Similar components should have a similar look, have similar uses, and operate similarly.', ['The same action should always yield the same result.', 'The function of elements should not change.', 'The position of standard elements should not change.']],
+          '<b>Control</b>: the user must control the interaction. Permit the user to customize the interface, but provide defaults.',
+          '<b>Directness</b>: provide direct ways to accomplish tasks. Available alternatives should be visible; the effect of actions on objects should be visible.'],
+        img: ['h2-s23'] },
+      { id: 'c2-p2', t: 'Principles 2: efficiency → visibility', sl: [25, 26, 27, 28],
+        one: 'Ten more: efficiency, familiarity, operability, flexibility, forgiveness, responsiveness, safety, simplicity, trade-offs, visibility.',
+        pts: ['<b>Efficiency</b>: minimize eye and hand movements and other control actions; anticipate the user’s wants and needs whenever possible.',
+          '<b>Familiarity</b>: use a language that is familiar to the user; use real-world metaphors.',
+          '<b>Operability</b>: ensure the design can be used by everyone, regardless of a person’s physical capabilities.',
+          '<b>Flexibility</b>: sensitive to the differing needs of users, allowing a level and type of performance based on each user’s knowledge and skills, experience, personal preference, and habits.',
+          '<b>Forgiveness</b>: tolerate and forgive common and unavoidable human errors; prevent errors whenever possible; protect against catastrophic errors; when an error does occur, provide constructive messages.',
+          '<b>Responsiveness</b>: rapidly respond to the user’s requests; provide immediate acknowledgment for all actions.',
+          '<b>Safety</b>: protect the user from making mistakes; provide visual cues, reminders, lists of choices, and other aids as necessary.',
+          '<b>Simplicity</b>: provide as simple an interface as possible (eliminate unnecessary elements, provide uniformity and consistency, introduce system components gradually).',
+          '<b>Trade-offs</b>: design guidelines often conflict. The designer weighs the alternatives and decides on trade-offs concerning accuracy, time, cost, and ease of use.',
+          ['<b>Visibility</b>: improve visibility through:', ['<b>Hierarchical organization</b>: places information or controls into logical categories, then hides them under a parent control such as a menu.', '<b>Context sensitivity</b>: presents and hides information and controls based on the existing system context (e.g. country and city drop-down lists).']]],
+        img: ['h2-s26'],
+        hook: 'All 17 in slide order: “<b>A C C C C C D</b> · <b>E F O F F R S S T V</b>”. Say: “<b>A</b>ll <b>C</b>ats <b>C</b>an <b>C</b>limb, <b>C</b>ats <b>C</b>an <b>D</b>ance; <b>E</b>very <b>F</b>ish <b>O</b>nly <b>F</b>loats <b>F</b>reely, <b>R</b>arely <b>S</b>wimming <b>S</b>lowly <b>T</b>owards <b>V</b>enice”.',
+        game: { q: 'Which principle does this screen follow?', items: [['Choosing a country changes the list of cities', 'Visibility (context sensitivity)'], ['“Are you sure you want to delete all files?”', 'Forgiveness'], ['A spinner appears the moment you press Pay', 'Responsiveness'], ['A “recycle bin” for deleted files', 'Familiarity'], ['Dark mode and font size can be changed in Settings', 'Configurability']], opts: ['Visibility (context sensitivity)', 'Forgiveness', 'Responsiveness', 'Familiarity', 'Configurability'] } },
+      { id: 'c2-golden', t: 'Eight golden rules of interface design', sl: [29],
+        one: 'Shneiderman’s eight golden rules.',
+        pts: ['1. Strive for <b>consistency</b>', '2. Cater to <b>universal usability</b>', '3. Offer informative <b>feedback</b>', '4. Design dialogs to yield <b>closure</b>', '5. <b>Prevent errors</b>', '6. Permit easy <b>reversal</b> of actions', '7. Support internal <b>locus of control</b>', '8. Reduce <b>short-term memory</b> load'],
+        hook: '<b>C U F C P R L M</b>: “<b>C</b>an <b>U</b> <b>F</b>ind <b>C</b>heap <b>P</b>izza, <b>R</b>eally <b>L</b>ate at <b>M</b>idnight?”',
+        ex: ['Closure: “Your order is placed ✓”. Reversal: Undo (Ctrl+Z). Locus of control: the user starts actions, the system does not surprise them.'],
+        tip: 'Chapter 3 slide 21 lists only <b>7</b> rules: it drops “cater to universal usability”.' }
+    ]},
+    { name: '5. Design process & prototyping', topics: [
+      { id: 'c2-proc', t: 'User interface design process', sl: [30],
+        one: 'Understand users → paper prototype → evaluate → dynamic prototype → evaluate → implement.',
+        pts: ['Analyse and understand user activities', 'Produce a <b>paper-based</b> design prototype → <b>design prototype</b>', 'Evaluate the design with end-users', 'Produce a <b>dynamic</b> design prototype → <b>executable prototype</b>', 'Evaluate the design with end-users', 'Implement the final user interface', 'The arrows loop back: after each evaluation you can return to the prototype step.'],
+        img: ['h2-s30'],
+        board: { kind: 'flow', n: ['🔎 Understand users', '📝 Paper prototype', '🧪 Evaluate', '💻 Dynamic prototype', '🧪 Evaluate', '🚀 Implement'], c: ['Analyse and understand user activities.', 'Produce a paper-based design prototype.', 'Evaluate it with end-users; loop back if needed.', 'Produce a dynamic (executable) prototype.', 'Evaluate again with end-users.', 'Implement the final user interface.'] } },
+      { id: 'c2-ess', t: 'Practical: essential UI prototyping', sl: [31, 32, 33, 34, 35],
+        one: 'A low-fidelity prototype of the <b>main ideas</b> of the UI, made with sticky notes, to capture <b>requirements</b>, not details.',
+        pts: ['The UI is the portion of software which the user directly interacts with.',
+          'An essential UI represents the general ideas behind the UI, but not the details.',
+          'It is the beginning point of the UI prototype for systems.',
+          'It models UI requirements through analysis and design, to result in the final UI for the system.',
+          'It focuses on <b>requirements</b>, not detailed UI design.',
+          'Goal: focus on the <b>usage</b> of your users to the system, not the system features.',
+          'Tools are simple: <b>whiteboards, flip chart papers and sticky notes</b>.',
+          'You specify <b>major UI elements</b> (a screen, HTML page, report) and <b>minor UI elements</b> (fields).',
+          ['The team iterates between 4 tasks:', ['1. Explore system usage', '2. Model major UI elements', '3. Model minor UI elements', '4. Explore the usability of a UI']],
+          'Slide 34 example: an essential UI prototype to <b>enroll a student in a seminar</b> (a use-case diagram next to a flip chart covered in sticky notes).',
+          'References: Ambler (2004) <i>The Object Primer</i>; agilemodeling.com “Essential (Low Fidelity) UI Prototypes”.'],
+        img: ['h2-s34'],
+        board: { kind: 'cycle', n: ['🔎 Explore usage', '🟨 Major elements', '🏷️ Minor elements', '✅ Explore usability'], c: ['Explore how users will use the system.', 'Model major UI elements: screens, pages, reports (big sticky notes).', 'Model minor UI elements: the fields on each (small sticky notes).', 'Explore the usability, then go round again.'] },
+        hook: 'Major = <b>screen, page, report</b>. Minor = <b>fields</b>.' }
+    ]}
+  ]
+};
+
+/* Handout 3 · The User Interface Design Process (27 slides) */
+const C3 = {
+  id: 'c3', h: 3, ic: '🛠️', tab: 'Ch 3 · Design Process', title: 'Chapter 3 · The User Interface Design Process',
+  sub: 'Handout 3, all 27 slides. How to measure usability, why interaction is difficult, pitfalls, the seven commandments, common problems and the five planes.',
+  groups: [
+    { name: '1. Usability & measuring it', topics: [
+      { id: 'c3-iso', t: 'Usability (ISO 9241) and how to measure it', sl: [1, 2, 3],
+        one: 'Usability = the <b>ease</b> with which people use a tool. Measure it with <b>effectiveness, efficiency, satisfaction</b>.',
+        pts: ['In design, <b>usability</b> is the study of the <b>ease</b> with which people can employ a particular <b>tool</b>.', 'Usability includes the methods of <b>measuring</b> usability and the study of the principles behind an object’s perceived efficiency. (Standard: <b>ISO 9241</b>.)',
+          ['<b>How to measure usability (metrics):</b>', ['<b>Effectiveness</b>: percent of tasks completed; ratio of successes to failures', '<b>Efficiency</b>: time to complete a task; percent or number of errors', '<b>User satisfaction</b>: rating scale for satisfaction with functions and features; number of times the user expresses frustration or anger']]],
+        img: ['h3-s02'],
+        hook: '<b>E E S</b>: “<b>E</b>asy, <b>E</b>xpress, <b>S</b>atisfied”.',
+        tip: 'Careful: “number of <b>errors</b>” is under <b>efficiency</b> here, not effectiveness.' },
+      { id: 'c3-ucd', t: 'Basic principles of user-centered design', sl: [4],
+        one: 'Four basics: <b>metrics</b>, a <b>comprehensive</b> interface, <b>keep the feedback going</b>, <b>document</b> the design.',
+        pts: ['Usability metrics', 'Design a comprehensive interface', 'Continue the feedback process', 'Document the interface design', 'Picture: a “Student Registration System” main screen with big buttons (Register Students, Print Grade Reports, Print Class Rosters, Help, Enter Grades, Exit System).'],
+        img: ['h3-s04'] },
+      { id: 'c3-ctrl', t: 'User interface controls', sl: [5],
+        one: 'Six common controls on a screen.',
+        pts: ['<b>Menu bar</b>: horizontal bar, typically at the top of the screen below the title bar, containing drop-down menus, or tabs.', '<b>Toolbar</b>: graphical control element on which on-screen buttons, icons, menus, or other input or output elements are placed.', '<b>Command button</b>', '<b>Dialog box</b>', '<b>Text box</b>', '<b>Toggle button</b> (the slide shows an on/off switch)'],
+        img: ['h3-s05'],
+        hook: '<b>M T C D T T</b>: “<b>M</b>y <b>T</b>eacher <b>C</b>an <b>D</b>raw <b>T</b>iny <b>T</b>urtles”.' }
+    ]},
+    { name: '2. Why interaction is difficult', topics: [
+      { id: 'c3-art', t: 'Articulation & the interaction cycle', sl: [6, 7],
+        one: 'The human <b>articulates</b> a task as input; the computer <b>presents</b> output; the human <b>observes</b> it. Errors happen at every hand-over.',
+        pts: ['<b>Articulation</b> is the way of saying things more clearly.', 'Articulation is generally considered a systematic process that will permit users to move from one level to the next without loss of time.',
+          'Slide 6 diagram: <b>Human</b> → articulation → <b>Input</b> → (performance) → <b>Computer</b> → presentation → <b>Output</b> → observation → Human. Input and output together are the <b>Interface</b>; everything happens inside an <b>Environment</b>, around a <b>Task</b>.',
+          ['<b>Why is interaction difficult?</b> (slide 7), the interaction loop:', ['Human: establish a goal', 'Formulate a plan', 'Translate to an action sequence', 'Articulation → Input (interface)', 'Output → Observation', 'Interpret the system state', 'Evaluate (back to the goal)']]],
+        img: ['h3-s06', 'h3-s07'],
+        board: { kind: 'cycle', n: ['🎯 Goal', '🗺️ Plan', '⌨️ Action sequence', '🖥️ Input → Output', '👀 Observe', '🤔 Interpret', '✅ Evaluate'], c: ['Establish a goal: “send this photo to Mum”.', 'Formulate a plan: open WhatsApp, pick the chat.', 'Translate into actions: tap, tap, attach.', 'Articulation puts it into the interface as input; the computer shows output.', 'Observe what the screen shows.', 'Interpret the system state: “two grey ticks, sent”.', 'Evaluate: was the goal met? If not, go round again.'] } },
+      { id: 'c3-gpt', t: 'Guidelines, principles, theories (again)', sl: [8],
+        one: 'Same three levels as Chapter 2, seen from the specific end.',
+        pts: [['<b>Guidelines</b>: most specific', ['Accumulate (and encapsulate) past experience and best practices', 'Lowest level']],
+          ['<b>Principles</b>: less specific', ['Mid-level', 'Help analyze and compare design alternatives']],
+          ['<b>Theories</b>: models &amp; explanation', ['Goal is to describe objects and actions with consistent terminology', 'Other theories are <b>predictive</b>, e.g. reading, pointing, and typing times']]] },
+      { id: 'c3-meta', t: 'Metaphors', sl: [9],
+        one: 'A metaphor uses a familiar real-world picture to explain a function.',
+        pts: ['The figure depicts a metaphor: a <b>globe with a chain link</b> over it, for <b>hyperlink</b> (Microsoft FrontPage toolbar, “Insert Hyperlink”).'],
+        img: ['h3-s09'],
+        ex: ['Trash can = delete. Floppy disk = save. Shopping cart = items to buy. Envelope = e-mail.'] }
+    ]},
+    { name: '3. Obstacles & pitfalls', topics: [
+      { id: 'c3-obs', t: 'General observations & common pitfalls', sl: [10, 11],
+        one: 'Nobody gets it right the first time, and teams fail when they skip users, prototypes and testing.',
+        pts: [['<b>General observations</b> (slide 10):', ['Nobody ever gets it right the first time.', 'Development is full of surprises.', 'Good design requires living in a sea of changes.', 'Making contracts to ignore change will never eliminate the need for change.', 'Designers need good tools.', 'You must have behavioral design goals like performance design goals.']],
+          ['<b>Common pitfalls</b> (slide 11):', ['No early analysis and understanding of the user’s needs and expectations.', 'Focus on using design features or components that are “neat” or “glitzy”, and forget the usability.', 'Little or no creation of design element prototypes.', 'No usability testing.', 'No common design team vision of user interface design goals.', 'Poor communication between members of the development team.']]],
+        img: ['h3-s11'],
+        hook: 'Pitfalls: <b>A N P T V C</b>: “<b>A</b>ll <b>N</b>ew <b>P</b>rojects <b>T</b>rip <b>V</b>ery <b>C</b>arelessly”: Analysis, Neat/glitzy, Prototypes, Testing, Vision, Communication.' },
+      { id: 'c3-isc', t: 'Information system components', sl: [12],
+        one: 'An information system has five parts.',
+        pts: ['Hardware', 'Software', 'Data', 'Processes', 'People'],
+        img: ['h3-s12'],
+        hook: '<b>H S D P P</b>: “<b>H</b>appy <b>S</b>tudents <b>D</b>o <b>P</b>ractice <b>P</b>apers”.',
+        tip: 'This links to commandment 7: integrate the design of <b>all</b> the system components.' },
+      { id: 'c3-seven', t: 'Designing for people: the seven commandments', sl: [13],
+        one: 'Seven rules for a user-first design team.',
+        pts: ['1. Provide a <b>multidisciplinary</b> design team.', '2. Solicit early and ongoing <b>user involvement</b>.', '3. Gain a complete <b>understanding of users</b> and their tasks.', '4. Create the <b>appropriate design</b>.', '5. Perform rapid <b>prototyping and testing</b>.', '6. <b>Modify and iterate</b> the design as much as necessary.', '7. <b>Integrate</b> the design of all the system components.'],
+        hook: '<b>T I U D P M I</b>: “<b>T</b>he <b>I</b>deal <b>U</b>ser <b>D</b>eserves <b>P</b>retty <b>M</b>uch <b>I</b>t-all”: Team, Involvement, Understand, Design, Prototype, Modify, Integrate.' }
+    ]},
+    { name: '4. Usability in detail', topics: [
+      { id: 'c3-def', t: 'Usability: definition and metrics', sl: [14, 15],
+        one: 'Usability = used <b>easily</b> (subjective) and <b>effectively</b> (performance). Slide 15 gives three lists of usability metrics.',
+        pts: ['The capacity to be used by humans <b>easily and effectively</b>, where:', ['<b>Easily</b> = to a specified level of <b>subjective assessment</b>', '<b>Effectively</b> = to a specified level of <b>human performance</b>'],
+          ['Usability metrics (slide 15), three lists:', ['List 1: Effective · Efficient · Error tolerant · User satisfaction', 'List 2: Learnability · Efficiency · Memorability · Errors · Satisfaction', 'List 3 (the “5 Es”): Effective · Efficient · Engaging · Error tolerant · Easy to learn']]],
+        hook: 'The 5 Es: <b>Effective, Efficient, Engaging, Error tolerant, Easy to learn</b>.' },
+      { id: 'c3-assess', t: 'Usability assessment in the design process', sl: [16],
+        one: 'Assess usability <b>early</b>, <b>everywhere</b>, and over the <b>whole</b> experience.',
+        pts: ['Begin at early stages', 'Apply throughout (everywhere)', 'Include the user’s entire experience'] },
+      { id: 'c3-prob', t: 'Common usability problems (10)', sl: [17],
+        one: 'Ten problems that appear in many systems.',
+        pts: ['1. Ambiguous menus and icons', '2. Languages that permit only single-direction movement through a system', '3. Input and direct manipulation limits', '4. Highlighting and selection limitations', '5. Unclear step sequences', '6. More steps to manage the interface than to perform tasks', '7. Complex linkage between and within applications', '8. Inadequate feedback and confirmation', '9. Lack of system anticipation and intelligence', '10. Inadequate error messages, help, tutorials, and documentation'],
+        ex: ['#2: a sign-up wizard with no Back button. #6: five screens of settings before you can send one message. #8: you press Pay and nothing shows if it worked.'] },
+      { id: 'c3-web', t: 'Web usability problems (11)', sl: [18],
+        one: 'Eleven problems special to websites.',
+        pts: ['1. Visual clutter', '2. Inefficient information readability', '3. Incomprehensible components', '4. Annoying distractions', '5. Confusing navigation', '6. Inefficient navigation', '7. Inefficient operations', '8. Excessive or inefficient page scrolling', '9. Information overload', '10. Design inconsistency', '11. Outdated or undated information'],
+        ex: ['Annoying distractions: auto-playing video ads. Outdated information: “Opening hours 2019”.'] },
+      { id: 'c3-meas', t: 'Practical measures & measurement criteria', sl: [19, 20],
+        one: 'Quick signs that usability is poor, and ten numbers you can count.',
+        pts: [['<b>Some practical measures of usability</b> (slide 19):', ['Are people asking a lot of questions?', 'Are people often reaching for a manual?', 'Are frequent annoyance responses heard?', 'Are there many irrelevant actions being performed?', 'Are there many things to ignore?', 'Do many people want to use the product?']],
+          ['<b>Some possible usability measurement criteria</b> (slide 20), metrics may have many criteria:', ['1. Time to complete a task', '2. Percentage of task completed', '3. Ratio of success to failures', '4. Time spent on errors', '5. Number of commands used', '6. Time spent using help and documentation', '7. Number of repetitions of failed commands', '8. Number of times the user loses control of the system', '9. Number of times the user expresses frustration', '10. Number of times the user expresses satisfaction']]],
+        more: ['Slide 20 also shows Table II.1 “Possible Usability Measurement Criteria” (from Tyldesley, 1988), 22 items:', ['1. Time to complete a task', '2. Percentage of task completed', '3. Percentage of task completed per unit time (speed metric)', '4. Ratio of successes to failures', '5. Time spent on errors', '6. Percentage or number of errors', '7. Percentage or number of competitors that do this better than the current product', '8. Number of commands used', '9. Frequency of help or documentation use', '10. Time spent using help or documentation', '11. Percentage of favorable to unfavorable user commands', '12. Number of repetitions of failed commands', '13. Number of runs of success and of failures', '14. Number of times the interface misleads the user', '15. Number of good and bad features recalled by users', '16. Number of available commands not invoked', '17. Number of regressive behaviors', '18. Number of users preferring your system', '19. Number of times users need to work around a problem', '20. Number of times the user is distracted from a work task', '21. Number of times the user loses control of a system', '22. Number of times the user expresses frustration or satisfaction']],
+        img: ['h3-s20'] },
+      { id: 'c3-rules', t: 'Rules of principles (7)', sl: [21],
+        one: 'The golden rules again, but only seven.',
+        pts: ['1. Strive for consistency', '2. Offer informative feedback', '3. Design dialogs to yield closure', '4. Prevent errors', '5. Permit easy reversal of actions', '6. Support internal locus of control', '7. Reduce short-term memory load'],
+        tip: 'Compared with Chapter 2’s 8 golden rules, this list leaves out <b>“cater to universal usability”</b>.' },
+      { id: 'c3-frus', t: 'Why it matters: frustrated users', sl: [22, 23],
+        one: 'Two picture-only slides: a man shouting at his computer, and a man bored and stuck at his keyboard. Poor design produces these feelings.',
+        pts: ['Slide 22: an angry user throwing up his hands at the screen (frustration, anger).', 'Slide 23: a tired user resting his head on his hand (boredom, confusion).', 'Chapter 4 names these: the <b>psychological responses to poor design</b>.'],
+        img: ['h3-s22', 'h3-s23'] }
+    ]},
+    { name: '5. The five planes & the steps', topics: [
+      { id: 'c3-planes', t: 'The five planes: strategy → surface', sl: [24, 25, 26],
+        one: 'Build a UI in five layers, from abstract (<b>strategy</b>) to concrete (<b>surface</b>). Prototyping focuses on the top three.',
+        pts: [['From abstract (bottom) to concrete (top), slide 24:', [
+            '<b>Strategy</b>: business goals drive user constituencies and contexts supported, to form strategy.',
+            '<b>Scope</b>: the places in the user interface are built to support user tasks.',
+            '<b>Structure</b>: defines navigation from place to place in the user interface.',
+            '<b>Skeleton</b>: describes screen layout and functional compartments in the screen.',
+            '<b>Surface</b>: describes finished visual design aspects.']],
+          ['Slide 25 groups them:', ['<b>Goals</b> (Strategy): business goals · user model with user goals · architectural goals based on context of use', '<b>Tasks</b> (Scope): user tasks &amp; activities, or use cases · technology independent', '<b>Tools</b> (Structure, Skeleton, Surface): navigation map · page wireframes · UI design guidelines']],
+          'Slide 26: “We’ll place our focus on tool-building: the <b>structure, skeleton &amp; surface</b>”, which are the <b>user interface prototyping activities</b>.'],
+        img: ['h3-s24', 'h3-s25', 'h3-s26'],
+        board: { kind: 'stack', n: ['🎨 Surface', '🦴 Skeleton', '🧭 Structure', '📋 Scope', '💡 Strategy'], rev: true, c: ['Strategy (bottom, most abstract): business goals and user goals.', 'Scope: the places in the UI that support user tasks (use cases).', 'Structure: navigation from place to place (navigation map).', 'Skeleton: screen layout and compartments (wireframes).', 'Surface (top, most concrete): finished visual design.'] },
+        hook: 'Bottom to top: <b>St Sc St Sk Su</b>: “<b>Str</b>ong <b>Sc</b>hools <b>Str</b>etch <b>Sk</b>inny <b>Su</b>perheroes”. Goals → Tasks → Tools.' },
+      { id: 'c3-steps', t: 'Steps for constructing user interfaces', sl: [27],
+        one: 'The list of steps the rest of the course follows. Chapter 4 starts with Step 1.',
+        pts: ['Step 1: Know your user or client (C)', 'Step 2: Understand the business function in question (C)', 'Step 3: Apply principles of good screen design (C, D)', 'Step 4: Develop system menus &amp; navigation (C, D)', 'Step 5: Select the appropriate kind of windows (C, D)', 'Step 6: Select the appropriate device-based controls (C)', 'Step 7: Choose the appropriate screen-based controls (C)', 'Step 9: Provide effective message, feedback, &amp; guidance (D)', 'Step 11: Create meaningful icons (C, D)', 'Step 12: Choose appropriate colors (D)', 'Step 13: Organize and layout windows (C, D)', 'Note: Steps 8 and 10 are not on this list. The slide marks each step C, D or both, without explaining the letters.'],
+        tip: 'Know the order of the first steps: <b>1 user → 2 business function → 3 screen design → 4 menus</b>.' }
+    ]}
+  ]
+};
+
+/* Handout 4 · Step 1: Know your user or client (slides 1–29; slide 30 opens Step 2, not included) */
+const C4 = {
+  id: 'c4', h: 4, ic: '👤', tab: 'Ch 4 · Step 1', title: 'Chapter 4 · Step 1: Know Your User or Client',
+  sub: 'Handout 4, slides 1 to 30 (slide 30 is only the title of Step 2, so this tab stops there). How people interact, the human characteristics that matter in design, and the user’s knowledge, tasks and physical characteristics.',
+  groups: [
+    { name: '1. How people interact', topics: [
+      { id: 'c4-consider', t: 'What to consider to create a usable system', sl: [1, 2, 3],
+        one: 'Step 1 = <b>know your user</b>. Seven things to understand about them.',
+        pts: ['Slide 2 repeats the steps for constructing user interfaces (Step 1 to Step 13, as in Chapter 3).',
+          ['What should you consider to create a usable system?', ['Understand how people interact with computers.', 'Understand the human characteristics important in design.', 'Identify the user’s level of knowledge and experience.', 'Identify the characteristics of the user’s needs, tasks, and jobs.', 'Identify the user’s psychological characteristics.', 'Identify the user’s physical characteristics.', 'Employ recommended methods for gaining understanding of users.']]],
+        tip: 'This list is the map of the whole chapter. Each line is one group in the sidebar.' },
+      { id: 'c4-cycle', t: 'The human action cycle', sl: [4],
+        one: 'Every interaction has three stages: form a <b>goal</b>, <b>execute</b> a plan, <b>evaluate</b> the result.',
+        pts: ['A <b>goal</b> is formed.', 'An <b>execution plan</b> is created and implemented.', 'The resulting actions taken are <b>evaluated</b>.'],
+        board: { kind: 'cycle', n: ['🎯 Form a goal', '▶️ Execute the plan', '🔍 Evaluate'], c: ['Goal: “I want to buy a bus ticket.”', 'Execute: open the RTA app, choose the route, pay.', 'Evaluate: is there a ticket on screen? If not, form a new goal and go round again.'] },
+        hook: '<b>G E E</b>: “<b>G</b>oal, <b>E</b>xecute, <b>E</b>valuate”, say it like “Gee!”.' },
+      { id: 'c4-trouble', t: 'Why people have trouble with computers', sl: [5],
+        one: 'Five reasons.',
+        pts: ['<b>Too much flexibility</b> (many functions)', '<b>Non-obvious design</b> (complex)', '<b>Fine distinctions</b> (differences)', '<b>Disparity in problem-solving strategies</b> (users are not at the same level)', '<b>Design inconsistency</b> (the same action may have different names: save, keep, list, write…)'],
+        hook: '<b>F N F D I</b>: “<b>F</b>ive <b>N</b>ervous <b>F</b>rogs <b>D</b>on’t <b>I</b>nteract”.' },
+      { id: 'c4-psy', t: 'Psychological responses to poor design', sl: [6],
+        one: 'What users <b>feel</b> when the design is poor.',
+        pts: ['<b>Confusion</b> (difficult patterns)', '<b>Anger</b>', '<b>Frustration</b> (unexpected results)', '<b>Panic or stress</b>', '<b>Boredom</b> (slow response times or long download times)'],
+        hook: '<b>C A F P B</b>: “<b>C</b>ats <b>A</b>te <b>F</b>ive <b>P</b>urple <b>B</b>ananas”.' },
+      { id: 'c4-phy', t: 'Physical responses to poor design', sl: [7],
+        one: 'What users <b>do</b> when the design is poor.',
+        pts: ['<b>Abandonment</b> (leave the system)', '<b>Partial use</b>', '<b>Indirect use</b>', '<b>Task modification</b> (change the task to meet user capabilities)', '<b>Compensatory activity</b> (an additional action is used to compensate for inadequacies)', '<b>System misuse</b>', '<b>Reprogramming</b>'],
+        hook: '<b>A P I T C S R</b>: “<b>A</b>ll <b>P</b>eople <b>I</b>n <b>T</b>he <b>C</b>lass <b>S</b>tudy <b>R</b>egularly”.',
+        tip: 'Psychological = <b>feelings</b> (confusion, anger…). Physical = <b>actions</b> (abandon, misuse…). Don’t mix them.',
+        game: { q: 'Psychological or physical response?', items: [['A user deletes the app', 'Physical'], ['A user feels stressed during checkout', 'Psychological'], ['A user writes the steps on a sticky note next to the screen', 'Physical'], ['A user is bored waiting for the page to load', 'Psychological'], ['A user only ever uses 2 of the 20 features', 'Physical']], opts: ['Psychological', 'Physical'] } }
+    ]},
+    { name: '2. Human characteristics in design', topics: [
+      { id: 'c4-perc', t: 'A. Perception', sl: [8],
+        one: 'Perception = <b>sensing</b>. We group what we see by six rules.',
+        pts: ['<b>Proximity</b>: things close together look like one group.', '<b>Similarity</b>: things that look alike (colour, shape, size) look like one group.', '<b>Matching patterns</b>: we recognise shapes we already know.', '<b>Closure</b>: we complete shapes that have gaps.', '<b>Unity</b>: things inside one border or area look related.', '<b>Continuity</b>: we follow smooth lines and directions.', 'The slide shows black-and-white checkerboard, spiral and sunburst patterns to show how strongly the eye organises what it senses.'],
+        img: ['h4-s08'],
+        ex: ['Proximity: a field label placed right next to its text box. Similarity: all links are blue. Closure: the IBM logo made of stripes still reads as letters.'],
+        hook: '<b>P S M C U C</b>: “<b>P</b>lease <b>S</b>top <b>M</b>aking <b>C</b>razy <b>U</b>gly <b>C</b>harts”.' },
+      { id: 'c4-mem', t: 'B. Memory', sl: [9, 10],
+        one: 'Working memory is tiny (<b>10–30 s, 3–4 items</b>), so design must <b>minimise the need to memorise</b>.',
+        pts: [['<b>Short-term (working) memory</b>', ['10 to 30 seconds', '3 to 4 items']],
+          ['<b>Long-term (knowledge) memory</b>', ['Active vocabulary (words that can be recalled): 2,000–3,000 words', 'Passive vocabulary (words that can be recognized): 10,000 words']],
+          ['<b>Guidelines</b> (minimize the need for memory):', ['Present information in an organized, structured, familiar and meaningful way.', 'Place all required information for task performance in close physical proximity.', 'Give the user control over the pace of information presentation.', 'Do not require use of working memory if reading speed is important.', 'Make important items unique or distinct in some manner.']]],
+        tip: 'Numbers to memorise: <b>10–30 seconds</b>, <b>3–4 items</b>, <b>2,000–3,000</b> recalled words, <b>10,000</b> recognized words. Recognition is bigger than recall, which is why menus beat commands.',
+        ex: ['A one-time code that disappears before you can type it breaks “give the user control over the pace”.'] },
+      { id: 'c4-sens', t: 'C. Sensory storage', sl: [11],
+        one: 'A <b>buffer</b> that automatically processes what the senses collect. Too much stimulation tires it.',
+        pts: ['A buffer where the automatic processing of information collected from the senses takes place.', 'Repeated and excessive stimulation can fatigue the sensory storage mechanism.', ['Guidelines:', ['Design the interface so that all aspects and elements serve a definite purpose.', 'Eliminating interface <b>noise</b> will ensure that important things are less likely to be missed.']]],
+        ex: ['A page with 6 blinking banners: the user stops noticing all of them, including the real warning.'] },
+      { id: 'c4-acuity', t: 'D. Visual acuity', sl: [12, 13],
+        one: 'Acuity = how <b>sharp</b> the eye is: its capacity to resolve detail. Group things in visual chunks; avoid busy fill patterns.',
+        pts: ['The capacity of the eye to resolve detail.', 'Guideline: provide screen groupings reflecting <b>visual chunks</b>.', 'The slide shows a diamond of digits (3213123 / 54321212345 / … / 765432101234567 …): the eye can only see a few digits sharply at once around the point it looks at.', 'Guideline (slide 13): <b>patterns</b> for fill-in areas of screens (bars, circles, and so on) must be carefully chosen to avoid visual distraction.'],
+        img: ['h4-s12'] },
+      { id: 'c4-info', t: 'E. Information processing', sl: [14],
+        one: 'Two levels: the <b>higher</b> level is slow and thinks; the <b>lower</b> level is fast and automatic.',
+        pts: [['<b>Higher level</b>', ['Identified with working memory', 'Limited, slow, and sequential for reading and understanding', 'Performs reasoning and problem solving', 'Subject to interference']],
+          ['<b>Lower level</b>', ['Processes familiar information rapidly, in parallel with the higher level, and without effort']],
+          ['<b>Guidelines:</b>', ['Provide visually distinctive screens to enhance lower-level processing', 'Minimize interference by avoiding designs that create conflicting mental processes']]],
+        ex: ['Conflicting processes: a green button labelled “Stop” or a red one labelled “Go”.'] },
+      { id: 'c4-mental', t: 'F. Mental models (and conceptual models)', sl: [15, 16],
+        one: 'A <b>mental model</b> is how a person currently understands something. Design should <b>match</b> the user’s existing mental model.',
+        pts: ['A <b>mental</b> model captures ideas in a problem domain, while a <b>conceptual</b> model represents “concepts” (entities) and the relationships between them.', 'Conceptual modeling is a well-known technique of data modeling, together with logical modeling and physical modeling (slide 15 diagram: mental model → conceptual model; conceptual → logical → physical data model).',
+          ['<b>Mental model</b> (slide 16):', ['A representation of a person’s current understanding of something', 'Gradually developed in order to understand, explain, make decisions, do, or interact', 'Learned mental models are applied to what is newly encountered']],
+          ['<b>Guidelines:</b>', ['Design new systems conforming to the user’s already learned mental models', 'Provide design consistency and standards to aid mental model development']]],
+        img: ['h4-s15'],
+        ex: ['Users expect the logo top-left to take them “home” because every other site does it: that is a learned mental model.'] },
+      { id: 'c4-learn', t: 'G. Learning, and skill', sl: [17, 18],
+        one: '<b>Learning</b> moves things from short-term to long-term memory. <b>Skill</b> is doing the right actions, at the right time, with little effort.',
+        pts: [['<b>Learning</b>: the process of encoding into long-term memory that which is contained in short-term memory.', ['Guideline: allow skills acquired in one situation to be used in another somewhat like it', 'Guideline: provide complete and prompt feedback', 'Guideline: provide phased learning, requiring a person to know only the information needed at that stage of the learning process']],
+          ['<b>Skill</b>:', ['The performance of actions in the correct time sequence with adequate precision', 'Accomplished by increasing mastery of a system', 'Characterized by economy of effort to achieve optimum efficiency', 'Guideline: permit development of increasingly skilful performance (improve learning skills)']]],
+        ex: ['Phased learning: a new app shows one tip at a time, not a 20-page tour.', 'Skill: keyboard shortcuts for people who have mastered the menus.'] },
+      { id: 'c4-load', t: 'Performance load', sl: [19],
+        one: 'The effort a task needs. Reduce the <b>thinking</b> (cognitive) load and the <b>movement</b> (kinaesthetic) load.',
+        pts: ['The degree of effort that must be expended to accomplish a task.',
+          ['Reducing <b>cognitive</b> (thinking) load:', ['Eliminating noise or unnecessary information', 'Properly formatting and grouping information', 'Utilizing powers of recognition', 'Automating tasks that require extensive memory']],
+          ['Reducing <b>kinaesthetic</b> (movement) load:', ['Minimizing the number of steps to accomplish tasks', 'Minimizing control actions and movements', 'Avoiding repetitive tasks']]],
+        ex: ['Cognitive: the site remembers your address so you do not have to. Kinaesthetic: “Buy now” in one tap instead of five screens.'] },
+      { id: 'c4-diff', t: 'Individual differences', sl: [20],
+        one: '<b>There is no average user.</b>',
+        pts: ['There is no average user.', 'Guideline: tailor tasks to people with varying needs and changing learning or skill levels.'] }
+    ]},
+    { name: '3. The user in a business system', topics: [
+      { id: 'c4-know', t: 'User’s knowledge and experience', sl: [21],
+        one: 'Nine things to find out about each user’s background.',
+        pts: ['Computer literacy', 'System experience', 'Application experience', 'Task experience', 'Other system use', 'Education', 'Reading level', 'Typing skill', 'Native language and culture'],
+        hook: 'Experience × 4 (<b>system, application, task, other system</b>) + computer literacy + education, reading, typing, language.' },
+      { id: 'c4-novice', t: 'Novice versus expert users', sl: [22],
+        one: 'Novices see <b>surface features and details</b>; experts see the <b>task</b> and have an integrated model.',
+        table: [['Novices (beginners)', 'Experts'],
+          ['Possess a <b>fragmented</b> conceptual model of a system', 'Possess an <b>integrated</b> conceptual model of a system'],
+          ['Organize information less meaningfully, oriented toward <b>surface features</b> of the system', 'Organize information more meaningfully, oriented toward their <b>task</b>'],
+          ['Structure information into <b>fewer</b> categories', 'Structure information into <b>more</b> categories'],
+          ['Have <b>difficulty</b> generating inferences and relating new knowledge to their objectives and goals', 'Are <b>better</b> at making inferences and relating new knowledge to their objectives and goals'],
+          ['Pay <b>more</b> attention to low-level details', 'Pay <b>less</b> attention to low-level details'],
+          ['Pay <b>more</b> attention to surface features of the system', 'Pay <b>less</b> attention to surface features of a system']],
+        pts: [],
+        tip: 'Easy trick: for every row the expert is the <b>opposite</b> of the novice.' },
+      { id: 'c4-webneeds', t: 'Web page considerations', sl: [23],
+        one: 'Novices need <b>guidance</b>, intermediates need <b>structure and safety</b>, experts need <b>speed and power</b>.',
+        pts: [['<b>Novice needs</b>', ['Overviews', 'Buttons to select actions', 'Guided tours']], ['<b>Intermediate needs</b>', ['Orderly structure', 'Obvious landmarks', 'Reversibility', 'Safety']], ['<b>Expert needs</b>', ['Smooth navigation paths', 'Compact but in-depth information', 'Fast page downloads', 'Extensive services to satisfy varied needs', 'Ability to rearrange the interface']]],
+        game: { q: 'Whose need is it?', items: [['A guided tour on first login', 'Novice'], ['An Undo for every action (reversibility)', 'Intermediate'], ['Being able to rearrange the dashboard', 'Expert'], ['Clear landmarks like a fixed top menu', 'Intermediate'], ['Big buttons for each action', 'Novice']], opts: ['Novice', 'Intermediate', 'Expert'] } },
+      { id: 'c4-tasks', t: 'User’s tasks and needs', sl: [24],
+        one: 'Four questions about how the user meets the system.',
+        pts: ['<b>Mandatory use</b> (the computer is part of their job)', '<b>Frequency of use</b>', '<b>Task or need importance</b> (time to learn)', '<b>Primary training</b>'],
+        hook: '<b>M F I T</b>: “<b>M</b>ake <b>F</b>riends <b>I</b>n <b>T</b>ime”.' },
+      { id: 'c4-phys', t: 'Physical characteristics & older adults', sl: [25, 26],
+        one: 'Seven physical characteristics, and what is special about <b>older adults</b>.',
+        pts: [['<b>User’s physical characteristics:</b>', ['Age (younger adults aged 18–36, older 64–81)', 'Vision (sense organ)', 'Hearing', 'Cognitive processing (brain processing)', 'Gender (male, female)', 'Handedness (left, right)', 'Disabilities (blind, one hand, etc.)']],
+          ['<b>Older adults:</b>', ['Are more educated', 'Possess higher vocabulary scores', 'Have more recall difficulties', 'Have more problems with tasks requiring three or more clicks', 'Are more likely to scroll a page at a time', 'Respond better to full pages than continuously scrolled pages']]],
+        hook: '<b>A V H C G H D</b>: “<b>A</b> <b>V</b>ery <b>H</b>appy <b>C</b>at <b>G</b>ets <b>H</b>ugs <b>D</b>aily”.',
+        tip: 'Elderly users: keep key tasks under <b>three clicks</b>, use <b>full pages</b>, rely on <b>recognition</b> not recall.' },
+      { id: 'c4-speed', t: 'Human interaction speeds', sl: [27],
+        one: 'Reading is faster than listening.',
+        pts: ['<b>Reading</b>: 250–300 words per minute', '<b>Listening</b>: 150–160 words per minute', '<b>Speaking</b>', '<b>Keying</b>: a fast typist can key at 150 words per minute'],
+        tip: 'Use it: long instructions are better <b>written</b> than read aloud (reading 250–300 wpm vs listening 150–160 wpm).' },
+      { id: 'c4-pref', t: 'Performance versus preference', sl: [28],
+        one: 'What users <b>like</b> is not always what makes them <b>perform</b> best.',
+        pts: ['Performance and preference do not always agree.', ['Preference is influenced by:', ['Familiarity', 'Aesthetics (beautiful)', 'Novelty', 'Perceived effort']]],
+        hook: '<b>F A N P</b>: “<b>F</b>ans <b>A</b>dore <b>N</b>ew <b>P</b>hones”.',
+        ex: ['Users may prefer a beautiful new design, but make fewer errors with the old familiar one. Test both.'] },
+      { id: 'c4-methods', t: 'Methods for gaining understanding of users', sl: [29, 30],
+        one: 'Five ways to learn about users: visit, talk, observe, learn the organisation, survey.',
+        pts: ['Visit user locations to gain an understanding of the work environment.', 'Directly talk with users about their problems, difficulties, wishes, and what works well now.', 'Observe users working or performing a task.', 'Learn about the work organization.', 'Prepare surveys and questionnaires.', 'Slide 30 is the title slide of <b>Step 2: Understand the business function</b>. Step 2 is not part of this tool (it is in the earlier HCI study tool).'],
+        hook: '<b>V T O L S</b>: “<b>V</b>ery <b>T</b>all <b>O</b>wls <b>L</b>ove <b>S</b>urveys”.' }
+    ]}
+  ]
+};
+
+/* Flashcards, multiple-choice quiz, and practice papers in the style of Quiz 2 */
+const FLASH = [
+  ['c1', 'Define HCI (slide 17).', 'A discipline concerned with the <b>design, evaluation and implementation</b> of interactive computing systems for human use, and with the study of major phenomena surrounding them.'],
+  ['c1', 'What is usability?', 'A qualitative attribute that assesses <b>how easy</b> user interfaces are to use.'],
+  ['c1', 'The 5 human factors of usability?', 'Time to learn · Speed of performance · Rate of errors · Retention over time · Subjective satisfaction'],
+  ['c1', 'The 2 components of a user interface?', '<b>Input</b> (user → computer: needs and desires) and <b>output</b> (computer → user: results and requirements).'],
+  ['c1', 'Errors are costly in terms of…?', 'Loss of time, money, lives (in critical systems), morale (ethic).'],
+  ['c1', 'About how much code is UI-related?', 'About <b>50%</b>.'],
+  ['c1', 'Most errors are not coding bugs. What are they?', 'Design problems due to misunderstanding and miscommunication of user requirements.'],
+  ['c1', 'Four guidelines to have a good UI?', 'Navigation · Display (output) · Attracting the user · Ease of data entry (input)'],
+  ['c1', 'Three advantages of consistency?', 'Accurate model of the user environment · user acceptance · apply old skills to new applications. How: create HCI standards.'],
+  ['c1', 'What is rapid prototyping?', 'A “test-drive” early in the design process to gain user feedback.'],
+  ['c1', 'Scenario design: the 3 questions?', 'Who are your users? What are their goals? How can users achieve their goals?'],
+  ['c1', 'Usability requirements: the 3 goals?', 'Usability · Universality · Usefulness'],
+  ['c1', 'Standardization, Integration, Consistency, Portability: define portability.', 'Convert data and interfaces across multiple hardware and software environments (Word/HTML/PDF/ASCII/Flash).'],
+  ['c1', 'The 5 stages of interface design & usability engineering?', 'Concept → research &amp; needs analysis → design concepts &amp; key screen prototype → iterative design &amp; refinement → maintenance &amp; updates'],
+  ['c1', 'Where is lengthy training acceptable?', 'Life-critical systems (to give error-free performance and avoid low-frequency, high-cost errors).'],
+  ['c1', 'Where is subjective satisfaction paramount?', 'Office, home and entertainment applications (use is discretionary and competition fierce).'],
+  ['c2', 'Theories vs principles vs guidelines?', 'Theories: high level, describe &amp; predict. Principles: mid-level, analyse &amp; compare designs. Guidelines: specific, practical (cures, cautions, reminders).'],
+  ['c2', 'The 5 interaction styles?', 'Command line · Menu selection · Form fill-in · Direct manipulation · Anthropomorphic'],
+  ['c2', 'Problems with the command line?', 'Commands must be remembered (no clues on screen) · cryptic, complex syntax · typing errors cause frustration'],
+  ['c2', 'Disadvantages of direct manipulation?', 'Greater design complexity · increased chance of screen disorder'],
+  ['c2', 'What is WYSIWYG?', 'What You See Is What You Get: the GUI characteristic “restricted set of interface options”.'],
+  ['c2', 'GUI container objects?', 'Workplace (desktop, stores all) · Folders (long-term storage) · Workareas (temporary, for objects being worked on)'],
+  ['c2', 'Web page design vs web application?', 'Web page design: content/information focused. Web application: collects and processes data.'],
+  ['c2', 'Two components of web systems?', 'Browser (a GUI app) and page (any mix of text, image, audio, video, animation).'],
+  ['c2', 'Forgiveness principle: 4 parts?', 'Tolerate common errors · prevent errors · protect against catastrophic errors · give constructive messages'],
+  ['c2', 'Two ways to improve visibility?', 'Hierarchical organization (hide under a parent control like a menu) and context sensitivity (show/hide by context, e.g. country → cities).'],
+  ['c2', 'The 8 golden rules?', 'Consistency · universal usability · informative feedback · dialogs yield closure · prevent errors · easy reversal · internal locus of control · reduce short-term memory load'],
+  ['c2', 'Essential UI: major vs minor elements?', 'Major: a screen, HTML page, report. Minor: fields.'],
+  ['c2', 'The 4 tasks of essential UI prototyping?', 'Explore system usage · model major UI elements · model minor UI elements · explore the usability of a UI'],
+  ['c3', 'Three usability metrics (ISO 9241 slide)?', 'Effectiveness (% tasks completed, success/failure ratio) · Efficiency (time, errors) · User satisfaction (rating scale, frustration count)'],
+  ['c3', 'What is articulation?', 'The way of saying things more clearly; a systematic process that lets users move from one level to the next without loss of time.'],
+  ['c3', 'The 5 information system components?', 'Hardware · Software · Data · Processes · People'],
+  ['c3', 'The seven commandments?', 'Multidisciplinary team · early user involvement · understand users &amp; tasks · appropriate design · rapid prototyping &amp; testing · modify &amp; iterate · integrate all components'],
+  ['c3', 'Usability: “easily” and “effectively” mean?', 'Easily = a specified level of subjective assessment. Effectively = a specified level of human performance.'],
+  ['c3', 'The five planes, bottom to top?', 'Strategy → Scope → Structure → Skeleton → Surface'],
+  ['c3', 'Which planes are UI prototyping activities?', 'Structure, skeleton and surface (the “tools”).'],
+  ['c4', 'The human action cycle?', 'A goal is formed → an execution plan is created and implemented → the resulting actions are evaluated.'],
+  ['c4', 'Short-term memory limits?', '10 to 30 seconds, 3 to 4 items.'],
+  ['c4', 'Active vs passive vocabulary?', 'Active (recalled): 2,000–3,000 words. Passive (recognized): 10,000 words.'],
+  ['c4', 'The 6 perception principles?', 'Proximity · Similarity · Matching patterns · Closure · Unity · Continuity'],
+  ['c4', 'Higher vs lower level information processing?', 'Higher: working memory, slow, sequential, reasoning, subject to interference. Lower: familiar info, rapid, parallel, effortless.'],
+  ['c4', 'Cognitive vs kinaesthetic load?', 'Cognitive = thinking load (noise, grouping, recognition, automate memory tasks). Kinaesthetic = movement load (fewer steps, fewer actions, no repetition).'],
+  ['c4', 'Physical responses to poor design?', 'Abandonment · partial use · indirect use · task modification · compensatory activity · system misuse · reprogramming'],
+  ['c4', 'What do older adults respond better to?', 'Full pages rather than continuously scrolled pages; they also have problems with tasks of 3+ clicks.'],
+  ['c4', 'Reading vs listening speed?', 'Reading 250–300 wpm; listening 150–160 wpm; a fast typist keys 150 wpm.'],
+  ['c4', 'What influences preference?', 'Familiarity · aesthetics · novelty · perceived effort'],
+  ['c4', 'Methods for gaining understanding of users?', 'Visit user locations · talk directly with users · observe users · learn the work organization · surveys and questionnaires']
+];
+
+/* [chapter, question, options, index of right option, explanation] */
+const QUIZ = [
+  ['c1', 'User interface design is…', ['a subset of HCI', 'the same as software engineering', 'only about colours', 'a subset of database design'], 0, 'Slide 10: UI design is a subset of a field of study called HCI.'],
+  ['c1', 'Which is NOT one of the 5 usability measures?', ['Retention over time', 'Speed of performance', 'Lines of code', 'Rate of errors'], 2, 'The five are time to learn, speed, rate of errors, retention, subjective satisfaction.'],
+  ['c1', '“Display” in the good-UI guidelines refers to…', ['input', 'output', 'navigation', 'audio only'], 1, 'Slide 26: Display = organizing the display (OUTPUT). Ease of data entry = INPUT.'],
+  ['c1', 'A majority of software errors are…', ['hardware faults', 'coding bugs', 'design problems from misunderstood requirements', 'network problems'], 2, 'Slide 21.'],
+  ['c1', 'Rapid prototyping feedback leads to…', ['higher training costs', 'reduced customer support and service costs', 'longer delays', 'more code'], 1, 'Slide 30: reduced support and training costs, more productivity, fewer costly delays.'],
+  ['c1', 'SUMI is…', ['a programming language', 'the User-Perceived Quality Method', 'a video analysis tool', 'a GUI toolkit'], 1, 'Slide 32. DRUM is the video analysis tool; SANE is the analytic measurement method.'],
+  ['c1', 'Saving a document as PDF, HTML or Word is an example of…', ['standardization', 'integration', 'portability', 'consistency'], 2, 'Slide 47: portability converts data and interfaces across hardware and software environments.'],
+  ['c1', 'In which systems is subjective satisfaction “less an issue”?', ['Life-critical', 'Entertainment', 'Office', 'Home'], 0, 'Slide 57: users of life-critical systems are well motivated.'],
+  ['c1', 'Why is speed important in commercial systems like banking?', ['games are competitive', 'the number of transactions', 'users are novices', 'screens are small'], 1, 'Slide 59.'],
+  ['c1', 'The basic design trade-off on slide 56 is…', ['colour vs font', 'early, cheaper feedback vs a more authentic interface evaluated', 'speed vs memory', 'web vs GUI'], 1, 'Mockups give feedback early; high-fidelity prototypes are more authentic.'],
+  ['c2', 'Principles are…', ['high level and predictive', 'mid-level, used to analyse and compare designs', 'specific cures and cautions', 'programming rules'], 1, 'Slide 3.'],
+  ['c2', 'The oldest interaction style is…', ['menu selection', 'form fill-in', 'command line', 'direct manipulation'], 2, 'Slide 7.'],
+  ['c2', '“Conserve screen space” is an advantage of…', ['menu', 'form fill-in', 'command line', 'direct manipulation'], 2, 'Slide 10. Menus and forms have screen space as a disadvantage.'],
+  ['c2', 'Which style is derived from paper forms?', ['Form fill-in', 'Menu', 'Natural', 'Command line'], 0, 'Slide 8.'],
+  ['c2', 'The “workplace” in a GUI is…', ['a temporary folder', 'the desktop, storage area for all objects', 'a toolbar', 'a web page'], 1, 'Slide 13.'],
+  ['c2', 'A Web user’s conceptual space is…', ['controlled by the application', 'infinite and generally unorganized', 'standardized by toolkits', 'limited to one window'], 1, 'Slide 17.'],
+  ['c2', '“The position of standard elements should not change” belongs to…', ['control', 'consistency', 'efficiency', 'safety'], 1, 'Slide 24.'],
+  ['c2', 'Permit customizing the interface but provide defaults: which principle?', ['Control', 'Clarity', 'Directness', 'Simplicity'], 0, 'Slide 24.'],
+  ['c2', 'Designed to be usable by everyone regardless of physical capabilities:', ['Familiarity', 'Operability', 'Flexibility', 'Responsiveness'], 1, 'Slide 25. (Accessibility = usable without modification by as many people as possible.)'],
+  ['c2', 'Which is golden rule #4?', ['Prevent errors', 'Design dialogs to yield closure', 'Offer informative feedback', 'Strive for consistency'], 1, 'Slide 29.'],
+  ['c2', 'Tools of essential UI prototyping:', ['Photoshop and Figma', 'whiteboards, flip charts, sticky notes', 'HTML and CSS', 'UML only'], 1, 'Slide 32.'],
+  ['c3', '“Percent of tasks completed” measures…', ['efficiency', 'effectiveness', 'satisfaction', 'learnability'], 1, 'Slide 3.'],
+  ['c3', 'Which is NOT a UI control on slide 5?', ['Toggle button', 'Dialog box', 'Menu bar', 'Router'], 3, 'Menu bar, toolbar, command button, dialog box, text box, toggle button.'],
+  ['c3', 'The globe with a chain link is an example of…', ['a theory', 'a metaphor', 'a pitfall', 'a skeleton'], 1, 'Slide 9: a metaphor for a hyperlink.'],
+  ['c3', '“Focus on neat or glitzy features and forget usability” is a…', ['commandment', 'common pitfall', 'usability metric', 'web problem'], 1, 'Slide 11.'],
+  ['c3', 'Commandment #1 is…', ['perform rapid prototyping', 'provide a multidisciplinary design team', 'integrate the components', 'create the appropriate design'], 1, 'Slide 13.'],
+  ['c3', '“Outdated or undated information” is a…', ['common usability problem', 'web usability problem', 'golden rule', 'GUI characteristic'], 1, 'Slide 18, #11.'],
+  ['c3', 'Which plane describes screen layout and functional compartments?', ['Surface', 'Skeleton', 'Structure', 'Scope'], 1, 'Slide 24.'],
+  ['c3', 'Which list leaves out “cater to universal usability”?', ['The 8 golden rules', 'The rules of principles in Chapter 3', 'The seven commandments', 'Web problems'], 1, 'Chapter 3 slide 21 has only 7 rules.'],
+  ['c4', 'Short-term memory holds information for…', ['1–2 seconds', '10–30 seconds', '5 minutes', 'one day'], 1, 'Slide 9.'],
+  ['c4', '“Same action may have different names: save, keep, write” is…', ['too much flexibility', 'design inconsistency', 'fine distinctions', 'non-obvious design'], 1, 'Slide 5.'],
+  ['c4', 'Boredom as a response to poor design is caused by…', ['difficult patterns', 'unexpected results', 'slow response or long download times', 'too many colours'], 2, 'Slide 6.'],
+  ['c4', 'Changing the task so it fits what the user can do is…', ['compensatory activity', 'task modification', 'reprogramming', 'partial use'], 1, 'Slide 7.'],
+  ['c4', 'Visual acuity is…', ['the capacity of the eye to resolve detail', 'colour blindness', 'reading speed', 'screen resolution'], 0, 'Slide 12.'],
+  ['c4', 'Which level of information processing is rapid, parallel and effortless?', ['Higher', 'Lower', 'Working memory', 'Long-term'], 1, 'Slide 14.'],
+  ['c4', 'Design new systems that conform to users’ already learned…', ['passwords', 'mental models', 'colours', 'shortcuts'], 1, 'Slide 16.'],
+  ['c4', '“Automating tasks that require extensive memory” reduces…', ['kinaesthetic load', 'cognitive load', 'screen space', 'download time'], 1, 'Slide 19.'],
+  ['c4', 'Experts pay ___ attention to low-level details.', ['more', 'less', 'equal', 'no'], 1, 'Slide 22.'],
+  ['c4', 'Obvious landmarks and reversibility are needs of…', ['novices', 'intermediates', 'experts', 'administrators'], 1, 'Slide 23.'],
+  ['c4', 'Older adults have more problems with tasks requiring…', ['one click', 'three or more clicks', 'reading', 'a keyboard'], 1, 'Slide 26.'],
+  ['c4', 'Listening speed is about…', ['250–300 wpm', '150–160 wpm', '50 wpm', '500 wpm'], 1, 'Slide 27.']
+];
+
+/* Practice papers in the style of Quiz 2: Part 1 = 3 short answers, Part 2 = scenario + 2 questions. Each mark = 1. */
+const PAPERS = [
+  { v: 'A', focus: 'Chapter 1', p1: [
+      { q: 'Apply the usability measures: a team counts how many wrong buttons users press while booking a ticket. Which measure is this?', a: 'Rate of errors by users.', acc: 'Errors made during benchmark tasks.', ref: 'Handout 1, slide 25, “Usability Measures”', clo: 1 },
+      { q: 'Classify the domain: a hospital accepts a two-week training course for its new medicine-dispensing system. Which usability motivation domain is this?', a: 'Life-critical systems.', acc: 'Life-critical (lengthy training is acceptable there).', ref: 'Handout 1, slide 57, “Usability motivations”', clo: 3 },
+      { q: 'Choose the goal applied when a report can be saved as Word, HTML or PDF.', a: 'Portability.', acc: 'Converting data across software environments.', ref: 'Handout 1, slides 47 and 54, “Standardization, Integration, Consistency, Portability”', clo: 3 }],
+    sc: 'A small airline is redesigning its booking website. Customers say the buttons change place from page to page, and the old team only discovered usability problems after the site was launched.',
+    p2: [
+      { q: 'Select ONE early activity that would have found these problems before launch and give ONE reason. (One line maximum)', a: 'Rapid prototyping, because it is an early “test-drive” that gives user feedback while changes are still cheap.', acc: 'Usability testing / evaluation with users before release; any reason about fixing major usability problems before going to market.', mark: '0.5 for a suitable activity + 0.5 for a linked reason', ref: 'Handout 1, slides 29–30, “Rapid Prototyping”', clo: 3 },
+      { q: 'Apply the key principle the old site broke. (Answer in a few words)', a: 'Consistency.', acc: 'Consistency of look and feel; “the position of standard elements should not change”.', ref: 'Handout 1, slide 28, “Key Principle: Consistency”; Handout 2, slide 24', clo: 3 }] },
+  { v: 'B', focus: 'Chapter 2', p1: [
+      { q: 'Classify the interaction style: the user drags a file onto the recycle-bin icon.', a: 'Direct manipulation.', acc: 'Direct manipulation (select screen objects with a pointing device).', ref: 'Handout 2, slide 8, “Interaction Styles”', clo: 3 },
+      { q: 'Choose the GUI characteristic: the screen shows a document exactly as it will be printed.', a: 'Restricted set of interface options (WYSIWYG).', acc: 'WYSIWYG.', ref: 'Handout 2, slide 12, “Characteristics of the GUI”', clo: 3 },
+      { q: 'Apply the visibility principle: choosing a country changes the list of cities. Which technique is this?', a: 'Context sensitivity.', acc: 'Showing/hiding controls based on the system context.', ref: 'Handout 2, slide 28, “Principles of User Interface Design” (Visibility)', clo: 3 }],
+    sc: 'A government office is building an online form for renewing trade licences. Users range from first-time shop owners to agents who submit fifty forms a day.',
+    p2: [
+      { q: 'Select ONE interaction style for collecting the licence details and give ONE reason. (One line maximum)', a: 'Form fill-in, because people are familiar with forms and it needs minimal training.', acc: 'Form fill-in with any reason from the slides: derived from paper forms, simplifies information entry, fast and easy entry.', mark: '0.5 for the style + 0.5 for a linked reason', ref: 'Handout 2, slides 8 and 10', clo: 3 },
+      { q: 'Apply the principle that lets the system suit both first-time owners and expert agents. (Answer in a few words)', a: 'Flexibility.', acc: 'Configurability; performance based on each user’s knowledge, experience and habits.', ref: 'Handout 2, slide 26, “Principles of User Interface Design” (Flexibility)', clo: 3 }] },
+  { v: 'C', focus: 'Chapter 3', p1: [
+      { q: 'Classify the metric “time to complete a task”: effectiveness, efficiency or user satisfaction?', a: 'Efficiency.', acc: 'Efficiency.', ref: 'Handout 3, slide 3, “How to measure usability (Metrics)”', clo: 1 },
+      { q: 'Choose the plane that defines navigation from place to place in the user interface.', a: 'Structure.', acc: 'Structure (navigation map).', ref: 'Handout 3, slides 24–25', clo: 3 },
+      { q: 'Name the common usability problem: a sign-up wizard has no Back button.', a: 'A language that permits only single-direction movement through the system.', acc: 'Single-direction movement.', ref: 'Handout 3, slide 17, “Common Usability Problems”', clo: 3 }],
+    sc: 'A start-up built a food-delivery app. The developers used animated 3D buttons because they “look cool”, made no prototypes and never tested with users. Now customers keep phoning support with questions.',
+    p2: [
+      { q: 'Select ONE common pitfall the team fell into and give ONE piece of evidence from the scenario. (One line maximum)', a: 'Focusing on “neat” or “glitzy” features and forgetting usability: the 3D buttons.', acc: 'Little or no prototypes (“made no prototypes”); no usability testing (“never tested”).', mark: '0.5 for the pitfall + 0.5 for matching evidence', ref: 'Handout 3, slide 11, “Common Pitfalls”', clo: 3 },
+      { q: 'Apply the practical measures of usability: which measure shows the app has a problem? (Answer in a few words)', a: '“Are people asking a lot of questions?”', acc: 'People asking many questions.', ref: 'Handout 3, slide 19, “Some Practical Measures of Usability”', clo: 1 }] },
+  { v: 'D', focus: 'Chapter 4', p1: [
+      { q: 'Apply the memory guideline: how many items can short-term memory hold?', a: '3 to 4 items.', acc: '3–4 items (for 10 to 30 seconds).', ref: 'Handout 4, slide 9, “B-Memory”', clo: 2 },
+      { q: 'Classify the response: a user stops using an online shop and goes to a competitor.', a: 'Abandonment (a physical response).', acc: 'Abandonment.', ref: 'Handout 4, slide 7, “Physical Responses to Poor Design”', clo: 2 },
+      { q: 'Choose the perception principle: each label is placed right next to its field, so they read as a pair.', a: 'Proximity.', acc: 'Proximity.', ref: 'Handout 4, slide 8, “A- Perception”', clo: 2 }],
+    sc: 'A bank is designing a pension-check website for retired customers aged 64 to 81. Many of them say they find it hard to remember steps.',
+    p2: [
+      { q: 'Apply the older-adults guideline: should the site use full pages or continuously scrolled pages? (Answer in a few words)', a: 'Full pages.', acc: 'Full pages; keep key tasks under three clicks.', ref: 'Handout 4, slide 26, “Older Adults”', clo: 2 },
+      { q: 'Select ONE method for gaining understanding of these users and give ONE reason. (One line maximum)', a: 'Observe users performing a task, because you see exactly where they forget steps.', acc: 'Talk directly with users; visit their locations; surveys or questionnaires; with a reason linked to the elderly users.', mark: '0.5 for the method + 0.5 for a linked reason', ref: 'Handout 4, slide 29, “Methods for Gaining Understanding of Users”', clo: 3 }] },
+  { v: 'E', focus: 'Mixed', p1: [
+      { q: 'Choose the golden rule that an “Undo” button applies.', a: 'Permit easy reversal of actions.', acc: 'Easy reversal of actions.', ref: 'Handout 2, slide 29, “Eight Golden Rules”', clo: 3 },
+      { q: 'Classify: users rate the app from 1 to 5. Which human factor of usability is measured?', a: 'Subjective satisfaction.', acc: 'Satisfaction (satisfaction scales).', ref: 'Handout 1, slides 25 and 55', clo: 1 },
+      { q: 'Classify the web need: a guided tour on the first visit.', a: 'A novice need.', acc: 'Novice users.', ref: 'Handout 4, slide 23, “Web Page Considerations”', clo: 2 }],
+    sc: 'A university is testing a new course-registration screen. After clicking Register, students wait 8 seconds with no sign that anything is happening, so many click Register again.',
+    p2: [
+      { q: 'Apply the UI design principle that this screen breaks. (Answer in a few words)', a: 'Responsiveness: provide immediate acknowledgment for all actions.', acc: 'Offer informative feedback (golden rule 3).', ref: 'Handout 2, slides 27 and 29', clo: 3 },
+      { q: 'Select ONE psychological response the students are likely to have and give ONE reason. (One line maximum)', a: 'Frustration, because the result is unexpected (nothing happens).', acc: 'Boredom (slow response time); confusion; panic or stress (afraid of registering twice).', mark: '0.5 for the response + 0.5 for a linked reason', ref: 'Handout 4, slide 6, “Psychological Responses to Poor Design”', clo: 2 }] },
+  { v: 'F', focus: 'Mixed', p1: [
+      { q: 'Classify the element on a sticky-note prototype: a “Student ID” field. Major or minor UI element?', a: 'Minor UI element.', acc: 'Minor (fields are minor elements).', ref: 'Handout 2, slide 32, “Essential UI prototyping”', clo: 3 },
+      { q: 'Choose the information system component: the steps staff follow to approve a refund.', a: 'Processes.', acc: 'Processes.', ref: 'Handout 3, slide 12, “Information System Components”', clo: 3 },
+      { q: 'Choose the user type that structures information into more categories.', a: 'Expert users.', acc: 'Experts.', ref: 'Handout 4, slide 22, “Novice Versus Expert Users”', clo: 2 }],
+    sc: 'A hospital is replacing its patient-monitoring software. Nurses will use it on every shift, and a wrong reading could hurt a patient.',
+    p2: [
+      { q: 'Classify the domain and state ONE thing that is acceptable in it. (One line maximum)', a: 'Life-critical system; lengthy training periods are acceptable to give error-free performance.', acc: 'Life-critical; high costs are expected / satisfaction is less of an issue.', mark: '0.5 for the domain + 0.5 for a correct feature', ref: 'Handout 1, slide 57, “Usability motivations”', clo: 3 },
+      { q: 'Select ONE way the design can reduce the nurses’ cognitive load. (Answer in a few words)', a: 'Eliminate noise or unnecessary information.', acc: 'Properly format and group information; use recognition; automate tasks that need extensive memory.', ref: 'Handout 4, slide 19, “Performance Load”', clo: 2 }] }
+];
+
+{
+const CH = [C1, C2, C3, C4];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ALL = []; // every topic, with chapter and number
+CH.forEach(C => { let k = 0; C.groups.forEach(g => g.topics.forEach(t => { k++; t.ch = C; t.no = C.h + '.' + k; ALL.push(t); })); });
+const byId = Object.fromEntries(ALL.map(t => [t.id, t]));
+const KEY = 'hci-ch1-4-learned';
+let learned = new Set();
+try { learned = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...learned])); } catch (e) {} };
+
+const TABS = [['start', '🏠 Start'], ...CH.map(C => [C.id, C.ic + ' ' + C.tab]), ['memory', '🧠 Memory Tricks'], ['cards', '🃏 Flashcards'], ['quiz', '✅ Quiz'], ['papers', '📝 Quiz 2 Style']];
+$('#tabs').innerHTML = TABS.map(([k, n]) => `<button class="tab" role="tab" data-k="${k}">${n}</button>`).join('');
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) location.hash = b.dataset.k; };
+
+const slLabel = a => { const r = []; let s = a[0], p = a[0]; for (const x of a.slice(1).concat(null)) { if (x === p + 1) { p = x; continue; } r.push(s === p ? s : s + '–' + p); s = p = x; } return (a.length > 1 ? 'slides ' : 'slide ') + r.join(', '); };
+const list = a => '<ul>' + a.map(x => !Array.isArray(x) ? `<li>${x}</li>` : (x.length === 2 && typeof x[0] === 'string' && Array.isArray(x[1])) ? `<li>${x[0]}${list(x[1])}</li>` : `<li style="list-style:none">${list(x)}</li>`).join('') + '</ul>';
+const table = rows => `<div class="tscroll"><table class="cmp"><tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr>${rows.slice(1).map(r => `<tr>${r.map((c, i) => `<td data-l="${rows[0][i].replace(/<[^>]+>/g, '')}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const imgName = n => { const m = n.match(/h(\d)-s(\d+)/); return `Handout ${m[1]}, slide ${+m[2]}`; };
+
+function count() {
+  $('#cnt').textContent = learned.size; $('#tot').textContent = ALL.length;
+  $$('.side a[data-t]').forEach(a => a.classList.toggle('done', learned.has(a.dataset.t)));
+}
+
+/* ---------- whiteboard ---------- */
+function boardHTML(t) {
+  const b = t.board; if (!b) return '';
+  let inner;
+  if (b.kind === 'flow') inner = `<div class="flow">${b.n.map((n, i) => (i ? `<i data-a="${i}">→</i>` : '') + `<div class="nd" data-i="${i}">${n}</div>`).join('')}</div>`;
+  else if (b.kind === 'cycle') inner = `<div class="ring">${b.n.map((n, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / b.n.length; return `<div class="nd" data-i="${i}" style="left:${50 + 38 * Math.cos(a)}%;top:${50 + 38 * Math.sin(a)}%">${n}</div>`; }).join('')}<div class="mid">↻</div></div>`;
+  else inner = `<div class="stack">${b.n.map((n, i) => `<div class="nd" data-i="${i}">${n}</div>`).join('')}</div>`;
+  return `<div class="board" data-b="${t.id}"><div class="bw"><div>${inner}</div><p class="cap"><b>Watch it first</b>Press Play, or go one step at a time with Next.</p></div>
+  <div class="ctl"><button class="btn f" data-bp>▶ Play</button><button class="btn" data-bb disabled>◀ Back</button><button class="btn" data-bn>Next ▶</button></div></div>`;
+}
+function boardStep(el, s) {
+  const t = byId[el.dataset.b], b = t.board, n = b.n.length;
+  const order = b.rev ? b.n.map((_, i) => n - 1 - i) : b.n.map((_, i) => i);
+  const shown = order.slice(0, Math.min(s + 1, n));
+  const cur = s < n ? order[s] : -1;
+  el.querySelectorAll('.nd').forEach(d => { const i = +d.dataset.i; d.classList.toggle('on', shown.includes(i)); d.classList.toggle('now', i === cur); });
+  el.querySelectorAll('.flow i').forEach(a => a.classList.toggle('on', shown.includes(+a.dataset.a)));
+  const ring = el.querySelector('.ring'); if (ring) ring.classList.toggle('all', s >= n - 1);
+  el.querySelector('.cap').innerHTML = s < 0 ? '<b>Watch it first</b>Press Play, or go one step at a time with Next.' : `<b>Step ${s + 1} of ${b.c.length}</b>${b.c[s]}`;
+  el.dataset.s = s;
+  el.querySelector('[data-bb]').disabled = s <= 0;
+  el.querySelector('[data-bn]').disabled = s >= b.c.length - 1;
+}
+const timers = new Map();
+document.addEventListener('click', e => {
+  const el = e.target.closest('.board'); if (!el) return;
+  const t = byId[el.dataset.b], s = +(el.dataset.s ?? -1), last = t.board.c.length - 1;
+  if (e.target.closest('[data-bn]')) { clearInterval(timers.get(el)); boardStep(el, Math.min(s + 1, last)); }
+  if (e.target.closest('[data-bb]')) { clearInterval(timers.get(el)); boardStep(el, Math.max(s - 1, 0)); }
+  if (e.target.closest('[data-bp]')) {
+    clearInterval(timers.get(el)); let k = 0; boardStep(el, 0);
+    timers.set(el, setInterval(() => { k++; if (k > last) return clearInterval(timers.get(el)); boardStep(el, k); }, 2600));
+  }
+});
+
+/* ---------- mini game ---------- */
+function gameHTML(t) {
+  const g = t.game; if (!g) return '';
+  return `<div class="game" data-g="${t.id}"><span class="lbl">🎮 Try it: ${g.q}</span>${g.items.map(([q, a], i) => `<div class="gq"><div>${q}</div><div class="opts">${g.opts.map(o => `<button data-q="${i}" data-o="${o}">${o}</button>`).join('')}</div></div>`).join('')}<p class="gscore"></p></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.game .opts button'); if (!b) return;
+  const box = b.closest('.game'), g = byId[box.dataset.g].game, right = g.items[+b.dataset.q][1];
+  const row = b.parentElement; row.querySelectorAll('button').forEach(x => { x.disabled = true; if (x.dataset.o === right) x.classList.add('r'); });
+  if (b.dataset.o !== right) b.classList.add('w'); else b.dataset.ok = 1;
+  const done = box.querySelectorAll('.opts button.r').length;
+  if (done === g.items.length) box.querySelector('.gscore').textContent = `You got ${box.querySelectorAll('[data-ok]').length} of ${g.items.length} right first time.`;
+});
+
+/* ---------- pictures ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-img]'); if (!b) return;
+  $('#lbImg').src = 'img/' + b.dataset.img + '.jpg'; $('#lbImg').alt = imgName(b.dataset.img); $('#lbCap').textContent = imgName(b.dataset.img); $('#lb').showModal();
+});
+$('#lb').onclick = e => { if (e.target.closest('#lbClose') || e.target === $('#lb')) $('#lb').close(); };
+
+/* ---------- topic card ---------- */
+function topicHTML(t) {
+  return `<article class="topic" id="${t.id}">
+  <div class="th"><span class="no">${t.no}</span><h2>${t.t}</h2><span class="sl">${slLabel(t.sl)}</span></div>
+  <div class="one"><b>In short:</b> ${t.one}</div>
+  ${t.pts.length ? `<div class="pts"><span class="lbl">📄 From the slides</span>${list(t.pts)}</div>` : ''}
+  ${t.table ? table(t.table) : ''}
+  ${t.more ? `<details class="more"><summary>${t.more[0]}</summary>${list(t.more[1])}</details>` : ''}
+  ${t.img ? `<div class="pics">${t.img.map(n => `<button data-img="${n}" aria-label="Enlarge ${imgName(n)}"><img loading="lazy" src="img/${n}.jpg" alt="${imgName(n)}"><span>📷 ${imgName(n)}</span></button>`).join('')}</div>` : ''}
+  ${boardHTML(t)}
+  ${t.ex ? `<div class="ex"><span class="lbl">🌍 Example</span>${list(t.ex)}</div>` : ''}
+  ${gameHTML(t)}
+  ${t.hook ? `<div class="hook"><span class="lbl">🧠 Memory hook</span><p>${t.hook}</p></div>` : ''}
+  ${t.tip ? `<div class="tip"><span class="lbl">🎯 Exam tip</span><p>${t.tip}</p></div>` : ''}
+  <div class="mark"><button data-learn="${t.id}" class="${learned.has(t.id) ? 'on' : ''}">${learned.has(t.id) ? '✓ Learned' : 'Mark as learned'}</button></div></article>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-learn]'); if (!b) return;
+  const id = b.dataset.learn; learned.has(id) ? learned.delete(id) : learned.add(id); save();
+  b.classList.toggle('on', learned.has(id)); b.textContent = learned.has(id) ? '✓ Learned' : 'Mark as learned'; count();
+});
+
+/* ---------- views ---------- */
+function start() {
+  const plan = [['1 · Read', 'the “In short” line, then every point from the slides.'], ['2 · Watch', 'the whiteboard and the slide pictures.'], ['3 · Say it', 'cover the card and say the memory hook out loud.'], ['4 · Test', 'with Flashcards, the Quiz and a Quiz 2 style paper.']];
+  return `<section class="hero"><h1>Learn it like a lesson, not like a slide deck 👩‍🏫</h1>
+  <p>Chapters 1, 2 and 3 complete, and Chapter 4 up to <b>slide 30</b>, in the <b>same order as your slides</b>. Each topic is one card: a one-line <b>summary</b>, <b>every point</b> from the slides, the <b>slide pictures</b> 📷, a <span class="v"><b>whiteboard</b></span> where it helps, an <span class="g"><b>example</b></span>, a <span class="y"><b>memory hook</b></span> and an <span class="p"><b>exam tip</b></span>.</p></section>
+  <div class="cards">${CH.map(C => { const ts = ALL.filter(t => t.ch === C), d = ts.filter(t => learned.has(t.id)).length; return `<a class="card" href="#${C.id}"><div class="ic">${C.ic}</div><b>${C.title.replace('Chapter ' + C.h + ' · ', 'Ch ' + C.h + ' · ')}</b><span>${C.sub.split('. ')[0]}.</span><em>${d} of ${ts.length} learned</em></a>`; }).join('')}
+  <a class="card" href="#memory"><div class="ic">🧠</div><b>Memory Tricks</b><span>Every list as a short code and a silly sentence. Self-test mode.</span></a>
+  <a class="card" href="#cards"><div class="ic">🃏</div><b>Flashcards</b><span>${FLASH.length} cards. Flip to see the answer.</span></a>
+  <a class="card" href="#quiz"><div class="ic">✅</div><b>Quiz</b><span>${QUIZ.length} multiple-choice questions with an explanation after each.</span></a>
+  <a class="card" href="#papers"><div class="ic">📝</div><b>Quiz 2 Style</b><span>${PAPERS.length} practice papers laid out like Quiz 2: short answers, a scenario, an answer key.</span></a></div>
+  <div class="plan"><h2>For each card, do this</h2><ol>${plan.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ol></div>
+  <div class="check"><h2>Slide checklist</h2><p>Every slide is in a topic. Click a number to open it. It turns green when you mark that topic as learned.</p>
+  ${CH.map(C => { const max = Math.max(...ALL.filter(t => t.ch === C).flatMap(t => t.sl)); let h = ''; for (let s = 1; s <= max; s++) { const t = ALL.find(x => x.ch === C && x.sl.includes(s)); h += `<a href="#${C.id}" data-go="${t.id}" title="${t.t.replace(/"/g, '')}" class="${learned.has(t.id) ? 'done' : ''}">${s}</a>`; } return `<h3>${C.ic} Handout ${C.h} · ${C.tab.split('· ')[1]} (${max} slides)</h3><div class="sls">${h}</div>`; }).join('')}</div>`;
+}
+function chapter(C) {
+  const i = CH.indexOf(C), prev = CH[i - 1], next = CH[i + 1];
+  return `<div class="layout"><nav class="side">${C.groups.map(g => `<h4>${g.name}</h4>` + g.topics.map(t => `<a href="#${C.id}" data-go="${t.id}" data-t="${t.id}"><span class="dot"></span>${t.t}</a>`).join('')).join('')}</nav>
+  <main class="content"><h1 class="pt">${C.ic} ${C.title}</h1><p class="ps">${C.sub}</p>${C.groups.map(g => g.topics.map(topicHTML).join('')).join('')}
+  <div class="nextch">${prev ? `<a class="btn" href="#${prev.id}">◀ ${prev.tab}</a>` : '<span></span>'}${next ? `<a class="btn f" href="#${next.id}">${next.tab} ▶</a>` : `<a class="btn f" href="#papers">Try a Quiz 2 style paper ▶</a>`}</div></main></div>`;
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); const t = byId[a.dataset.go];
+  const go = () => document.getElementById(t.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (location.hash.slice(1) !== t.ch.id) { location.hash = t.ch.id; setTimeout(go, 60); } else go();
+});
+function memory() {
+  return `<section class="mem"><h1>🧠 Memory Tricks</h1><p>Every list from the slides as a short code and a silly sentence. Tick self-test, try to say each one, then click the card to check.</p>
+  <label class="st"><input type="checkbox" id="selftest"> Self-test (hide the answers)</label>
+  ${CH.map(C => `<h2>${C.ic} ${C.title}</h2><div class="mg">${ALL.filter(t => t.ch === C && t.hook).map(t => `<button class="mc"><b>${t.no} ${t.t}</b><span class="o">${t.hook}</span></button>`).join('')}</div>`).join('')}
+  <h2>🔢 Numbers to remember</h2><div class="mg">${[['About 50%', 'of code is UI-related (Ch 1, slide 20)'], ['Final exam 40%', 'Assignments, projects, midterm 20% each (Ch 1, slide 5)'], ['10–30 s · 3–4 items', 'short-term memory (Ch 4, slide 9)'], ['2,000–3,000 / 10,000', 'words recalled / recognized (Ch 4, slide 9)'], ['250–300 wpm', 'reading; listening 150–160 wpm; fast typist 150 wpm (Ch 4, slide 27)'], ['18–36 · 64–81', 'younger vs older adults (Ch 4, slide 25)'], ['3 or more clicks', 'older adults have more problems (Ch 4, slide 26)'], ['5 · 8 · 7 · 7', '5 usability measures, 8 golden rules, 7 rules of principles, 7 commandments']].map(([a, b]) => `<button class="mc"><b>${a}</b><span class="o">${b}</span></button>`).join('')}</div></section>`;
+}
+document.addEventListener('change', e => { if (e.target.id === 'selftest') { $('.mem').classList.toggle('hide', e.target.checked); $$('.mc').forEach(m => m.classList.remove('show')); } });
+document.addEventListener('click', e => { const m = e.target.closest('.mc'); if (m) m.classList.toggle('show'); });
+
+/* flashcards */
+let fcF = 'all', fcI = 0, fcL = FLASH;
+function cards() {
+  return `<section class="mid"><h1>🃏 Flashcards</h1><p>Click the card to flip it. Use the arrow keys too.</p>
+  <div class="seg" id="fcSeg">${[['all', 'All'], ...CH.map(C => [C.id, 'Ch ' + C.h])].map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === fcF}">${n}</button>`).join('')}</div>
+  <button class="fc" id="fc"><span class="fi"><span class="ff fa"><span class="fm" id="fcM"></span><div class="q" id="fcQ"></div></span><span class="ff fb"><span class="fm">Answer</span><div id="fcA"></div></span></span></button>
+  <div class="fn"><button class="btn" id="fcP">◀ Back</button><button class="btn v" id="fcS">🔀 Shuffle</button><button class="btn f" id="fcN">Next ▶</button></div></section>`;
+}
+function fcShow() { const c = fcL[fcI]; $('#fc').classList.remove('flip'); $('#fcM').textContent = `${fcI + 1} / ${fcL.length} · Chapter ${c[0].slice(1)}`; $('#fcQ').innerHTML = c[1]; $('#fcA').innerHTML = c[2]; }
+function fcBind() {
+  $('#fc').onclick = () => $('#fc').classList.toggle('flip');
+  $('#fcN').onclick = () => { fcI = (fcI + 1) % fcL.length; fcShow(); };
+  $('#fcP').onclick = () => { fcI = (fcI - 1 + fcL.length) % fcL.length; fcShow(); };
+  $('#fcS').onclick = () => { fcL = [...fcL].sort(() => Math.random() - .5); fcI = 0; fcShow(); };
+  $('#fcSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; fcF = b.dataset.f; fcL = FLASH.filter(c => fcF === 'all' || c[0] === fcF); fcI = 0; $$('#fcSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); fcShow(); };
+  fcShow();
+}
+document.addEventListener('keydown', e => { if (!$('#fc') || e.target.matches('textarea,input')) return; if (e.key === 'ArrowRight') $('#fcN').click(); if (e.key === 'ArrowLeft') $('#fcP').click(); });
+
+/* quiz */
+let qz = { f: 'all', list: [], i: 0, score: 0 };
+function quiz() {
+  return `<section class="mid"><h1>✅ Quiz</h1><p>Pick an answer. The explanation tells you which slide it comes from.</p>
+  <div class="seg" id="qzSeg">${[['all', 'All'], ...CH.map(C => [C.id, 'Ch ' + C.h])].map(([k, n]) => `<button data-f="${k}" aria-pressed="${k === qz.f}">${n}</button>`).join('')}</div><div class="qz" id="qzBox"></div></section>`;
+}
+function qzStart() { qz.list = QUIZ.filter(q => qz.f === 'all' || q[0] === qz.f).sort(() => Math.random() - .5); qz.i = 0; qz.score = 0; qzShow(); }
+function qzShow() {
+  const box = $('#qzBox');
+  if (qz.i >= qz.list.length) { box.innerHTML = `<div style="text-align:center"><p class="big">${qz.score} / ${qz.list.length}</p><p>${qz.score / qz.list.length >= .8 ? 'Excellent! 🎉' : 'Go back to the cards you missed, then try again.'}</p><div class="ctl"><button class="btn f" id="qzAgain">Try again</button></div></div>`; $('#qzAgain').onclick = qzStart; return; }
+  const q = qz.list[qz.i];
+  box.innerHTML = `<div class="qt"><span>Question ${qz.i + 1} of ${qz.list.length} · Chapter ${q[0].slice(1)}</span><span>Score ${qz.score}</span></div><div class="qb"><div style="width:${qz.i / qz.list.length * 100}%"></div></div><p class="qq">${q[1]}</p>${q[2].map((o, k) => `<button class="op" data-k="${k}">${o}</button>`).join('')}<div id="qzX"></div>`;
+  box.querySelectorAll('.op').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k; box.querySelectorAll('.op').forEach(x => { x.disabled = true; if (+x.dataset.k === q[3]) x.classList.add('r'); });
+    if (k === q[3]) qz.score++; else b.classList.add('w');
+    $('#qzX').innerHTML = `<div class="xp">${k === q[3] ? '✅ Right. ' : '❌ Not quite. '}${q[4]}</div><div class="ctl"><button class="btn f" id="qzN">Next ▶</button></div>`;
+    $('#qzN').onclick = () => { qz.i++; qzShow(); };
+  });
+}
+function qzBind() { $('#qzSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; qz.f = b.dataset.f; $$('#qzSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); qzStart(); }; qzStart(); }
+
+/* Quiz 2 style papers */
+let pv = 0; const marks = {};
+function papers() {
+  return `<section class="paperw"><h1>📝 Quiz 2 Style</h1><p>Practice papers laid out like your Quiz 2: <b>Part 1</b>, three short answers (1 mark each, “answer in a few words”), and <b>Part 2</b>, one scenario with two questions (1 mark each, “one line maximum”). Write your answer, open the answer key, then mark yourself.</p>
+  <div class="seg" id="pvSeg">${PAPERS.map((p, i) => `<button data-v="${i}" aria-pressed="${i === pv}">Ver. ${p.v} · ${p.focus}</button>`).join('')}</div><div id="paper"></div></section>`;
+}
+function qHTML(q, n, part) {
+  const half = !!q.mark, id = PAPERS[pv].v + n;
+  const hint = part === 1 ? '(Answer in a few words)' : '';
+  return `<div class="pq" data-id="${id}"><p><b>Question ${n}.</b> ${q.q} ${hint} <b>[1 mark]</b> <b>[CLO ${q.clo}]</b></p>
+  <textarea aria-label="Your answer to question ${n}" placeholder="Your answer…"></textarea>
+  <div class="pa"><button class="btn" data-key>Show answer key</button><span class="selfm" hidden><span style="align-self:center;font-size:14px;color:var(--mut)">My mark:</span>${(half ? [1, .5, 0] : [1, 0]).map(m => `<button data-m="${m}" aria-pressed="${marks[id] === m}">${m === .5 ? '½' : m}</button>`).join('')}</span></div>
+  <div class="key" hidden><div class="ans">${q.a}</div><div>${q.mark ? '(' + q.mark + ')' : '(1 mark for the correct answer. 0 for any other answer.)'}</div><div class="acc"><b>OR Accept:</b> ${q.acc}</div><div class="ref">Handout reference: ${q.ref}</div></div></div>`;
+}
+function paperShow() {
+  const p = PAPERS[pv];
+  $('#paper').innerHTML = `<div class="paper"><div class="phead"><b>Practice Quiz · Ver. ${p.v}</b><span>Covers: ${p.focus}</span><span>Course Code: BSD 311 · Human Computer Interaction</span><span>Time: 15 minutes · Total: 5</span></div>
+  <table class="ptab"><tr><th>Part-1</th><th>Part-2</th><th>Total / 5</th></tr><tr><td>3</td><td>2</td><td id="ptScore">–</td></tr></table>
+  <p style="font-size:14px;color:var(--mut)">Attempt all questions. Closed book. Answers come from the handouts; the key gives the slide.</p>
+  <p class="part">Part-1 · Short Answer Questions [3 marks]</p>${p.p1.map((q, i) => qHTML(q, i + 1, 1)).join('')}
+  <p class="part">Part-2 · Scenario-Based Questions [2 marks]</p><div class="scn"><b>Scenario:</b> ${p.sc}</div>${p.p2.map((q, i) => qHTML(q, i + 4, 2)).join('')}
+  <div class="ptotal"><span id="ptTot">Your total: – / 5</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="pAll">Show all keys</button><button class="btn v" id="pReset">Clear paper</button></span></div></div>`;
+  ptUpdate();
+}
+function ptUpdate() {
+  const v = PAPERS[pv].v, got = [1, 2, 3, 4, 5].map(n => marks[v + n]), done = got.filter(x => x !== undefined);
+  const s = done.reduce((a, b) => a + b, 0);
+  $('#ptTot').textContent = done.length ? `Your total: ${s} / 5${done.length < 5 ? ` (${done.length} of 5 marked)` : ''}` : 'Your total: – / 5';
+  $('#ptScore').textContent = done.length === 5 ? s : '–';
+}
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-key]');
+  if (k) { const q = k.closest('.pq'); q.querySelector('.key').hidden = false; q.querySelector('.selfm').hidden = false; k.remove(); }
+  const m = e.target.closest('[data-m]');
+  if (m) { const q = m.closest('.pq'); marks[q.dataset.id] = +m.dataset.m; q.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x === m)); ptUpdate(); }
+  if (e.target.id === 'pAll') $$('[data-key]').forEach(b => b.click());
+  if (e.target.id === 'pReset') { PAPERS[pv] && [1, 2, 3, 4, 5].forEach(n => delete marks[PAPERS[pv].v + n]); paperShow(); }
+  const v = e.target.closest('#pvSeg button');
+  if (v) { pv = +v.dataset.v; $$('#pvSeg button').forEach(x => x.setAttribute('aria-pressed', x === v)); paperShow(); }
+});
+
+/* router */
+function route() {
+  const h = location.hash.slice(1) || 'start';
+  const C = CH.find(c => c.id === h);
+  const view = C ? C.id : (['memory', 'cards', 'quiz', 'papers'].includes(h) ? h : 'start');
+  $('#app').innerHTML = C ? chapter(C) : view === 'memory' ? memory() : view === 'cards' ? cards() : view === 'quiz' ? quiz() : view === 'papers' ? papers() : start();
+  if (view === 'cards') fcBind(); if (view === 'quiz') qzBind(); if (view === 'papers') paperShow();
+  $$('.tab').forEach(b => { const on = b.dataset.k === view; b.setAttribute('aria-selected', on); if (on) { const n = $('#tabs'); n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; } });
+  document.documentElement.style.setProperty('--hh', $('.header').offsetHeight + 'px');
+  window.scrollTo(0, 0); count();
+}
+addEventListener('hashchange', route);
+addEventListener('resize', () => document.documentElement.style.setProperty('--hh', $('.header').offsetHeight + 'px'));
+route();
+}
+
+</script>
+</body></html>
