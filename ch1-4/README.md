@@ -13,14 +13,14 @@ The first part of the [HCI study tool](../README.md), in the same format. **An i
 
 The Start page has a checklist of every slide, each linked to its topic.
 
-## Every topic has
+## Every topic is one short card
 
-1. A one-line summary
-2. Every point from the slides
-3. The original slide pictures, where there are any (click to enlarge)
-4. Diagrams and tables: mind maps, side-by-side comparisons, bar charts, flows and drawn examples
-5. A whiteboard animation where a process or list helps
-6. An example, a memory hook and an exam tip
+1. **One line** to understand it
+2. **One diagram or table** with all its points in a few words
+3. **A code to remember it**, and an exam tip
+4. Folded underneath: the full slide text, the slide pictures and an example
+
+Switch on **🙈 Hide answers** to test yourself: the diagrams blur, you recall, then tap to check.
 
 There are also Memory Tricks with a self-test, 47 flashcards, a 41-question quiz, and **Quiz 2 Style**: six practice papers (three short answers and one scenario with two questions), each with an answer key, accepted answers and the handout slide. Progress is saved in your browser.
 

@@ -25,7 +25,7 @@
 .layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1240px;margin:auto}.side{position:sticky;top:var(--hh,70px);height:calc(100vh - var(--hh,70px));overflow-y:auto;padding:18px 10px 30px;border-right:1px solid var(--line);background:#fff}.side h4{font-size:14px;color:var(--amb);margin:14px 10px 4px;line-height:1.35}.side h4:first-child{margin-top:0}.side a{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--mut);font-size:15px;line-height:1.35;padding:7px 10px;border-radius:8px}.side a:hover{background:var(--soft);color:var(--ink)}.side .dot{width:11px;height:11px;border-radius:50%;border:2px solid #a9b8d0;flex:none}.side .done .dot{background:#16a871;border-color:#16a871}
 .content{padding:26px 32px 80px}.pt{font-size:29px;font-weight:800;line-height:1.25}.ps{color:var(--mut);margin:6px 0 20px;max-width:72ch}
 .topic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:24px;box-shadow:0 2px 10px #1c274009}.th{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.no{background:linear-gradient(135deg,#0ea5e9,#8b5cf6);color:#fff;font-weight:800;border-radius:9px;padding:2px 10px;flex:none}.th h2{font-size:22px;flex:1}.sl{font-size:14px;color:var(--mut);white-space:nowrap;margin-top:4px}
-.one{background:var(--skybg);border-left:4px solid var(--sky);border-radius:0 10px 10px 0;padding:11px 15px;margin-bottom:14px}.one>b:first-child{color:var(--sky)}
+.one{background:var(--skybg);border-left:4px solid var(--sky);border-radius:0 10px 10px 0;padding:11px 15px;margin-bottom:4px;font-size:18px;line-height:1.5}.one>b:first-child{color:var(--sky)}
 .lbl{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:2px 10px;margin-bottom:6px}
 .pts{margin-top:4px}.pts .lbl{background:var(--skybg);color:var(--sky)}.pts ul{padding-left:1.25em}.pts li{margin:4px 0}.pts li li{margin:2px 0;color:#2c3a57}.pts li::marker{color:var(--sky)}.more{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:6px 14px;background:var(--soft)}.more summary{cursor:pointer;font-weight:600;color:var(--sky);min-height:36px;padding-top:4px}
 .tscroll{overflow-x:auto;margin-top:6px}table.cmp{width:100%;border-collapse:collapse;font-size:15px;background:#fff}table.cmp th{background:var(--skybg);color:var(--sky);text-align:left;padding:8px 10px;border:1px solid var(--line)}table.cmp td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}table.cmp td:first-child{font-weight:700}
@@ -37,8 +37,8 @@
 .ring{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:auto}.ring:before{content:"";position:absolute;inset:16%;border:3px dashed #c8bfa2;border-radius:50%;transition:border-color .4s}.ring.all:before{border-color:var(--vio)}.ring .nd{position:absolute;transform:translate(-50%,-50%);width:min(44%,150px);font-size:14px;padding:6px 8px}.ring .nd.now{transform:translate(-50%,-50%) scale(1.06)}.ring .mid{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:#c8bfa2}
 .stack{display:grid;gap:6px;max-width:380px;margin:auto}.stack .nd{border-radius:8px}
 .ex{border:1.5px solid #b9a4ee;border-radius:14px;padding:12px 16px;margin-top:14px;background:#fff}.ex .lbl{background:var(--viobg);color:var(--vio)}.ex ul{padding-left:1.1em}.ex li{margin:3px 0}
-.hook{background:var(--ambbg);border:1.5px dashed #e0b23e;border-radius:12px;padding:12px 16px;margin-top:14px}.hook .lbl{background:#ffe9a3;color:var(--amb)}.hook p{font-size:17px;color:var(--amb)}.hook b{color:#6d3c00}
-.tip{background:var(--pnkbg);border:1px solid #f3b6d5;border-radius:12px;padding:12px 16px;margin-top:14px}.tip .lbl{background:#fbd2e6;color:var(--pnk)}
+.hook{background:var(--ambbg);border:1.5px dashed #e0b23e;border-radius:12px;padding:10px 14px;margin-top:12px;color:var(--amb);font-size:17px}.hook .lbl{background:#ffe9a3;color:var(--amb);margin:0 6px 0 0}.hook b{color:#6d3c00}
+.tip{background:var(--pnkbg);border:1px solid #f3b6d5;border-radius:12px;padding:10px 14px;margin-top:10px}.tip .lbl{margin:0 6px 0 0}.tip .lbl{background:#fbd2e6;color:var(--pnk)}
 .game{border:1.5px solid #9fd8bf;border-radius:14px;padding:12px 16px;margin-top:14px;background:#f6fdf9}.game .lbl{background:var(--grnbg);color:var(--grn)}.gq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid #d6efe3}.gq:first-of-type{border-top:0}.gq .opts{display:flex;flex-wrap:wrap;gap:5px;grid-column:1/-1}.gq .opts button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;min-height:40px;font-size:14px}.gq .opts button:hover:not(:disabled){border-color:var(--grn)}.gq .opts button.r{background:var(--grnbg);border-color:#16a871;color:var(--grn);font-weight:700}.gq .opts button.w{background:var(--redbg);border-color:var(--red);color:var(--red)}.gq .opts button:disabled{cursor:default}.gscore{font-weight:700;color:var(--grn);margin-top:6px}
 .mark{display:flex;justify-content:flex-end;margin-top:16px}.mark button{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700;color:var(--mut)}.mark button:hover{border-color:#16a871}.mark button.on{background:var(--grnbg);border-color:#16a871;color:var(--grn)}
 .nextch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -63,6 +63,11 @@ dialog{border:0;border-radius:14px;padding:10px;max-width:min(96vw,1000px);box-s
 @media(max-width:900px){.tabs{margin-left:0}.layout{display:block}.side{position:static;height:auto;border:0;background:none;padding:14px 16px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}.side h4{display:none}.side a{background:#fff;border:1px solid var(--line);border-radius:99px;white-space:nowrap;flex:none;min-height:42px;padding:6px 14px}.content{padding:18px 18px 70px}.plan ol{grid-template-columns:1fr 1fr}.bw{grid-template-columns:1fr}.cap{min-height:80px;text-align:center}}
 @media(max-width:600px){table.cmp tr:first-child{display:none}table.cmp,table.cmp tbody{display:block}table.cmp tr{display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:6px 0}table.cmp td{display:block;border:0;padding:3px 12px}table.cmp td:empty{display:none}table.cmp td:first-child{color:var(--sky)}table.cmp td:not(:first-child)[data-l]:not([data-l=""])::before{content:attr(data-l) ": ";font-weight:700;color:var(--mut)}}
 @media(max-width:560px){.header{padding:10px 14px}.brand b{font-size:17px}.brand small{display:none}.hero,.cards,.plan,.mem,.check{padding-inline:16px}.content{padding-inline:10px}.topic{padding:18px 14px}.sl{display:none}.pt{font-size:25px}.cards{grid-template-columns:1fr 1fr;gap:10px}.card{padding:14px}.card span{font-size:14px}.paper{padding:20px 16px}.fc{height:380px}.ff{padding:42px 18px 20px}.qz{padding:18px 15px}.th h2{font-size:20px}}
+
+.folds{display:flex;flex-direction:column;gap:6px;margin-top:12px}.folds details{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 14px}.folds summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:42px;display:flex;align-items:center}.folds details[open]{background:#fff;padding-bottom:10px}.folds ul{padding-left:1.25em}.folds li{margin:3px 0}.folds .pics{margin-top:4px}
+.cover{display:flex;align-items:center;gap:10px;background:var(--viobg);border:1.5px solid #c9b8f5;border-radius:12px;padding:8px 14px;margin:-6px 0 20px;min-height:48px;cursor:pointer;color:var(--vio);position:sticky;top:calc(var(--hh,70px) + 6px);z-index:5}.cover input{width:22px;height:22px;accent-color:var(--vio)}
+.covered .fig{cursor:pointer}.covered .fig:not(.peek) :is(td:not(:first-child),.trc span,.vs li,.chain span:not(:first-child),.br b,.nest.flat div,.gest span){filter:blur(7px);user-select:none}.covered .fig:not(.peek):after{content:"👆 tap to check";display:block;text-align:right;font-size:13px;color:var(--vio);margin-top:6px}
+@media(max-width:900px){.cover{position:static;margin-top:0}}
 </style></head><body>
 <header class="header"><div class="brand"><small>Human–Computer Interaction · Study Tool</small><b>Chapters 1–4 · Usability to Know Your User</b></div><div class="pill">Learned: <b id="cnt">0</b> / <span id="tot">0</span></div><nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav></header>
 <div id="app"><p style="padding:30px">Loading…</p></div>
@@ -839,6 +844,9 @@ const PAPERS = [
 const FIGS = {
   /* ---------- Chapter 1 ---------- */
   'c1-course': [
+    { k: 'table', title: 'Course at a glance', rows: [['Item', 'Detail'], ['Instructor', 'Dr. MohammadNoor Injadat · Thu 18:00–21:00 · MGT-203'], ['Moodle', 'News · materials · marks'], ['Announcements', 'Feast-connect e-mail'], ['Textbooks', 'Plaisant et al. (2019) Designing the UI · Hartson & Pyla (2012) The UX Book'], ['Slides', 'Outline only · complement the textbook, don’t replace it'], ['Assignment', 'Evolution of the Windows GUI: history + features']] },
+    { k: 'chain', title: 'The 5 course objectives', n: ['Design, build, evaluate UIs', 'Explain user characteristics', 'Apply a user-first process', 'Assess UIs', 'Write & present in a team'] },
+    
     { k: 'bars', title: 'Grading weights', unit: '%', rows: [['Assignments', 20], ['Projects', 20], ['Mid-Term', 20], ['Final Examination', 40]] },
     { k: 'table', title: 'Which CLO is assessed where (slide 4)', rows: [['CLO', 'PLO', 'Quizzes / Assignments', 'Project', 'Midterm', 'Final'], ['CLO1 design, build, evaluate', '3, 6', '', '✓', '✓', '✓'], ['CLO2 user characteristics', '2', '✓', '✓', '✓', '✓'], ['CLO3 user-first design process', '2', '✓', '✓', '✓', '✓'], ['CLO4 assess UIs', '3', '', '✓', '', ''], ['CLO6 writing & presenting', '4, 7', '', '✓', '', '']] }],
   'c1-map': [{ k: 'chain', title: 'The 4 parts of the chapter', n: ['1 · Introduction', '2 · Usability goals & measures', '3 · Usability motivations', '4 · Goals for our profession'] }],
@@ -863,7 +871,9 @@ const FIGS = {
   'c1-trend': [{ k: 'tree', title: 'Industry trends', root: '📈 Competitive pressure for better UIs', kids: [['Usability evaluations', ['Observation of user groups', 'Quantitative & qualitative measurements']], ['Usability metrics (Usability Context Analysis guide)', ['Evaluation Design Manager', 'Performance Measurement Method', 'DRUM video analysis', 'SUMI (user-perceived quality)', 'Cognitive workload method', 'SANE (analytic measurement)']]] }],
   'c1-forr': [{ k: 'vs', title: 'Scenario design', a: ['Ask', ['1. Who are your users?', '2. What are their goals?', '3. How can users achieve their goals?']], b: ['Avoid', ['Putting designers before users', 'Hard-to-start scenarios on the home page', 'Static pages instead of active screens']] }],
   'c1-req': [{ k: 'tree', title: 'Usability requirements', root: '🎯 Goals: Usability · Universality · Usefulness', kids: [['Then', ['Define', 'Measure']], ['Achieved by', ['Planning', 'Sensitivity to user needs', 'Requirements analysis', 'Testing']]] }],
-  'c1-bad': [{ k: 'table', title: 'The bad and the ugly pictures', rows: [['Slide', 'Picture', 'What goes wrong'], ['39', 'Paper ballot', 'Names and holes do not line up: which hole is whose?'], ['40', 'Stove', 'Knobs do not map to burners'], ['41', 'Road sign', '“No” symbol next to an arrow: allowed or not?'], ['42', 'Traffic lights', 'Too many signals: which one is mine?']] }],
+  'c1-bad': [
+    { k: 'tree', title: 'Bad interfaces', root: '👎 Bad interface', kids: [['It is', ['Encumbering', 'Confusing', 'Slow', 'Untrustworthy (Windows crashing)']], ['Why good design is hard', ['Varies by culture', 'Multiple platforms', 'Variety of users']]] },
+    { k: 'table', title: 'The bad and the ugly pictures', rows: [['Slide', 'Picture', 'What goes wrong'], ['39', 'Paper ballot', 'Names and holes do not line up: which hole is whose?'], ['40', 'Stove', 'Knobs do not map to burners'], ['41', 'Road sign', '“No” symbol next to an arrow: allowed or not?'], ['42', 'Traffic lights', 'Too many signals: which one is mine?']] }],
   'c1-sicp': [{ k: 'table', title: 'The four goals side by side', rows: [['Goal', 'Meaning', 'Example from the slides'], ['Standardization', 'Common UI features across apps; use industry standards', 'Apple, Web, Windows, smart phones; W3C, ISO'], ['Integration', 'Apps work together in the platform', 'Across application packages and file formats; Unix'], ['Consistency', 'Same within and across apps', 'Versions, paper systems, same actions, terms, units, colors'], ['Portability', 'Convert data and interfaces across environments', 'Word / HTML / PDF / ASCII / Flash']] }],
   'c1-cheap': [{ k: 'table', title: 'The same button, two screens', rows: [['Action', 'Screen 1', 'Screen 2', 'Problem'], ['Next Catalog Item', 'PF5', 'PF8', '✗ key changed'], ['Trigger Invoice', 'PF8', 'PF5', '✗ key changed']] }],
   'c1-designers': [{ k: 'vs', title: 'Successful vs great designers', a: ['Successful designers', ['Go beyond “user friendly”, “intuitive”, “natural”', 'Understand the user community and tasks', 'Follow evidence-based guidelines and research']], b: ['Great designers also', ['Are committed to the user experience under pressure', 'Elicit emotional responses', 'Use animations and playful surprises']] }],
@@ -874,7 +884,9 @@ const FIGS = {
   'c1-motiv': [{ k: 'bars', title: 'How important is subjective satisfaction?', unit: '', rows: [['Life-critical', 1, 'less an issue'], ['Industrial & commercial', 2, 'fairly important'], ['Office, home, entertainment', 3, 'paramount']] }],
 
   /* ---------- Chapter 2 ---------- */
-  'c2-tpg': [{ k: 'table', title: 'The three levels', rows: [['Level', 'How specific', 'Used to'], ['Theories', 'High level (includes models)', 'Describe with consistent terms; predict performance'], ['Principles', 'Mid-level', 'Analyze and compare competing designs'], ['Guidelines', 'Specific and practical', 'Cures, cautions, reminders']] }],
+  'c2-tpg': [
+    { k: 'chain', title: 'Why have them?', n: ['Make efficient, proven decisions', 'Don’t repeat past mistakes', 'In a rush we make mistakes'] },
+    { k: 'table', title: 'The three levels', rows: [['Level', 'How specific', 'Used to'], ['Theories', 'High level (includes models)', 'Describe with consistent terms; predict performance'], ['Principles', 'Mid-level', 'Analyze and compare competing designs'], ['Guidelines', 'Specific and practical', 'Cures, cautions, reminders']] }],
   'c2-styles': [{ k: 'table', title: 'Each style in one line', rows: [['Style', 'The user…', 'Slide picture'], ['Command line', 'types a command or presses a function key', 'Style 1: command prompt'], ['Menu selection', 'chooses from a set of options', 'Style 2: File menu'], ['Form fill-in', 'types into fields or picks from lists', 'Style 3: Replace dialog'], ['Direct manipulation', 'points at and moves screen objects', 'Style 4: dragging files'], ['Anthropomorphic', 'speaks, looks, gestures as to a person', 'Style 5: robots']] }],
   'c2-cmd': [{ k: 'vs', title: 'Command line vs menu', a: ['⌨️ Command line', ['Oldest style', 'Type commands from memory', 'No clues on screen', 'Cryptic syntax, typing errors']], b: ['📋 Menu selection', ['Choose from options', 'Pointing device or keystroke', 'Options are visible', 'Recognition, not recall']] }],
   'c2-form': [{ k: 'vs', title: 'Form fill-in vs direct manipulation', a: ['📝 Form fill-in', ['Collects information', 'Series of fields', 'Derived from paper forms', 'Fast, easy entry']], b: ['🖱️ Direct manipulation', ['Act on screen elements directly', 'Pointing mechanisms', 'Word processors, Windows Explorer']] }],
@@ -886,7 +898,10 @@ const FIGS = {
   'c2-p1': [{ k: 'table', title: 'Principles 1–7 in one line', rows: [['Principle', 'Rule'], ['Accessibility', 'Usable by as many people as possible, without modification'], ['Clarity', 'Visually, conceptually, linguistically clear'], ['Compatibility', 'With user needs, the task and job, the existing product'], ['Configurability', 'Easy personalization and reconfiguration'], ['Consistency', 'Look, act, operate the same throughout'], ['Control', 'The user controls the interaction; defaults provided'], ['Directness', 'Direct ways; alternatives and effects visible']] }],
   'c2-p2': [{ k: 'table', title: 'Principles 8–17 in one line', rows: [['Principle', 'Rule'], ['Efficiency', 'Fewer eye/hand movements; anticipate needs'], ['Familiarity', 'Familiar language; real-world metaphors'], ['Operability', 'Usable regardless of physical capabilities'], ['Flexibility', 'Fits each user’s knowledge, experience, preference, habits'], ['Forgiveness', 'Tolerate, prevent, protect, constructive messages'], ['Responsiveness', 'Respond fast; acknowledge every action'], ['Safety', 'Protect from mistakes; cues, reminders, lists'], ['Simplicity', 'As simple as possible'], ['Trade-offs', 'Weigh accuracy, time, cost, ease of use'], ['Visibility', 'Hierarchical organization; context sensitivity']] }],
   'c2-golden': [{ k: 'table', title: 'The 8 golden rules with an example', rows: [['#', 'Rule', 'On screen'], ['1', 'Strive for consistency', 'Same buttons in the same place'], ['2', 'Cater to universal usability', 'Works for novices, experts, disabled users'], ['3', 'Offer informative feedback', '“Saving… Saved ✓”'], ['4', 'Design dialogs to yield closure', '“Your order is placed”'], ['5', 'Prevent errors', 'Grey out invalid choices'], ['6', 'Permit easy reversal', 'Undo'], ['7', 'Support internal locus of control', 'The user starts actions'], ['8', 'Reduce short-term memory load', 'Show options instead of asking users to remember them']] }],
-  'c2-ess': [{ k: 'tree', title: 'Essential UI prototype', root: '🟨 Essential (low-fidelity) UI', kids: [['Major UI elements', ['Screen', 'HTML page', 'Report']], ['Minor UI elements', ['Fields']], ['Tools', ['Whiteboards', 'Flip chart papers', 'Sticky notes']]] }],
+  'c2-ess': [
+    { k: 'chain', title: 'What it is', n: ['General ideas, not details', 'Starting point of the prototype', 'Models UI requirements', 'Focus on usage, not features'] },
+    { k: 'chain', title: 'The team repeats 4 tasks', n: ['1 Explore usage', '2 Model major elements', '3 Model minor elements', '4 Explore usability'], ring: true },
+    { k: 'tree', title: 'Essential UI prototype', root: '🟨 Essential (low-fidelity) UI', kids: [['Major UI elements', ['Screen', 'HTML page', 'Report']], ['Minor UI elements', ['Fields']], ['Tools', ['Whiteboards', 'Flip chart papers', 'Sticky notes']]] }],
 
   /* ---------- Chapter 3 ---------- */
   'c3-iso': [{ k: 'table', title: 'Three ways to measure usability', rows: [['Metric', 'Measured by'], ['Effectiveness', '% of tasks completed · ratio of successes to failures'], ['Efficiency', 'Time to complete a task · % or number of errors'], ['User satisfaction', 'Rating scale · times the user shows frustration or anger']] }],
@@ -902,7 +917,9 @@ const FIGS = {
   'c3-assess': [{ k: 'chain', title: 'When to assess usability', n: ['🚀 Begin at early stages', '🔁 Apply throughout', '🌍 Include the entire experience'] }],
   'c3-prob': [{ k: 'tree', title: 'The 10 problems in three groups', root: '⚠️ Common usability problems', kids: [['Menus & input', ['1 Ambiguous menus and icons', '3 Input and direct manipulation limits', '4 Highlighting and selection limits']], ['Steps & flow', ['2 Single-direction movement', '5 Unclear step sequences', '6 More steps for the interface than the task', '7 Complex linkage between applications']], ['Help & feedback', ['8 Inadequate feedback and confirmation', '9 No anticipation or intelligence', '10 Poor error messages, help, tutorials, docs']]] }],
   'c3-web': [{ k: 'tree', title: 'The 11 web problems in four groups', root: '🌐 Web usability problems', kids: [['Look', ['1 Visual clutter', '2 Poor readability', '3 Incomprehensible components', '4 Annoying distractions']], ['Navigation', ['5 Confusing navigation', '6 Inefficient navigation', '8 Excessive scrolling']], ['Operation', ['7 Inefficient operations']], ['Content', ['9 Information overload', '10 Design inconsistency', '11 Outdated or undated information']]] }],
-  'c3-meas': [{ k: 'table', title: 'The 10 criteria sorted by metric', rows: [['Effectiveness', 'Efficiency', 'Satisfaction'], ['2 Percentage of task completed', '1 Time to complete a task', '9 Times user expresses frustration'], ['3 Ratio of success to failures', '4 Time spent on errors', '10 Times user expresses satisfaction'], ['8 Times user loses control', '5 Number of commands used', ''], ['7 Repetitions of failed commands', '6 Time using help and documentation', '']] }],
+  'c3-meas': [
+    { k: 'tree', title: 'Slide 19: quick signs of poor usability', root: '👀 Watch for', kids: [['Bad signs', ['Lots of questions', 'Reaching for a manual', 'Annoyance responses', 'Irrelevant actions', 'Many things to ignore']], ['Good sign', ['Many people want to use it']]] },
+    { k: 'table', title: 'The 10 criteria sorted by metric', rows: [['Effectiveness', 'Efficiency', 'Satisfaction'], ['2 Percentage of task completed', '1 Time to complete a task', '9 Times user expresses frustration'], ['3 Ratio of success to failures', '4 Time spent on errors', '10 Times user expresses satisfaction'], ['8 Times user loses control', '5 Number of commands used', ''], ['7 Repetitions of failed commands', '6 Time using help and documentation', '']] }],
   'c3-rules': [{ k: 'table', title: 'Chapter 2 golden rules vs Chapter 3 rules of principles', rows: [['Rule', 'Ch 2 (8)', 'Ch 3 (7)'], ['Strive for consistency', '✓', '✓'], ['Cater to universal usability', '✓', '✗'], ['Offer informative feedback', '✓', '✓'], ['Design dialogs to yield closure', '✓', '✓'], ['Prevent errors', '✓', '✓'], ['Permit easy reversal of actions', '✓', '✓'], ['Support internal locus of control', '✓', '✓'], ['Reduce short-term memory load', '✓', '✓']] }],
   'c3-planes': [{ k: 'table', title: 'The five planes', rows: [['Plane', 'Defines', 'Group', 'Deliverable'], ['Surface', 'Finished visual design', 'Tools', 'UI design guidelines'], ['Skeleton', 'Screen layout and compartments', 'Tools', 'Page wireframes'], ['Structure', 'Navigation from place to place', 'Tools', 'Navigation map'], ['Scope', 'Places that support user tasks', 'Tasks', 'Use cases (technology independent)'], ['Strategy', 'Business and user goals', 'Goals', 'User model, architectural goals']] }],
   'c3-steps': [{ k: 'table', title: 'Steps for constructing user interfaces', rows: [['Step', 'What', 'Marked'], ['1', 'Know your user or client', 'C'], ['2', 'Understand the business function', 'C'], ['3', 'Principles of good screen design', 'C, D'], ['4', 'System menus & navigation', 'C, D'], ['5', 'Kind of windows', 'C, D'], ['6', 'Device-based controls', 'C'], ['7', 'Screen-based controls', 'C'], ['9', 'Message, feedback & guidance', 'D'], ['11', 'Meaningful icons', 'C, D'], ['12', 'Appropriate colors', 'D'], ['13', 'Organize and lay out windows', 'C, D']] }],
@@ -914,12 +931,16 @@ const FIGS = {
   'c4-phy': [{ k: 'vs', title: 'Psychological vs physical responses', a: ['😣 Psychological (feel)', ['Confusion', 'Anger', 'Frustration', 'Panic or stress', 'Boredom']], b: ['🚶 Physical (do)', ['Abandonment', 'Partial use', 'Indirect use', 'Task modification', 'Compensatory activity', 'System misuse', 'Reprogramming']] }],
   'c4-perc': [{ k: 'gestalt', title: 'The six perception principles, drawn' }],
   'c4-mem': [
+    { k: 'tree', title: 'Guidelines: minimize the need to memorize', root: '🧠 Help memory', kids: [['Organize', ['Organized, structured, familiar, meaningful', 'Everything needed close together']], ['Control', ['User controls the pace', 'No working memory when reading speed matters']], ['Stand out', ['Important items unique or distinct']]] },
+    
     { k: 'vs', title: 'Two kinds of memory', a: ['⏱️ Short-term (working)', ['10 to 30 seconds', '3 to 4 items']], b: ['📚 Long-term (knowledge)', ['Active vocabulary (recall): 2,000–3,000 words', 'Passive vocabulary (recognize): 10,000 words']] },
     { k: 'bars', title: 'Words we can recall vs recognize', unit: ' words', rows: [['Recalled (active, up to)', 3000], ['Recognized (passive)', 10000]] }],
   'c4-sens': [{ k: 'chain', title: 'How sensory storage works', n: ['👁️👂 Senses collect', '🧺 Buffer: automatic processing', '😵 Too much stimulation → fatigue', '✂️ Remove noise so the important is not missed'] }],
   'c4-acuity': [{ k: 'tree', title: 'Visual acuity', root: '👁️ Capacity of the eye to resolve detail', kids: [['Guideline 1', ['Group the screen in visual chunks']], ['Guideline 2', ['Choose fill-in patterns (bars, circles) carefully to avoid distraction']]] }],
   'c4-info': [{ k: 'table', title: 'Higher vs lower level processing', rows: [['', 'Higher level', 'Lower level'], ['Linked to', 'Working memory', 'Familiar information'], ['Speed', 'Limited, slow, sequential', 'Rapid'], ['Effort', 'Reasoning, problem solving', 'Without effort, in parallel'], ['Weakness', 'Subject to interference', '—'], ['Design for it', 'Avoid conflicting mental processes', 'Visually distinctive screens']] }],
   'c4-mental': [
+    { k: 'vs', title: 'Guidelines', a: ['Match', ['Fit the user’s already learned mental models']], b: ['Support', ['Consistency and standards help build the model']] },
+    
     { k: 'vs', title: 'Mental vs conceptual model', a: ['🧠 Mental model', ['A person’s current understanding', 'Ideas in a problem domain', 'Built gradually; applied to new things']], b: ['🗂️ Conceptual model', ['Concepts (entities)', 'Relationships between them', 'A data-modeling technique']] },
     { k: 'chain', title: 'Modeling levels (slide 15)', n: ['Mental model', 'Conceptual data model', 'Logical data model', 'Physical data model'] }],
   'c4-learn': [{ k: 'vs', title: 'Learning vs skill', a: ['📖 Learning', ['Short-term → long-term memory', 'Reuse skills in similar situations', 'Complete, prompt feedback', 'Phased learning']], b: ['🏅 Skill', ['Right actions, right time, enough precision', 'Comes from mastery', 'Economy of effort', 'Allow increasingly skilful performance']] }],
@@ -933,7 +954,8 @@ const FIGS = {
     { k: 'vs', title: 'Older adults', a: ['Strengths', ['More educated', 'Higher vocabulary scores']], b: ['Design for', ['More recall difficulties', 'Problems with 3+ clicks', 'Scroll a page at a time', 'Prefer full pages']] }],
   'c4-speed': [{ k: 'bars', title: 'Human interaction speeds (words per minute)', unit: ' wpm', rows: [['Reading', 300, '250–300'], ['Listening', 160, '150–160'], ['Keying (fast typist)', 150, '150']] }],
   'c4-pref': [{ k: 'vs', title: 'They do not always agree', a: ['🏃 Performance', ['How well users actually do the task']], b: ['❤️ Preference, influenced by', ['Familiarity', 'Aesthetics', 'Novelty', 'Perceived effort']] }],
-  'c4-methods': [{ k: 'table', title: 'Five methods and what you learn', rows: [['Method', 'You learn'], ['Visit user locations', 'The work environment'], ['Talk directly with users', 'Problems, difficulties, wishes, what works now'], ['Observe users', 'How they really do the task'], ['Learn the work organization', 'How the work is organized'], ['Surveys and questionnaires', 'Answers from many users']] }]
+  'c4-methods': [{ k: 'table', title: 'Five methods and what you learn', rows: [['Method', 'You learn'], ['Visit user locations', 'The work environment'], ['Talk directly with users', 'Problems, difficulties, wishes, what works now'], ['Observe users', 'How they really do the task'], ['Learn the work organization', 'How the work is organized'], ['Surveys and questionnaires', 'Answers from many users']] }],
+  'c3-frus': [{ k: 'vs', title: 'What the two pictures show', a: ['😡 Slide 22', ['Angry user shouting at the screen', 'Frustration, anger']], b: ['😴 Slide 23', ['Tired user, head on hand', 'Boredom, confusion']] }]
 };
 
 {
@@ -1051,19 +1073,20 @@ $('#lb').onclick = e => { if (e.target.closest('#lbClose') || e.target === $('#l
 
 /* ---------- topic card ---------- */
 function topicHTML(t) {
+  const figs = [...(t.fig || [])];
+  if (t.board) figs.push({ k: 'chain', title: t.board.kind === 'cycle' ? 'The cycle (it repeats)' : t.board.kind === 'stack' ? 'The layers' : 'The steps', n: t.board.rev ? [...t.board.n].reverse() : t.board.n, ring: t.board.kind === 'cycle' });
   return `<article class="topic" id="${t.id}">
   <div class="th"><span class="no">${t.no}</span><h2>${t.t}</h2><span class="sl">${slLabel(t.sl)}</span></div>
-  <div class="one"><b>In short:</b> ${t.one}</div>
-  ${t.pts.length ? `<div class="pts"><span class="lbl">📄 From the slides</span>${list(t.pts)}</div>` : ''}
-  ${t.table ? table(t.table) : ''}
-  ${t.fig ? t.fig.map(figHTML).join('') : ''}
-  ${t.more ? `<details class="more"><summary>${t.more[0]}</summary>${list(t.more[1])}</details>` : ''}
-  ${t.img ? `<div class="pics">${t.img.map(n => `<button data-img="${n}" aria-label="Enlarge ${imgName(n)}"><img loading="lazy" src="img/${n}.jpg" alt="${imgName(n)}"><span>📷 ${imgName(n)}</span></button>`).join('')}</div>` : ''}
-  ${boardHTML(t)}
-  ${t.ex ? `<div class="ex"><span class="lbl">🌍 Example</span>${list(t.ex)}</div>` : ''}
-  ${gameHTML(t)}
-  ${t.hook ? `<div class="hook"><span class="lbl">🧠 Memory hook</span><p>${t.hook}</p></div>` : ''}
-  ${t.tip ? `<div class="tip"><span class="lbl">🎯 Exam tip</span><p>${t.tip}</p></div>` : ''}
+  <div class="one">${t.one}</div>
+  ${t.table ? `<figure class="fig"><figcaption>📊 The table</figcaption>${table(t.table)}</figure>` : ''}
+  ${figs.map(figHTML).join('')}
+  ${t.hook ? `<div class="hook"><span class="lbl">🧠 Remember it</span> ${t.hook}</div>` : ''}
+  ${t.tip ? `<div class="tip"><span class="lbl">🎯 Exam</span> ${t.tip}</div>` : ''}
+  <div class="folds">
+  ${t.pts.length ? `<details><summary>📄 Full slide text</summary>${list(t.pts)}${t.more ? `<p><b>${t.more[0]}</b></p>${list(t.more[1])}` : ''}</details>` : ''}
+  ${t.img ? `<details><summary>📷 Slide pictures (${t.img.length})</summary><div class="pics">${t.img.map(n => `<button data-img="${n}" aria-label="Enlarge ${imgName(n)}"><img loading="lazy" src="img/${n}.jpg" alt="${imgName(n)}"><span>${imgName(n)}</span></button>`).join('')}</div></details>` : ''}
+  ${t.ex ? `<details><summary>🌍 Example</summary>${list(t.ex)}</details>` : ''}
+  </div>
   <div class="mark"><button data-learn="${t.id}" class="${learned.has(t.id) ? 'on' : ''}">${learned.has(t.id) ? '✓ Learned' : 'Mark as learned'}</button></div></article>`;
 }
 document.addEventListener('click', e => {
@@ -1072,24 +1095,27 @@ document.addEventListener('click', e => {
   b.classList.toggle('on', learned.has(id)); b.textContent = learned.has(id) ? '✓ Learned' : 'Mark as learned'; count();
 });
 
+let cover = false;
+document.addEventListener('change', e => { if (e.target.id === 'coverSw') { cover = e.target.checked; document.body.classList.toggle('covered', cover); $$('.fig.peek').forEach(f => f.classList.remove('peek')); } });
+document.addEventListener('click', e => { const f = e.target.closest('.covered .fig'); if (f) f.classList.toggle('peek'); });
 /* ---------- views ---------- */
 function start() {
-  const plan = [['1 · Read', 'the “In short” line, then every point from the slides.'], ['2 · Watch', 'the whiteboard and the slide pictures.'], ['3 · Say it', 'cover the card and say the memory hook out loud.'], ['4 · Test', 'with Flashcards, the Quiz and a Quiz 2 style paper.']];
+  const plan = [['1 · Understand', 'Read the one line at the top of the card.'], ['2 · See it', 'Look at the diagram or table.'], ['3 · Remember', 'Say the code in the yellow strip out loud.'], ['4 · Test', 'Switch on 🙈 Hide answers, recall, tap to check.']];
   return `<section class="hero"><h1>Learn it like a lesson, not like a slide deck 👩‍🏫</h1>
-  <p>Chapters 1, 2 and 3 complete, and Chapter 4 up to <b>slide 30</b>, in the <b>same order as your slides</b>. Each topic is one card: a one-line <b>summary</b>, <b>every point</b> from the slides, the <b>slide pictures</b> 📷, a <span class="v"><b>whiteboard</b></span> where it helps, an <span class="g"><b>example</b></span>, a <span class="y"><b>memory hook</b></span> and an <span class="p"><b>exam tip</b></span>.</p></section>
+  <p>Chapters 1–3 and Chapter 4 up to <b>slide 30</b>, in the order of your slides. Every topic is one short card: <b>one line</b> to understand it, <b>one diagram or table</b> with all its points, and a <span class="y"><b>code to remember it</b></span>. The full slide text and pictures are folded underneath if you need them.</p></section>
   <div class="cards">${CH.map(C => { const ts = ALL.filter(t => t.ch === C), d = ts.filter(t => learned.has(t.id)).length; return `<a class="card" href="#${C.id}"><div class="ic">${C.ic}</div><b>${C.title.replace('Chapter ' + C.h + ' · ', 'Ch ' + C.h + ' · ')}</b><span>${C.sub.split('. ')[0]}.</span><em>${d} of ${ts.length} learned</em></a>`; }).join('')}
   <a class="card" href="#memory"><div class="ic">🧠</div><b>Memory Tricks</b><span>Every list as a short code and a silly sentence. Self-test mode.</span></a>
   <a class="card" href="#cards"><div class="ic">🃏</div><b>Flashcards</b><span>${FLASH.length} cards. Flip to see the answer.</span></a>
   <a class="card" href="#quiz"><div class="ic">✅</div><b>Quiz</b><span>${QUIZ.length} multiple-choice questions with an explanation after each.</span></a>
   <a class="card" href="#papers"><div class="ic">📝</div><b>Quiz 2 Style</b><span>${PAPERS.length} practice papers laid out like Quiz 2: short answers, a scenario, an answer key.</span></a></div>
-  <div class="plan"><h2>For each card, do this</h2><ol>${plan.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ol></div>
+  <div class="plan"><h2>Each card in 1 minute</h2><ol>${plan.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ol></div>
   <div class="check"><h2>Slide checklist</h2><p>Every slide is in a topic. Click a number to open it. It turns green when you mark that topic as learned.</p>
   ${CH.map(C => { const max = Math.max(...ALL.filter(t => t.ch === C).flatMap(t => t.sl)); let h = ''; for (let s = 1; s <= max; s++) { const t = ALL.find(x => x.ch === C && x.sl.includes(s)); h += `<a href="#${C.id}" data-go="${t.id}" title="${t.t.replace(/"/g, '')}" class="${learned.has(t.id) ? 'done' : ''}">${s}</a>`; } return `<h3>${C.ic} Handout ${C.h} · ${C.tab.split('· ')[1]} (${max} slides)</h3><div class="sls">${h}</div>`; }).join('')}</div>`;
 }
 function chapter(C) {
   const i = CH.indexOf(C), prev = CH[i - 1], next = CH[i + 1];
   return `<div class="layout"><nav class="side">${C.groups.map(g => `<h4>${g.name}</h4>` + g.topics.map(t => `<a href="#${C.id}" data-go="${t.id}" data-t="${t.id}"><span class="dot"></span>${t.t}</a>`).join('')).join('')}</nav>
-  <main class="content"><h1 class="pt">${C.ic} ${C.title}</h1><p class="ps">${C.sub}</p>${C.groups.map(g => g.topics.map(topicHTML).join('')).join('')}
+  <main class="content"><h1 class="pt">${C.ic} ${C.title}</h1><p class="ps">${C.sub}</p><label class="cover"><input type="checkbox" id="coverSw" ${cover ? 'checked' : ''}> <span>🙈 <b>Hide answers</b>: test yourself, then tap a diagram to check it</span></label>${C.groups.map(g => g.topics.map(topicHTML).join('')).join('')}
   <div class="nextch">${prev ? `<a class="btn" href="#${prev.id}">◀ ${prev.tab}</a>` : '<span></span>'}${next ? `<a class="btn f" href="#${next.id}">${next.tab} ▶</a>` : `<a class="btn f" href="#papers">Try a Quiz 2 style paper ▶</a>`}</div></main></div>`;
 }
 document.addEventListener('click', e => {
