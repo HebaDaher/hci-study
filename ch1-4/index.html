@@ -68,6 +68,7 @@ dialog{border:0;border-radius:14px;padding:10px;max-width:min(96vw,1000px);box-s
 .cover{display:flex;align-items:center;gap:10px;background:var(--viobg);border:1.5px solid #c9b8f5;border-radius:12px;padding:8px 14px;margin:-6px 0 20px;min-height:48px;cursor:pointer;color:var(--vio);position:sticky;top:calc(var(--hh,70px) + 6px);z-index:5}.cover input{width:22px;height:22px;accent-color:var(--vio)}
 .covered .fig{cursor:pointer}.covered .fig:not(.peek) :is(td:not(:first-child),.trc span,.vs li,.chain span:not(:first-child),.br b,.nest.flat div,.gest span){filter:blur(7px);user-select:none}.covered .fig:not(.peek):after{content:"👆 tap to check";display:block;text-align:right;font-size:13px;color:var(--vio);margin-top:6px}
 @media(max-width:900px){.cover{position:static;margin-top:0}}
+.gl{font-size:.82em;color:var(--grn);font-weight:600;white-space:normal}.covered .fig:not(.peek) .gl{filter:none}
 </style></head><body>
 <header class="header"><div class="brand"><small>Human–Computer Interaction · Study Tool</small><b>Chapters 1–4 · Usability to Know Your User</b></div><div class="pill">Learned: <b id="cnt">0</b> / <span id="tot">0</span></div><nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav></header>
 <div id="app"><p style="padding:30px">Loading…</p></div>
@@ -958,6 +959,101 @@ const FIGS = {
   'c3-frus': [{ k: 'vs', title: 'What the two pictures show', a: ['😡 Slide 22', ['Angry user shouting at the screen', 'Frustration, anger']], b: ['😴 Slide 23', ['Tired user, head on hand', 'Boredom, confusion']] }]
 };
 
+/* Easy-English version of the top line of every card. Slide words kept in bold for the exam. */
+const EASY = {
+  'c1-course': 'This is the course BSD-311. The <b>final exam is 40%</b> of your mark. The slides are only a short <b>outline</b>, so also read the book.',
+  'c1-map': 'This chapter has <b>4 parts</b>. They go from “what is HCI” to “why good design matters”.',
+  'c1-hh': 'People meet in 3 steps: <b>first look</b>, then <b>talk</b>, then a <b>relationship</b>. Users meet an app in the same way.',
+  'c1-why': 'People make mistakes. Mistakes cost <b>time, money, lives and morale</b> (good feeling). Good design helps people make fewer mistakes.',
+  'c1-hci': '<b>HCI</b> = how people and computers work together. <b>UI design</b> is one small part of HCI.',
+  'c1-around': 'Six pictures show that HCI is everywhere: <b>phones, computers, websites, videos, and even clothes</b>.',
+  'c1-imp': 'Good HCI makes a system <b>work better, cost less, and be liked</b>. It is also <b>easy to use</b> and <b>easy to learn</b>.',
+  'c1-prob': 'Bad HCI makes projects <b>late and expensive</b>. Most “bugs” are really <b>design mistakes</b>: the team did not understand what users need.',
+  'c1-ui': 'The UI is the part of the computer you can <b>see, hear, touch or talk to</b>. It has 2 parts: <b>input</b> (you → computer) and <b>output</b> (computer → you).',
+  'c1-iter': '<b>Design → build → test</b>, then do it <b>again and again</b>. Each round makes the design better.',
+  'c1-usab': '<b>Usability</b> = how <b>easy</b> something is to use. We check it with <b>5 measures</b>.',
+  'c1-good': 'A good UI gets 4 things right: <b>moving around</b>, <b>showing</b> information, <b>catching attention</b>, and <b>typing in</b> data easily.',
+  'c1-cons': '<b>Consistency</b> = things look and work <b>the same everywhere</b>. Then users can use what they already know. Use <b>standards</b> to do it.',
+  'c1-proto': 'A <b>prototype</b> is an early, simple version to <b>try out</b> with users. Fixing problems early is <b>cheap</b>; fixing them later is expensive.',
+  'c1-trend': 'Companies compete for better UIs. So they <b>watch users</b>, <b>measure</b> them, and use special <b>measuring methods</b>.',
+  'c1-forr': 'To make a good website, ask 3 questions: <b>Who</b> are the users? <b>What</b> do they want? <b>How</b> do they get it?',
+  'c1-req': 'A system should be <b>usable, for everyone (universal), and useful</b>. You get there by <b>planning, listening to users, analysing needs and testing</b>.',
+  'c1-bad': 'A bad interface is <b>heavy, confusing, slow</b>, or you <b>cannot trust</b> it. Good design is hard because users, cultures and devices are all different.',
+  'c1-sicp': '4 goals: <b>same features</b> in all apps, apps that <b>work together</b>, everything <b>the same</b>, and data that can <b>move</b> to other systems.',
+  'c1-cheap': 'Two screens of one shop use <b>the same key for different jobs</b>. Users will press the wrong key. This breaks <b>consistency</b>.',
+  'c1-stages': 'Making an interface has <b>5 stages</b>: idea → research → first screens → improve again and again → keep updating.',
+  'c1-designers': '<b>Good</b> designers study users and facts, not just “user friendly”. <b>Great</b> designers also make users <b>feel</b> something.',
+  'c1-needs': 'Find <b>every task</b> users need, even rare ones. Make sure the system <b>always works correctly and keeps data safe</b>.',
+  'c1-comm': 'Know <b>who</b> your users are and <b>what tasks</b> they do. Measure the 5 factors. Every design choice has a <b>give and take</b> (trade-off).',
+  'c1-motiv': 'There are 3 kinds of systems. In each kind, <b>different things matter most</b>: safety, speed, or happy users.',
+  'c2-tpg': '3 levels of advice: <b>theories</b> (big, general ideas), <b>principles</b> (middle), <b>guidelines</b> (small, exact rules).',
+  'c2-styles': 'An <b>interaction style</b> is <b>how you talk to the computer</b>. There are 5 styles.',
+  'c2-cmd': '<b>Command line</b>: you type orders from memory (the oldest way). <b>Menu</b>: you pick from a list you can see.',
+  'c2-form': '<b>Form fill-in</b>: you type into boxes, like a paper form. <b>Direct manipulation</b>: you touch or drag things on the screen.',
+  'c2-anth': '<b>Anthropomorphic</b> = the computer acts <b>like a human</b>: it listens, talks and reads faces. Example: Siri.',
+  'c2-adv': 'Each style has <b>good points and bad points</b>. Learn this table well.',
+  'c2-gui': 'A <b>GUI</b> (graphical user interface) has <b>7 main features</b>, like windows, pointing and clicking, and pictures.',
+  'c2-web': 'The Web started with <b>pages to read</b>. A <b>web application</b> is different: it <b>collects and works with data</b>.',
+  'c2-vs': 'A <b>GUI</b> is <b>controlled and the same everywhere</b>. The <b>Web</b> is <b>open, free and different on every site</b>.',
+  'c2-p1': 'The first 7 rules for good design: <b>for everyone, clear, fits the job, can be changed, the same, user in control, direct</b>.',
+  'c2-p2': '10 more rules: <b>fast, familiar, usable by all bodies, flexible, forgives mistakes, quick to answer, safe, simple, balanced, easy to see</b>.',
+  'c2-golden': 'The <b>8 golden rules</b>: the most famous rules for good interfaces. Learn all 8.',
+  'c2-proc': 'How to design a UI: <b>understand users → paper design → test → working design → test → build it</b>.',
+  'c2-ess': 'An <b>essential UI prototype</b> is a quick sketch with <b>sticky notes</b>. It shows the <b>main ideas</b>, not the details.',
+  'c3-iso': '<b>Usability</b> = how <b>easy</b> a tool is to use. Check it with 3 things: <b>does it work, is it fast, are users happy</b>.',
+  'c3-ucd': '<b>User-centred design</b> means the user comes first. 4 basics: <b>measure, make it complete, keep asking users, write it down</b>.',
+  'c3-ctrl': 'These are the <b>6 common parts</b> you click or type into on a screen.',
+  'c3-art': 'You turn your idea into actions (<b>articulation</b>). The computer shows a result. You <b>look</b> and <b>understand</b> it. Mistakes can happen at every step.',
+  'c3-gpt': 'Same 3 levels as Chapter 2, from the other side: <b>guidelines</b> = most exact, <b>theories</b> = most general.',
+  'c3-meta': 'A <b>metaphor</b> uses a picture you know from real life to show a function. Example: a chain link = a web link.',
+  'c3-obs': 'Nobody gets design right the <b>first time</b>. Teams fail when they <b>skip users, sketches and tests</b>.',
+  'c3-isc': 'A computer system has <b>5 parts</b>: hardware, software, data, processes (steps of work) and people.',
+  'c3-seven': '<b>7 rules</b> for a design team that puts people first.',
+  'c3-def': 'Usable = <b>easy</b> (users feel it is easy) and <b>effective</b> (users do the job well). Slide 15 gives 3 lists of measures.',
+  'c3-assess': 'Check usability <b>early</b>, <b>all the time</b>, and for the <b>whole</b> experience.',
+  'c3-prob': '<b>10 problems</b> that many systems have.',
+  'c3-web': '<b>11 problems</b> that many websites have.',
+  'c3-meas': 'Simple signs that a system is <b>hard to use</b>, and <b>10 things you can count</b>.',
+  'c3-rules': 'The golden rules again, but here only <b>7</b>. One rule is missing.',
+  'c3-frus': 'Two pictures of <b>unhappy users</b>: one angry, one bored. Bad design causes these feelings.',
+  'c3-planes': 'Build a UI in <b>5 layers</b>: from the <b>goal</b> at the bottom to the <b>look</b> at the top.',
+  'c3-steps': 'The <b>list of steps</b> for building a UI. Chapter 4 starts with <b>Step 1</b>.',
+  'c4-consider': '<b>Step 1 = know your user.</b> Here are the 7 things to learn about them.',
+  'c4-cycle': 'Every action has 3 steps: have a <b>goal</b>, <b>do</b> it, <b>check</b> the result.',
+  'c4-trouble': '5 reasons people <b>have trouble</b> with computers.',
+  'c4-psy': 'What users <b>feel</b> when design is bad.',
+  'c4-phy': 'What users <b>do</b> when design is bad.',
+  'c4-perc': '<b>Perception</b> = how our eyes <b>group</b> what we see. There are 6 rules.',
+  'c4-mem': '<b>Short-term memory is very small</b> (10–30 seconds, 3–4 things). So do not make users remember a lot.',
+  'c4-sens': '<b>Sensory storage</b> = a short holding place for what we see and hear. Too much noise tires it.',
+  'c4-acuity': '<b>Visual acuity</b> = how <b>sharp</b> our eyes are. Put things in small groups; avoid busy patterns.',
+  'c4-info': 'The brain works on 2 levels: <b>higher</b> = slow and thinking, <b>lower</b> = fast and automatic.',
+  'c4-mental': 'A <b>mental model</b> = how a person <b>thinks</b> something works. Make new systems work the way users already think.',
+  'c4-learn': '<b>Learning</b> = moving things into long-term memory. <b>Skill</b> = doing the right steps, at the right time, with little effort.',
+  'c4-load': '<b>Performance load</b> = how much effort a task needs. Make less <b>thinking</b> work and less <b>hand movement</b>.',
+  'c4-diff': '<b>There is no “average user”.</b> Everyone is different.',
+  'c4-know': '9 questions to ask about a user’s <b>background and experience</b>.',
+  'c4-novice': '<b>Beginners</b> look at small details on the surface. <b>Experts</b> think about the whole task.',
+  'c4-webneeds': '<b>Beginners</b> need help, <b>middle users</b> need order and safety, <b>experts</b> need speed and power.',
+  'c4-tasks': '4 questions about <b>how the user uses the system</b>: must they use it, how often, how important, what training.',
+  'c4-phys': 'The <b>body</b> matters too: age, eyes, ears, brain, gender, left or right hand, disabilities. Older adults need special care.',
+  'c4-speed': 'We <b>read</b> faster than we <b>listen</b>. Reading: 250–300 words a minute. Listening: 150–160.',
+  'c4-pref': 'What users <b>like</b> is not always what helps them <b>work best</b>.',
+  'c4-methods': '5 ways to learn about users: <b>visit, talk, watch, learn the company, send surveys</b>.'
+};
+/* Simple meanings shown next to hard slide words in the diagrams */
+const GLOSS = [
+  ['Encumbering', 'heavy, gets in the way'], ['Anthropomorphic', 'acts like a human'], ['WYSIWYG', 'screen = printout'],
+  ['Kinaesthetic', 'body movement'], ['Cognitive', 'thinking'], ['Articulation', 'putting your idea into actions'],
+  ['Visualization', 'showing with pictures'], ['Concurrent', 'at the same time'], ['Retention', 'remembering'],
+  ['Subjective satisfaction', 'how much users like it'], ['Portability', 'moving data to other systems'], ['Integration', 'working together'],
+  ['Compensatory activity', 'extra work to make up for bad design'], ['Abandonment', 'leaving the system'], ['Proximity', 'closeness'],
+  ['Closure', 'filling in gaps'], ['Continuity', 'following a line'], ['Acuity', 'sharpness'], ['Configurability', 'can be changed by the user'],
+  ['Forgiveness', 'forgives mistakes'], ['Operability', 'usable by every body'], ['Locus of control', 'user feels in charge'],
+  ['Disparity', 'difference'], ['Anticipate', 'guess before'], ['Mandatory use', 'must use it'], ['Handedness', 'left or right hand'],
+  ['Novelty', 'newness'], ['Aesthetics', 'beauty'], ['Learnability', 'easy to learn'], ['Memorability', 'easy to remember']
+];
+
 {
 const CH = [C1, C2, C3, C4];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -985,7 +1081,19 @@ function count() {
 
 
 /* ---------- diagrams & tables ---------- */
-ALL.forEach(t => { t.fig = (typeof FIGS !== 'undefined' && FIGS[t.id]) || null; });
+ALL.forEach(t => { t.fig = (typeof FIGS !== 'undefined' && FIGS[t.id]) || null; if (typeof EASY !== 'undefined' && EASY[t.id]) t.one = EASY[t.id]; });
+function gloss(html) { /* add an easy meaning after the first hard word, outside tags, once per card */
+  const used = new Set();
+  return html.split(/(<[^>]+>)/).map(part => {
+    if (part.startsWith('<')) return part;
+    for (const [w, m] of GLOSS) {
+      if (used.has(w)) continue;
+      const re = new RegExp('\\b(' + w + ')\\b(?!\\s*\\()', 'i');
+      if (re.test(part)) { part = part.replace(re, `$1 <small class="gl">(${m})</small>`); used.add(w); }
+    }
+    return part;
+  }).join('');
+}
 const GESTALT = (() => {
   const dot = (x, y, f = '#0274b8', r = 6) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
   const p = [];
@@ -1079,7 +1187,7 @@ function topicHTML(t) {
   <div class="th"><span class="no">${t.no}</span><h2>${t.t}</h2><span class="sl">${slLabel(t.sl)}</span></div>
   <div class="one">${t.one}</div>
   ${t.table ? `<figure class="fig"><figcaption>📊 The table</figcaption>${table(t.table)}</figure>` : ''}
-  ${figs.map(figHTML).join('')}
+  ${gloss(figs.map(figHTML).join(''))}
   ${t.hook ? `<div class="hook"><span class="lbl">🧠 Remember it</span> ${t.hook}</div>` : ''}
   ${t.tip ? `<div class="tip"><span class="lbl">🎯 Exam</span> ${t.tip}</div>` : ''}
   <div class="folds">
@@ -1128,6 +1236,7 @@ function memory() {
   return `<section class="mem"><h1>🧠 Memory Tricks</h1><p>Every list from the slides as a short code and a silly sentence. Tick self-test, try to say each one, then click the card to check.</p>
   <label class="st"><input type="checkbox" id="selftest"> Self-test (hide the answers)</label>
   ${CH.map(C => `<h2>${C.ic} ${C.title}</h2><div class="mg">${ALL.filter(t => t.ch === C && t.hook).map(t => `<button class="mc"><b>${t.no} ${t.t}</b><span class="o">${t.hook}</span></button>`).join('')}</div>`).join('')}
+  <h2>📖 Hard words in easy English</h2><div class="mg">${GLOSS.map(([w, m]) => `<button class="mc"><b>${w}</b><span class="o">${m}</span></button>`).join('')}</div>
   <h2>🔢 Numbers to remember</h2><div class="mg">${[['About 50%', 'of code is UI-related (Ch 1, slide 20)'], ['Final exam 40%', 'Assignments, projects, midterm 20% each (Ch 1, slide 5)'], ['10–30 s · 3–4 items', 'short-term memory (Ch 4, slide 9)'], ['2,000–3,000 / 10,000', 'words recalled / recognized (Ch 4, slide 9)'], ['250–300 wpm', 'reading; listening 150–160 wpm; fast typist 150 wpm (Ch 4, slide 27)'], ['18–36 · 64–81', 'younger vs older adults (Ch 4, slide 25)'], ['3 or more clicks', 'older adults have more problems (Ch 4, slide 26)'], ['5 · 8 · 7 · 7', '5 usability measures, 8 golden rules, 7 rules of principles, 7 commandments']].map(([a, b]) => `<button class="mc"><b>${a}</b><span class="o">${b}</span></button>`).join('')}</div></section>`;
 }
 document.addEventListener('change', e => { if (e.target.id === 'selftest') { $('.mem').classList.toggle('hide', e.target.checked); $$('.mc').forEach(m => m.classList.remove('show')); } });

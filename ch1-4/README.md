@@ -15,8 +15,8 @@ The Start page has a checklist of every slide, each linked to its topic.
 
 ## Every topic is one short card
 
-1. **One line** to understand it
-2. **One diagram or table** with all its points in a few words
+1. **One line in easy English** to understand it
+2. **One diagram or table** with all its points in a few words, with a simple meaning next to hard words
 3. **A code to remember it**, and an exam tip
 4. Folded underneath: the full slide text, the slide pictures and an example
 
